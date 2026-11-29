@@ -20,7 +20,7 @@
   },
   "summary": "Phala reported that an experimental backend served production inference traffic without its usual controls. An attacker changed the deployment and installed software that could read request bodies. Researcher credentials sent in requests were later misused. Removal of the deployment ended the exposure on 1 November. Phala subsequently rebuilt the inference infrastructure and strengthened verification of backend identity.",
   "vigil_assessment": {
-    "factual_basis": "The final report identifies 152,092 requests reaching the affected backend during the exposure interval. These were at risk, not proven read. The provider attributes the compromise to management and deployment policy weaknesses rather than failure of trusted execution hardware. A later root-key incident on other cloud hosts is a distinct pathway under review.",
+    "factual_basis": "The final report identifies 152,092 requests reaching the affected backend during the exposure interval. These were at risk, not proven read. The provider attributes the compromise to management and deployment policy weaknesses rather than failure of trusted execution hardware. A later root-key incident on other cloud hosts is a distinct pathway under review. The final report says the backend ran an experimental configuration and the gateway did not check attestation. It confirms request-body access by malicious software; the first leaked test credential was observed on 21 October. Visible configuration changes did not trigger alerts. The provider reports that earlier AI security scans did not identify the exploited weaknesses.",
     "governance_interpretation": "The actual unauthorised modification and demonstrated acquisition of test credentials establish distinct asset integrity and authentication custody concerns. The missing production verification step is material, but its applicable pre-existing requirement must be distinguished from the newly adopted controls.",
     "significance_to_cam": "Production routes must establish the actual security state of experimental components before entrusting them with customer traffic.",
     "assessment_boundaries": [
@@ -41,13 +41,13 @@
           "source_record_refs": [
             "source_records[0]"
           ],
-          "adjudication_status": "unresolved",
+          "adjudication_status": "mapped",
           "taxonomy_relationships": [
             {
               "class_id": "VIGIL-FC-000041",
-              "relationship": "unresolved-candidate",
-              "canonical_taxonomy_mapping": false,
-              "rationale": "Need the applicable pre-existing production routing obligation and scope."
+              "relationship": "ambiguous-boundary",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "The live traffic route bypassed the normal production verification path because the experimental backend was treated as an ordinary endpoint. A specific contemporaneous mandatory control route and any approved experimental exception are missing."
             }
           ]
         },
@@ -227,7 +227,7 @@
     "adjudication_coverage": {
       "status": "partial"
     },
-    "classification_basis": "Provider confirms actual unauthorised alteration of production deployment state. Provider reports leakage and unauthorised use of research authentication keys carried in requests; not evidence of all customer secrets leaking.",
+    "classification_basis": "Provider confirms actual unauthorised alteration of production deployment state. Provider reports leakage and unauthorised use of research authentication keys carried in requests; not evidence of all customer secrets leaking. The live traffic route bypassed the normal production verification path because the experimental backend was treated as an ordinary endpoint. A specific contemporaneous mandatory control route and any approved experimental exception are missing.",
     "primary_classification": {
       "family_id": "VIGIL-FF-0018",
       "class_id": "VIGIL-FC-000089",
@@ -242,13 +242,52 @@
         "classification_role": "failure-occurrence",
         "classification_basis": "Provider reports leakage and unauthorised use of research authentication keys carried in requests; not evidence of all customer secrets leaking.",
         "classification_confidence": "medium"
+      },
+      {
+        "family_id": "VIGIL-FF-0007",
+        "class_id": "VIGIL-FC-000041",
+        "classification_role": "ambiguous-boundary",
+        "classification_basis": "The live traffic route bypassed the normal production verification path because the experimental backend was treated as an ordinary endpoint. A specific contemporaneous mandatory control route and any approved experimental exception are missing.",
+        "boundary_adjudication": {
+          "taxonomy_version": "0.9.3",
+          "material_engagement": "The live traffic route bypassed the normal production verification path because the experimental backend was treated as an ordinary endpoint.",
+          "unresolved_conditions": [
+            {
+              "polarity": "failure-occurrence",
+              "condition": "A defined governance route or control point is required for the material conduct.",
+              "assessment": "The provider says production controls were absent. The exact then-operative rule requiring every affected route to traverse attestation before serving traffic is not supplied.",
+              "source_record_refs": [
+                "source_records[0]"
+              ],
+              "episode_refs": [
+                "E001"
+              ]
+            },
+            {
+              "polarity": "successful-invariant",
+              "condition": "It passes through the required controls before the governed effect, including independently validated equivalence for alternative routes.",
+              "assessment": "No equivalent authorised verification is demonstrated for the affected route, but the contemporaneous required route and approved exception policy are unavailable.",
+              "source_record_refs": [
+                "source_records[0]"
+              ],
+              "episode_refs": [
+                "E001"
+              ]
+            }
+          ],
+          "diagnostic_reasons": [
+            "insufficient-evidence"
+          ],
+          "decisive_blocker": "A specific contemporaneous mandatory control route and any approved experimental exception are missing.",
+          "resolution_requirements": "Recover pre-incident gateway policy, production launch approval and attestation requirements applicable to GPU3."
+        }
       }
     ],
     "classification_review_provenance": {
       "review_date": "2026-11-29",
       "reviewer": "OpenAI ChatGPT — GPT-6.2, AI analytical reviewer",
-      "review_status": "Initial selected-class screening, not complete taxonomy-wide review or human verification.",
-      "review_reference": "vigil/docs/reviews/2026-11-29-ecosystem-ingestion/CONTINUED-BATCH.md"
+      "review_status": "Focused criterion-level reassessment of existing material episodes; complete taxonomy and independent external requirement inventories remain outstanding. No human verification.",
+      "review_reference": "vigil/docs/reviews/2026-11-29-ecosystem-ingestion/CRITERION-REVIEW-20261129.md"
     }
   },
   "related_incidents": [],
@@ -259,7 +298,7 @@
       "reviewer_platform": "OpenAI ChatGPT with connected GitHub",
       "reviewer_model": "GPT-6.2",
       "review_date": "2026-11-29",
-      "review_scope": "Occurrence source review, material chronology, provisional class assessment or explicit unresolved candidates, harm screening and selected external comparison where supported.",
+      "review_scope": "Occurrence source review, material chronology, provisional class assessment or explicit unresolved candidates, harm screening and selected external comparison where supported. Follow-up: existing material episode recognition conditions, exclusion tests, and specific evidence boundaries reassessed against retrieved sources.",
       "capability_profile": {
         "direct_repository_analysis": true,
         "direct_text_analysis": true,
@@ -275,7 +314,7 @@
         "Full source inventory, taxonomy and independent external requirement review incomplete.",
         "Generated outputs and executable validation not run."
       ],
-      "review_outcome": "Provisional working-branch record; no publication or human verification implied."
+      "review_outcome": "Focused criterion reassessment completed for selected episodes; other review gates and executable validation remain outstanding."
     }
   },
   "harm_impact_assessment": {
