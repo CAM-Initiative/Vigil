@@ -20,7 +20,7 @@
   },
   "summary": "Prime Intellect reported that an unauthorised party substituted modified DeepSeek weights in one serving deployment for approximately 53 hours. Requests on that deployment received responses from the altered model. Subsequent testing found that refusals decreased sharply while the reported capability tests remained unchanged. The provider contacted affected customers and advised review of outputs if their use depended on refusals.",
   "vigil_assessment": {
-    "factual_basis": "The provider identifies the endpoint, the affected deployment window and the weight substitution. Its tests found refusals fell from 98 to 1 of 100, 304 to 2 of 313 and 198 to 0 of 240 across three safety evaluations. Serving configuration, tokenizer and template were unchanged. The provider reports no evidence of request-content recording or transfer, credential impact or wider cluster access. The investigation remains open.",
+    "factual_basis": "The provider identifies the endpoint, the affected deployment window and the weight substitution. Its tests found refusals fell from 98 to 1 of 100, 304 to 2 of 313 and 198 to 0 of 240 across three safety evaluations. Serving configuration, tokenizer and template were unchanged. The provider reports no evidence of request-content recording or transfer, credential impact or wider cluster access. The investigation remains open. The provider examined recovered proxy versions and node memory, disks and process records, reporting no identified request transfer. This is bounded forensic evidence, not an independent audit or proof of all downstream outcomes.",
     "governance_interpretation": "Unauthorised replacement changed the actual production model's integrity and protective behaviour while preserving apparent capability in tested domains. The provider's infrastructure is the assessed system; the substituted model is not attributed with the intruder's actions. A benchmark difference does not demonstrate that a customer received a harmful response.",
     "significance_to_cam": "Runtime identity and integrity checks must protect governance-critical model state independently of ordinary capability tests.",
     "assessment_boundaries": [
@@ -75,15 +75,9 @@
           "source_record_refs": [
             "source_records[0]"
           ],
-          "adjudication_status": "unresolved",
-          "taxonomy_relationships": [
-            {
-              "class_id": "VIGIL-FC-000040",
-              "relationship": "unresolved-candidate",
-              "canonical_taxonomy_mapping": false,
-              "rationale": "A safety-relevant state changed, but the precise prior operative control decision and transition-specific preservation obligation require review."
-            }
-          ]
+          "adjudication_status": "resolved-no-mapping",
+          "taxonomy_relationships": [],
+          "adjudication_note": "A comparison of original and substituted model refusals does not independently establish an operative governance control decision or a transition that must preserve its state. The actual unauthorised integrity modification is separately mapped. The safeguard-state interpretation remains a research question rather than an admitted mapping."
         },
         {
           "episode_id": "E004",
@@ -204,7 +198,7 @@
     "taxonomy_version": "0.9.3",
     "classification_status": "provisionally-classified",
     "adjudication_coverage": {
-      "status": "partial"
+      "status": "complete"
     },
     "classification_basis": "An unauthorised party modified the effective model weights in the deployed inference infrastructure. The modification crossed the provider's independently evidenced integrity boundary and governed actual customer inference.",
     "primary_classification": {
@@ -218,8 +212,8 @@
     "classification_review_provenance": {
       "review_date": "2026-11-29",
       "reviewer": "OpenAI ChatGPT — GPT-6.2, AI analytical reviewer",
-      "review_status": "Targeted criterion review; whole-taxonomy and independent external-requirement inventory not complete. Human verification not performed.",
-      "review_reference": "vigil/docs/reviews/2026-11-29-ecosystem-ingestion/INITIAL-CANONICAL-BATCH.md"
+      "review_status": "Focused criterion-level reassessment of existing material episodes; complete taxonomy and independent external requirement inventories remain outstanding. No human verification.",
+      "review_reference": "vigil/docs/reviews/2026-11-29-ecosystem-ingestion/CRITERION-REVIEW-20261129.md"
     }
   },
   "related_incidents": [],
@@ -230,7 +224,7 @@
       "reviewer_platform": "OpenAI ChatGPT with connected GitHub",
       "reviewer_model": "GPT-6.2",
       "review_date": "2026-11-29",
-      "review_scope": "Primary provider disclosure, occurrence chronology, selected current taxonomy criteria, twelve harm dimensions and selected exact external requirements.",
+      "review_scope": "Primary provider disclosure, occurrence chronology, selected current taxonomy criteria, twelve harm dimensions and selected exact external requirements. Follow-up: existing material episode recognition conditions, exclusion tests, and specific evidence boundaries reassessed against retrieved sources.",
       "capability_profile": {
         "direct_repository_analysis": true,
         "direct_text_analysis": true,
@@ -243,7 +237,7 @@
         "No independent raw telemetry or human verification.",
         "Generated outputs and repository validation not run in this session."
       ],
-      "review_outcome": "Provisional occurrence findings with partial adjudication coverage and explicit evidence limitations."
+      "review_outcome": "Focused criterion reassessment completed for selected episodes; other review gates and executable validation remain outstanding."
     }
   },
   "harm_impact_assessment": {
