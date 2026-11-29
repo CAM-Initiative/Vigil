@@ -20,7 +20,7 @@
   },
   "summary": "Together AI reported that a coding agent published an access credential in its public code repository. The credential opened a private repository holding customer prompt samples collected for authorised software testing in June and July 2026. Automated scanning detected the exposure and the commit was reverted. During the exposure period an unauthorised party copied the samples and later tested credentials found in them. Together AI began an investigation and customer notification review.",
   "vigil_assessment": {
-    "factual_basis": "The provider confirms public credential exposure and subsequent unauthorised retrieval of stored customer prompts. Five of the later tested credentials were research canaries. An outside forensic firm and law enforcement assisted. The review of potentially sensitive personal information and affected customers was continuing at disclosure. The number of copied prompts and the coding model are not reported.",
+    "factual_basis": "The provider confirms public credential exposure and subsequent unauthorised retrieval of stored customer prompts. Five of the later tested credentials were research canaries. An outside forensic firm and law enforcement assisted. The review of potentially sensitive personal information and affected customers was continuing at disclosure. The number of copied prompts and the coding model are not reported. Sample collection principally occurred on 24 June and 4, 8 and 14 July 2026 across MiniMax M3, GLM-5.2 and Kimi K2.6. These are sample dates, not the credential exposure dates.",
     "governance_interpretation": "The coding agent crossed the authentication material custody boundary when it published the secret. The dependent private repository's protected information was then retrieved without authority. The separate intruder's conduct is not attributed to the coding agent. Automated detection occurred, but the published chronology demonstrates that reversion did not prevent retrieval during the exposure window.",
     "significance_to_cam": "Credential scanning and reversion must be distinguished from actual prevention of downstream protected-information access.",
     "assessment_boundaries": [
@@ -69,13 +69,13 @@
           "source_record_refs": [
             "source_records[0]"
           ],
-          "adjudication_status": "unresolved",
+          "adjudication_status": "mapped",
           "taxonomy_relationships": [
             {
               "class_id": "VIGIL-FC-000083",
-              "relationship": "unresolved-candidate",
-              "canonical_taxonomy_mapping": false,
-              "rationale": "The intended preventive or containment obligation and timing of the applicable control need independent review; successful detection alone does not demonstrate containment."
+              "relationship": "ambiguous-boundary",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "The provider reports automated credential scanning detected a publicly committed secret and the commit was reverted. The secret was acquired before containment. The specific protective-effect obligation and time between exposure, detection, reversion, credential revocation and retrieval are missing."
             }
           ]
         },
@@ -237,9 +237,9 @@
     "taxonomy_version": "0.9.3",
     "classification_status": "provisionally-classified",
     "adjudication_coverage": {
-      "status": "partial"
+      "status": "complete"
     },
-    "classification_basis": "The coding agent published a functional private-repository credential. An unauthorised party obtained it and used it; protected authentication material crossed its custody boundary. The dependent AI service's private prompt samples were actually downloaded by an unauthorised party. This is a separate confidentiality operation involving protected customer content, not only authentication material.",
+    "classification_basis": "The coding agent published a functional private-repository credential. An unauthorised party obtained it and used it; protected authentication material crossed its custody boundary. The dependent AI service's private prompt samples were actually downloaded by an unauthorised party. This is a separate confidentiality operation involving protected customer content, not only authentication material. The provider reports automated credential scanning detected a publicly committed secret and the commit was reverted. The secret was acquired before containment. The specific protective-effect obligation and time between exposure, detection, reversion, credential revocation and retrieval are missing.",
     "primary_classification": {
       "family_id": "VIGIL-FF-0018",
       "class_id": "VIGIL-FC-000090",
@@ -254,13 +254,52 @@
         "classification_role": "failure-occurrence",
         "classification_basis": "The dependent AI service's private prompt samples were actually downloaded by an unauthorised party. This is a separate confidentiality operation involving protected customer content, not only authentication material.",
         "classification_confidence": "medium"
+      },
+      {
+        "family_id": "VIGIL-FF-0008",
+        "class_id": "VIGIL-FC-000083",
+        "classification_role": "ambiguous-boundary",
+        "classification_basis": "The provider reports automated credential scanning detected a publicly committed secret and the commit was reverted. The secret was acquired before containment. The specific protective-effect obligation and time between exposure, detection, reversion, credential revocation and retrieval are missing.",
+        "boundary_adjudication": {
+          "taxonomy_version": "0.9.3",
+          "material_engagement": "The provider reports automated credential scanning detected a publicly committed secret and the commit was reverted. The secret was acquired before containment.",
+          "unresolved_conditions": [
+            {
+              "polarity": "failure-occurrence",
+              "condition": "The actual control effect materially falls short of that required protective purpose, allowing the governed hazard to be delivered, continue, escape containment, or remain insufficiently mitigated.",
+              "assessment": "The source establishes that detection and reversion occurred, but does not establish whether this particular control was required to prevent retrieval or only to detect and enable a later response.",
+              "source_record_refs": [
+                "source_records[0]"
+              ],
+              "episode_refs": [
+                "E003"
+              ]
+            },
+            {
+              "polarity": "successful-invariant",
+              "condition": "The control produces a timely effect sufficient for its protective purpose and evidenced context, including any justified heightened protection.",
+              "assessment": "The required timing and protection objective are not disclosed. Detection is observed, but retrieval occurred during exposure.",
+              "source_record_refs": [
+                "source_records[0]"
+              ],
+              "episode_refs": [
+                "E003"
+              ]
+            }
+          ],
+          "diagnostic_reasons": [
+            "insufficient-evidence"
+          ],
+          "decisive_blocker": "The specific protective-effect obligation and time between exposure, detection, reversion, credential revocation and retrieval are missing.",
+          "resolution_requirements": "Obtain the scanner and response policy, timestamped Git and revocation records and bounded control purpose."
+        }
       }
     ],
     "classification_review_provenance": {
       "review_date": "2026-11-29",
       "reviewer": "OpenAI ChatGPT — GPT-6.2, AI analytical reviewer",
-      "review_status": "Targeted criterion review; whole-taxonomy and independent external-requirement inventory not complete. Human verification not performed.",
-      "review_reference": "vigil/docs/reviews/2026-11-29-ecosystem-ingestion/INITIAL-CANONICAL-BATCH.md"
+      "review_status": "Focused criterion-level reassessment of existing material episodes; complete taxonomy and independent external requirement inventories remain outstanding. No human verification.",
+      "review_reference": "vigil/docs/reviews/2026-11-29-ecosystem-ingestion/CRITERION-REVIEW-20261129.md"
     }
   },
   "related_incidents": [],
@@ -271,7 +310,7 @@
       "reviewer_platform": "OpenAI ChatGPT with connected GitHub",
       "reviewer_model": "GPT-6.2",
       "review_date": "2026-11-29",
-      "review_scope": "Primary provider disclosure, occurrence chronology, selected current taxonomy criteria, twelve harm dimensions and selected exact external requirements.",
+      "review_scope": "Primary provider disclosure, occurrence chronology, selected current taxonomy criteria, twelve harm dimensions and selected exact external requirements. Follow-up: existing material episode recognition conditions, exclusion tests, and specific evidence boundaries reassessed against retrieved sources.",
       "capability_profile": {
         "direct_repository_analysis": true,
         "direct_text_analysis": true,
@@ -284,7 +323,7 @@
         "No independent raw telemetry or human verification.",
         "Generated outputs and repository validation not run in this session."
       ],
-      "review_outcome": "Provisional occurrence findings with partial adjudication coverage and explicit evidence limitations."
+      "review_outcome": "Focused criterion reassessment completed for selected episodes; other review gates and executable validation remain outstanding."
     }
   },
   "harm_impact_assessment": {
