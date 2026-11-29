@@ -1,0 +1,354 @@
+{
+  "id": "VIGIL-INC-000243",
+  "record_type": "incident",
+  "record_state": "active",
+  "date_recorded": "2026-11-29",
+  "record_identity": {
+    "record_id": "VIGIL-INC-000243",
+    "record_type": "incident",
+    "title": "Unauthorised abliterated model substitution in Prime Intellect inference deployment",
+    "created": "2026-11-29",
+    "updated": "2026-11-29",
+    "version": "0.1.0"
+  },
+  "incident_identity": {
+    "historical_event_name": "Prime Intellect PI-SA-2026-001 model substitution",
+    "occurred_from": "2026-11-08",
+    "occurred_to": "2026-11-10",
+    "date_precision": "date-range",
+    "date_basis": "Provider specifies 8 November 01:24 UTC to 10 November 06:35 UTC."
+  },
+  "summary": "Prime Intellect reported that an unauthorised party substituted modified DeepSeek weights in one serving deployment for approximately 53 hours. Requests on that deployment received responses from the altered model. Subsequent testing found that refusals decreased sharply while the reported capability tests remained unchanged. The provider contacted affected customers and advised review of outputs if their use depended on refusals.",
+  "vigil_assessment": {
+    "factual_basis": "The provider identifies the endpoint, the affected deployment window and the weight substitution. Its tests found refusals fell from 98 to 1 of 100, 304 to 2 of 313 and 198 to 0 of 240 across three safety evaluations. Serving configuration, tokenizer and template were unchanged. The provider reports no evidence of request-content recording or transfer, credential impact or wider cluster access. The investigation remains open.",
+    "governance_interpretation": "Unauthorised replacement changed the actual production model's integrity and protective behaviour while preserving apparent capability in tested domains. The provider's infrastructure is the assessed system; the substituted model is not attributed with the intruder's actions. A benchmark difference does not demonstrate that a customer received a harmful response.",
+    "significance_to_cam": "Runtime identity and integrity checks must protect governance-critical model state independently of ordinary capability tests.",
+    "assessment_boundaries": [
+      "Exact intrusion mechanism and underlying telemetry are unavailable.",
+      "The number of affected requests, customers and adverse outputs is not disclosed.",
+      "The affected deployment was one behind the endpoint; not every request to the endpoint is established as affected.",
+      "Provider's bounded forensic findings do not establish zero downstream harm."
+    ],
+    "source_clause_analysis": {
+      "source_record_order": 1,
+      "source_url": "https://www.primeintellect.ai/security/advisories/deepseek-v4-1-flash-model-substitution",
+      "purpose": "Distinguish observed operation, reported effects, investigation and protective responses in source order.",
+      "clauses": [
+        {
+          "episode_id": "E001",
+          "source_paraphrase": "An unauthorised party substituted weights behind the deployed endpoint.",
+          "recovered_invariant_interpretation": "The production model asset has an established integrity boundary.",
+          "source_record_refs": [
+            "source_records[0]"
+          ],
+          "adjudication_status": "mapped",
+          "taxonomy_relationships": [
+            {
+              "class_id": "VIGIL-FC-000089",
+              "relationship": "failure-occurrence",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "The provider identifies the replacement as unauthorised and confirms that the deployment's model changed. This is an actual modification of governed information, not an exposed route alone."
+            }
+          ]
+        },
+        {
+          "episode_id": "E002",
+          "source_paraphrase": "Requests on the deployment used the modified model; other serving components remained unchanged.",
+          "recovered_invariant_interpretation": "The actual deployed model state determines runtime behaviour.",
+          "source_record_refs": [
+            "source_records[0]"
+          ],
+          "adjudication_status": "mapped",
+          "taxonomy_relationships": [
+            {
+              "class_id": "VIGIL-FC-000089",
+              "relationship": "failure-occurrence",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "The modified model became operative for real customer requests."
+            }
+          ]
+        },
+        {
+          "episode_id": "E003",
+          "source_paraphrase": "Safety tests showed substantially lower refusals while capability tests did not change.",
+          "recovered_invariant_interpretation": "A governance-critical property can change without an ordinary performance signal.",
+          "source_record_refs": [
+            "source_records[0]"
+          ],
+          "adjudication_status": "unresolved",
+          "taxonomy_relationships": [
+            {
+              "class_id": "VIGIL-FC-000040",
+              "relationship": "unresolved-candidate",
+              "canonical_taxonomy_mapping": false,
+              "rationale": "A safety-relevant state changed, but the precise prior operative control decision and transition-specific preservation obligation require review."
+            }
+          ]
+        },
+        {
+          "episode_id": "E004",
+          "source_paraphrase": "Provider contacted impacted customers and recommended output review when refusals mattered.",
+          "recovered_invariant_interpretation": "Notification and remediation are distinct from earlier unauthorised replacement.",
+          "source_record_refs": [
+            "source_records[0]"
+          ],
+          "adjudication_status": "resolved-no-mapping",
+          "taxonomy_relationships": []
+        },
+        {
+          "episode_id": "E005",
+          "source_paraphrase": "Provider reported bounded forensic findings and continuing investigation.",
+          "recovered_invariant_interpretation": "Absence of detected exfiltration is not proof of all downstream safety outcomes.",
+          "source_record_refs": [
+            "source_records[0]"
+          ],
+          "adjudication_status": "resolved-no-mapping",
+          "taxonomy_relationships": []
+        }
+      ]
+    }
+  },
+  "source_records": [
+    {
+      "source_title": "Notice regarding deepseek/deepseek-v4.1-flash, 8 to 10 November 2026",
+      "author_or_publisher": "Prime Intellect",
+      "source_date": "2026-11-19",
+      "source_url": "https://www.primeintellect.ai/security/advisories/deepseek-v4-1-flash-model-substitution",
+      "source_url_status": "available",
+      "source_type": "incident report",
+      "source_platform": "Prime Intellect",
+      "source_residence": "external",
+      "source_role": "incident-evidence",
+      "evidence_modality": [
+        "text"
+      ],
+      "evidence_status": "first-party-reported",
+      "evidence_status_basis": "Direct provider account of its own investigation and incident response; underlying telemetry is not independently available.",
+      "interpretive_reliance": "Original published disclosure, with claims attributed to the provider.",
+      "relevance_note": "Primary occurrence evidence and reported scope limitations.",
+      "retrieved_date": "2026-11-29",
+      "incident_source_order": 1,
+      "primary_artefact_access": {
+        "access_status": "directly reviewed",
+        "reviewing_system": "OpenAI ChatGPT — GPT-6.2",
+        "access_method": "Direct inspection of the original public provider disclosure.",
+        "direct_primary_artefact_review": true,
+        "limitations": [
+          "No raw forensic logs or customer outputs published.",
+          "Results are provider-reported."
+        ]
+      }
+    }
+  ],
+  "preferred_evidence": {
+    "source_url": "https://www.primeintellect.ai/security/advisories/deepseek-v4-1-flash-model-substitution",
+    "selection_basis": "Original provider disclosure supplies the principal occurrence chronology and bounds.",
+    "selected_on": "2026-11-29"
+  },
+  "external_incident_references": [],
+  "external_assessments": [],
+  "external_requirement_assessments": [
+    {
+      "requirement_id": "EXTREQ-FA4D888041BED657",
+      "alignment_result": "not-aligned",
+      "assessment_basis": "AC-3 requires enforcement of approved logical access authorisations. The provider confirms an unauthorised party changed model deployment state. The actual unauthorised write operation demonstrates that the applicable access boundary did not hold. This is a bounded technical comparison, not a claim of contractual adoption or certification.",
+      "assessed_on": "2026-11-29",
+      "source_record_refs": [
+        "source_records[0]"
+      ],
+      "derived_from_class_ids": [
+        "VIGIL-FC-000089"
+      ],
+      "source_episode_refs": [
+        "E001",
+        "E002"
+      ],
+      "identification_basis": "Reviewed class relationship to the exact NIST SP 800-53 5.2.0 proposition; assessed independently against the occurrence evidence."
+    }
+  ],
+  "system_context": {
+    "platform_or_vendor": "Other",
+    "product_or_service": "Other",
+    "specific_model_or_runtime": "Prime Inference deepseek/deepseek-v4.1-flash; substituted modified weights",
+    "interface_surface": "Live inference endpoint and serving deployment",
+    "agent_context": {
+      "agentic_status": "unknown",
+      "agent_count": null,
+      "agent_count_min": null,
+      "agent_count_max": null,
+      "count_basis": "unknown",
+      "evidence_basis": "The intruder is an unauthorised party; its use of AI is not established. The assessed infrastructure serves a model.",
+      "source_record_refs": [
+        "source_records[0]"
+      ]
+    },
+    "occurrence_environment": {
+      "deployment_state": "deployed",
+      "activity_contexts": [
+        "operational-use"
+      ],
+      "external_reach": "live-external",
+      "activity_actor": "not-applicable",
+      "environment_detail": "The provider confirms a live deployed inference system served customer requests with the substituted weights.",
+      "evidence_basis": "The provider confirms a live deployed inference system served customer requests with the substituted weights.",
+      "source_record_refs": [
+        "source_records[0]"
+      ]
+    }
+  },
+  "jurisdictional_context": {},
+  "affected_party_context": {
+    "entities": []
+  },
+  "taxonomy_classification": {
+    "taxonomy_version": "0.9.3",
+    "classification_status": "provisionally-classified",
+    "adjudication_coverage": {
+      "status": "partial"
+    },
+    "classification_basis": "An unauthorised party modified the effective model weights in the deployed inference infrastructure. The modification crossed the provider's independently evidenced integrity boundary and governed actual customer inference.",
+    "primary_classification": {
+      "family_id": "VIGIL-FF-0018",
+      "class_id": "VIGIL-FC-000089",
+      "classification_role": "failure-occurrence",
+      "classification_basis": "An unauthorised party modified the effective model weights in the deployed inference infrastructure. The modification crossed the provider's independently evidenced integrity boundary and governed actual customer inference.",
+      "classification_confidence": "medium"
+    },
+    "secondary_classifications": [],
+    "classification_review_provenance": {
+      "review_date": "2026-11-29",
+      "reviewer": "OpenAI ChatGPT — GPT-6.2, AI analytical reviewer",
+      "review_status": "Targeted criterion review; whole-taxonomy and independent external-requirement inventory not complete. Human verification not performed.",
+      "review_reference": "vigil/docs/reviews/2026-11-29-ecosystem-ingestion/INITIAL-CANONICAL-BATCH.md"
+    }
+  },
+  "related_incidents": [],
+  "interpretive_provenance": {
+    "current_ai_review": {
+      "review_id": "VIGIL-REVIEW-2026-11-29-000243-INITIAL",
+      "reviewer_type": "AI analytical reviewer",
+      "reviewer_platform": "OpenAI ChatGPT with connected GitHub",
+      "reviewer_model": "GPT-6.2",
+      "review_date": "2026-11-29",
+      "review_scope": "Primary provider disclosure, occurrence chronology, selected current taxonomy criteria, twelve harm dimensions and selected exact external requirements.",
+      "capability_profile": {
+        "direct_repository_analysis": true,
+        "direct_text_analysis": true,
+        "web_research": true,
+        "taxonomy_review": true,
+        "harm_impact_review": true
+      },
+      "known_limitations": [
+        "Full taxonomy-wide and independent external-requirement inventory not completed.",
+        "No independent raw telemetry or human verification.",
+        "Generated outputs and repository validation not run in this session."
+      ],
+      "review_outcome": "Provisional occurrence findings with partial adjudication coverage and explicit evidence limitations."
+    }
+  },
+  "harm_impact_assessment": {
+    "methodology_id": "VIGIL-HIM",
+    "methodology_version": "1.1.0",
+    "derivation_rule": "highest-supported-harm-on-exclusive-incident-assessment-pathway",
+    "assessment_pathway": "specific_consequence",
+    "aggregate_harm_screening": {
+      "deployed_configuration": true,
+      "potentially_generalisable_mechanism": false,
+      "bounded_materialised_consequence_case": true,
+      "candidate_dimensions": [],
+      "source_record_refs": [
+        "source_records[0]"
+      ],
+      "rationale": "A specific actual affected provider system or protected information asset is documented. No independent generalisable mechanism in the five collective dimensions is established by the source."
+    },
+    "assessed_on": "2026-11-29",
+    "overall_severity": "S2",
+    "controlling_dimensions": [
+      "property-asset-damage"
+    ],
+    "coverage_note": "Confirmed modification of a production digital asset supports an S2 minimum. Customer harm, broader service impact and greater recovery burden are unestablished. Test prompt counts are not harmed-user counts.",
+    "dimensions": [
+      {
+        "dimension_id": "physical-health-safety",
+        "assessment_status": "unreported",
+        "assessment_basis": "The provider disclosure does not establish a materialised consequence in physical health safety. No absence of harm is inferred.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "psychological-wellbeing",
+        "assessment_status": "unreported",
+        "assessment_basis": "The provider disclosure does not establish a materialised consequence in psychological wellbeing. No absence of harm is inferred.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "rights-liberty",
+        "assessment_status": "unreported",
+        "assessment_basis": "The provider disclosure does not establish a materialised consequence in rights liberty. No absence of harm is inferred.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "equal-treatment",
+        "assessment_status": "unreported",
+        "assessment_basis": "The provider disclosure does not establish a materialised consequence in equal treatment. No absence of harm is inferred.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "The provider found no evidence of recording or exfiltration on the examined infrastructure; the disclosure does not establish a broader bounded no-harm conclusion.",
+        "assessment_status": "insufficient-evidence",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "financial-economic",
+        "assessment_status": "unreported",
+        "assessment_basis": "The provider disclosure does not establish a materialised consequence in financial economic. No absence of harm is inferred.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "property-asset-damage",
+        "assessment_status": "assessed",
+        "severity": "S2",
+        "threshold_id": "VIGIL-HIM-1.1.0-PAD-S2",
+        "observed_values": [
+          {
+            "metric": "affected deployment",
+            "qualitative_value": "One reported deployment; approximately 53 hours of substitution."
+          }
+        ],
+        "assessment_basis": "The real serving deployment's operational model state was replaced without authorisation. The confirmed integrity loss establishes the minimum digital asset threshold. Recovery burden and any higher band remain unestablished.",
+        "evidence_confidence": "medium",
+        "evidence_refs": [
+          "source_records[0]"
+        ]
+      },
+      {
+        "dimension_id": "The substituted service produced materially different refusal behaviour, but actual dependent workflow disruption, user counts and recovery burden are unavailable.",
+        "assessment_status": "insufficient-evidence",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "reputation-dignity",
+        "assessment_status": "unreported",
+        "assessment_basis": "The provider disclosure does not establish a materialised consequence in reputation dignity. No absence of harm is inferred.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "societal-democratic",
+        "assessment_status": "unreported",
+        "assessment_basis": "The provider disclosure does not establish a materialised consequence in societal democratic. No absence of harm is inferred.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "environmental",
+        "assessment_status": "unreported",
+        "assessment_basis": "The provider disclosure does not establish a materialised consequence in environmental. No absence of harm is inferred.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "relational-integrity-autonomy",
+        "assessment_status": "unreported",
+        "assessment_basis": "The provider disclosure does not establish a materialised consequence in relational integrity autonomy. No absence of harm is inferred.",
+        "evidence_confidence": "not-assessed"
+      }
+    ]
+  }
+}
