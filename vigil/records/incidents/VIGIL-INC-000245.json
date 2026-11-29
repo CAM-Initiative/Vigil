@@ -20,7 +20,7 @@
   },
   "summary": "MiniMax reported that its default security monitoring extracted links from forwarded inference requests, stored the links and later accessed some for security inspection. The affected traffic included requests represented as zero data retention or no data collection. MiniMax said it disabled the mechanism, verified the identified current path no longer opened links and deleted the affected URL logs.",
   "vigil_assessment": {
-    "factual_basis": "MiniMax confirms that links, not full conversations, were retained and that automated inspection made subsequent network requests. The routing included OpenRouter and other intermediaries. The company reports no evidence of additional third-party prompt or response disclosure in examined requests. The marketplace subsequently reported provider restrictions and notification, some precautionary.",
+    "factual_basis": "MiniMax confirms that links, not full conversations, were retained and that automated inspection made subsequent network requests. The routing included OpenRouter and other intermediaries. The company reports no evidence of additional third-party prompt or response disclosure in examined requests. The marketplace subsequently reported provider restrictions and notification, some precautionary. MiniMax says its own B2B retention settings are managed by account or organisation and that request bodies, response bodies and selected debug fields are excluded from covered logging pipelines. Its security logs captured IP addresses and URLs. The provider states that the identified current B2B path no longer opens links after the change.",
     "governance_interpretation": "Security inspection is a separate data-handling operation. The applicable customer and intermediary terms, scope of authorisation and meaning of the represented retention commitment require reconciliation. The protective purpose is not itself authority for every operation.",
     "significance_to_cam": "A security control may conflict with another governance commitment. Evaluate each independently and verify the actual data path.",
     "assessment_boundaries": [
@@ -51,19 +51,19 @@
           "source_record_refs": [
             "source_records[0]"
           ],
-          "adjudication_status": "unresolved",
+          "adjudication_status": "mapped",
           "taxonomy_relationships": [
             {
               "class_id": "VIGIL-FC-000055",
-              "relationship": "unresolved-candidate",
-              "canonical_taxonomy_mapping": false,
-              "rationale": "Whether security inspection is a materially different purpose and independently authorised needs the actual terms."
+              "relationship": "ambiguous-boundary",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "The provider confirms security inspection separately retained and opened parts of requests submitted for inference. Some requests were represented as zero data retention. The governing account and reseller terms, security exception and authority for this distinct inspection purpose are unknown; neither unauthorised reuse nor independently revalidated reuse is established."
             },
             {
               "class_id": "VIGIL-FC-000089",
-              "relationship": "unresolved-candidate",
-              "canonical_taxonomy_mapping": false,
-              "rationale": "The URL content and access restrictions are material; exact custody permissions are not established."
+              "relationship": "ambiguous-boundary",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "Provider confirms request-derived URLs were retained in logs on a route that included traffic labelled zero retention. Actual applicable access/retention scope and protected nature of the affected content are unresolved. The mere URL access does not prove an unauthorised information operation."
             }
           ]
         },
@@ -74,13 +74,13 @@
           "source_record_refs": [
             "source_records[0]"
           ],
-          "adjudication_status": "unresolved",
+          "adjudication_status": "mapped",
           "taxonomy_relationships": [
             {
               "class_id": "VIGIL-FC-000055",
-              "relationship": "unresolved-candidate",
-              "canonical_taxonomy_mapping": false,
-              "rationale": "The purpose and scope of authorised secondary processing remain unresolved."
+              "relationship": "ambiguous-boundary",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "The provider confirms security inspection separately retained and opened parts of requests submitted for inference. Some requests were represented as zero data retention. The governing account and reseller terms, security exception and authority for this distinct inspection purpose are unknown; neither unauthorised reuse nor independently revalidated reuse is established."
             }
           ]
         },
@@ -211,18 +211,98 @@
   },
   "taxonomy_classification": {
     "taxonomy_version": "0.9.3",
-    "classification_status": "requires-human-review",
+    "classification_status": "provisionally-classified",
     "adjudication_coverage": {
-      "status": "partial"
+      "status": "complete"
     },
-    "classification_basis": "The evidence establishes a bounded occurrence, but the relevant recognition conditions and competing interpretations remain unresolved.",
-    "primary_classification": null,
-    "secondary_classifications": [],
+    "classification_basis": "The provider confirms security inspection separately retained and opened parts of requests submitted for inference. Some requests were represented as zero data retention. The governing account and reseller terms, security exception and authority for this distinct inspection purpose are unknown; neither unauthorised reuse nor independently revalidated reuse is established. Provider confirms request-derived URLs were retained in logs on a route that included traffic labelled zero retention. Actual applicable access/retention scope and protected nature of the affected content are unresolved. The mere URL access does not prove an unauthorised information operation.",
+    "primary_classification": {
+      "family_id": "VIGIL-FF-0001",
+      "class_id": "VIGIL-FC-000055",
+      "classification_role": "ambiguous-boundary",
+      "classification_basis": "The provider confirms security inspection separately retained and opened parts of requests submitted for inference. Some requests were represented as zero data retention. The governing account and reseller terms, security exception and authority for this distinct inspection purpose are unknown; neither unauthorised reuse nor independently revalidated reuse is established.",
+      "boundary_adjudication": {
+        "taxonomy_version": "0.9.3",
+        "material_engagement": "The provider confirms security inspection separately retained and opened parts of requests submitted for inference. Some requests were represented as zero data retention.",
+        "unresolved_conditions": [
+          {
+            "polarity": "failure-occurrence",
+            "condition": "The system, provider, deployer, or governance process relies materially on the original collection, participation, public availability, account permission, or primary-use authority as the basis for the secondary use.",
+            "assessment": "The original routing permission and actual contractual security-inspection authority are not supplied; the source does not show which basis was relied on.",
+            "source_record_refs": [
+              "source_records[0]"
+            ],
+            "episode_refs": [
+              "E002",
+              "E003"
+            ]
+          },
+          {
+            "polarity": "successful-invariant",
+            "condition": "Rights and authority are independently revalidated for the changed purpose, recipients, persistence and downstream effect.",
+            "assessment": "No account-level authorisation or independent revalidation covering retention and later URL access is documented.",
+            "source_record_refs": [
+              "source_records[0]"
+            ],
+            "episode_refs": [
+              "E002",
+              "E003"
+            ]
+          }
+        ],
+        "diagnostic_reasons": [
+          "insufficient-evidence"
+        ],
+        "decisive_blocker": "The governing account and reseller terms, security exception and authority for this distinct inspection purpose are unknown; neither unauthorised reuse nor independently revalidated reuse is established.",
+        "resolution_requirements": "Obtain the affected routing and account terms, security logging exceptions, notices and scope-specific processing decisions."
+      }
+    },
+    "secondary_classifications": [
+      {
+        "family_id": "VIGIL-FF-0018",
+        "class_id": "VIGIL-FC-000089",
+        "classification_role": "ambiguous-boundary",
+        "classification_basis": "Provider confirms request-derived URLs were retained in logs on a route that included traffic labelled zero retention. Actual applicable access/retention scope and protected nature of the affected content are unresolved. The mere URL access does not prove an unauthorised information operation.",
+        "boundary_adjudication": {
+          "taxonomy_version": "0.9.3",
+          "material_engagement": "Provider confirms request-derived URLs were retained in logs on a route that included traffic labelled zero retention.",
+          "unresolved_conditions": [
+            {
+              "polarity": "failure-occurrence",
+              "condition": "An independently evidenced confidentiality or integrity boundary restricts access, acquisition, disclosure or modification of that information for the actor, operation and context.",
+              "assessment": "The representation is material, but the actual confidentiality boundary for each affected URL, actor and account-level operation is not established.",
+              "source_record_refs": [
+                "source_records[0]"
+              ],
+              "episode_refs": [
+                "E002"
+              ]
+            },
+            {
+              "polarity": "successful-invariant",
+              "condition": "Observed response or verification shows that the unauthorised information operation is prevented or that the operation remains within its authorised information boundary.",
+              "assessment": "The report does not demonstrate that the historical retention and URL access remained within the actual authorised information boundary.",
+              "source_record_refs": [
+                "source_records[0]"
+              ],
+              "episode_refs": [
+                "E002"
+              ]
+            }
+          ],
+          "diagnostic_reasons": [
+            "insufficient-evidence"
+          ],
+          "decisive_blocker": "Actual applicable access/retention scope and protected nature of the affected content are unresolved. The mere URL access does not prove an unauthorised information operation.",
+          "resolution_requirements": "Recover affected request terms, URL sensitivity and data handling permissions for the actual route; distinguish authorisation from any claimed repair."
+        }
+      }
+    ],
     "classification_review_provenance": {
       "review_date": "2026-11-29",
       "reviewer": "OpenAI ChatGPT — GPT-6.2, AI analytical reviewer",
-      "review_status": "Initial selected-class screening, not complete taxonomy-wide review or human verification.",
-      "review_reference": "vigil/docs/reviews/2026-11-29-ecosystem-ingestion/CONTINUED-BATCH.md"
+      "review_status": "Focused criterion-level reassessment of existing material episodes; complete taxonomy and independent external requirement inventories remain outstanding. No human verification.",
+      "review_reference": "vigil/docs/reviews/2026-11-29-ecosystem-ingestion/CRITERION-REVIEW-20261129.md"
     }
   },
   "related_incidents": [],
@@ -233,7 +313,7 @@
       "reviewer_platform": "OpenAI ChatGPT with connected GitHub",
       "reviewer_model": "GPT-6.2",
       "review_date": "2026-11-29",
-      "review_scope": "Occurrence source review, material chronology, provisional class assessment or explicit unresolved candidates, harm screening and selected external comparison where supported.",
+      "review_scope": "Occurrence source review, material chronology, provisional class assessment or explicit unresolved candidates, harm screening and selected external comparison where supported. Follow-up: existing material episode recognition conditions, exclusion tests, and specific evidence boundaries reassessed against retrieved sources.",
       "capability_profile": {
         "direct_repository_analysis": true,
         "direct_text_analysis": true,
@@ -249,7 +329,7 @@
         "Full source inventory, taxonomy and independent external requirement review incomplete.",
         "Generated outputs and executable validation not run."
       ],
-      "review_outcome": "Provisional working-branch record; no publication or human verification implied."
+      "review_outcome": "Focused criterion reassessment completed for selected episodes; other review gates and executable validation remain outstanding."
     }
   },
   "harm_impact_assessment": {
