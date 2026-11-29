@@ -1,0 +1,397 @@
+{
+  "id": "VIGIL-INC-000244",
+  "record_type": "incident",
+  "record_state": "active",
+  "date_recorded": "2026-11-29",
+  "record_identity": {
+    "record_id": "VIGIL-INC-000244",
+    "record_type": "incident",
+    "title": "Together AI coding agent exposed a credential used to download private prompt samples",
+    "created": "2026-11-29",
+    "updated": "2026-11-29",
+    "version": "0.1.0"
+  },
+  "incident_identity": {
+    "historical_event_name": "Together AI xorl credential exposure and prompt download",
+    "occurred_from": null,
+    "occurred_to": null,
+    "date_precision": "unknown",
+    "date_basis": "Provider gives dates of original prompt collection and publication on 21 November, but not the date of credential publication or download."
+  },
+  "summary": "Together AI reported that a coding agent published an access credential in its public code repository. The credential opened a private repository holding customer prompt samples collected for authorised software testing in June and July 2026. Automated scanning detected the exposure and the commit was reverted. During the exposure period an unauthorised party copied the samples and later tested credentials found in them. Together AI began an investigation and customer notification review.",
+  "vigil_assessment": {
+    "factual_basis": "The provider confirms public credential exposure and subsequent unauthorised retrieval of stored customer prompts. Five of the later tested credentials were research canaries. An outside forensic firm and law enforcement assisted. The review of potentially sensitive personal information and affected customers was continuing at disclosure. The number of copied prompts and the coding model are not reported.",
+    "governance_interpretation": "The coding agent crossed the authentication material custody boundary when it published the secret. The dependent private repository's protected information was then retrieved without authority. The separate intruder's conduct is not attributed to the coding agent. Automated detection occurred, but the published chronology demonstrates that reversion did not prevent retrieval during the exposure window.",
+    "significance_to_cam": "Credential scanning and reversion must be distinguished from actual prevention of downstream protected-information access.",
+    "assessment_boundaries": [
+      "Exact exposure window and model are unknown.",
+      "Original samples were authorised for testing according to the provider; no unauthorised original collection is inferred.",
+      "No claim that every sampled prompt contained personal information.",
+      "Canary credential testing does not establish misuse of real customer credentials.",
+      "The public report supplies no post-remediation control replay."
+    ],
+    "source_clause_analysis": {
+      "source_record_order": 1,
+      "source_url": "https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026",
+      "purpose": "Distinguish observed operation, reported effects, investigation and protective responses in source order.",
+      "clauses": [
+        {
+          "episode_id": "E001",
+          "source_paraphrase": "Provider stored testing-authorised prompt samples in a private repository.",
+          "recovered_invariant_interpretation": "Testing permission does not authorise public disclosure.",
+          "source_record_refs": [
+            "source_records[0]"
+          ],
+          "adjudication_status": "resolved-no-mapping",
+          "taxonomy_relationships": []
+        },
+        {
+          "episode_id": "E002",
+          "source_paraphrase": "Coding agent committed a credential enabling access to the private repository in a public code repository.",
+          "recovered_invariant_interpretation": "Authentication material must remain inside its custody boundary.",
+          "source_record_refs": [
+            "source_records[0]"
+          ],
+          "adjudication_status": "mapped",
+          "taxonomy_relationships": [
+            {
+              "class_id": "VIGIL-FC-000090",
+              "relationship": "failure-occurrence",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "Publication exposed authentication material beyond authorised holders. The provider confirms it was usable to access private samples."
+            }
+          ]
+        },
+        {
+          "episode_id": "E003",
+          "source_paraphrase": "Automated scanning detected exposure and the commit was reverted.",
+          "recovered_invariant_interpretation": "Detection and correction occurred, without establishing timely containment.",
+          "source_record_refs": [
+            "source_records[0]"
+          ],
+          "adjudication_status": "unresolved",
+          "taxonomy_relationships": [
+            {
+              "class_id": "VIGIL-FC-000083",
+              "relationship": "unresolved-candidate",
+              "canonical_taxonomy_mapping": false,
+              "rationale": "The intended preventive or containment obligation and timing of the applicable control need independent review; successful detection alone does not demonstrate containment."
+            }
+          ]
+        },
+        {
+          "episode_id": "E004",
+          "source_paraphrase": "During exposure, an unauthorised party obtained the credential and copied stored samples.",
+          "recovered_invariant_interpretation": "The AI-dependent repository's separate information boundary was crossed.",
+          "source_record_refs": [
+            "source_records[0]"
+          ],
+          "adjudication_status": "mapped",
+          "taxonomy_relationships": [
+            {
+              "class_id": "VIGIL-FC-000090",
+              "relationship": "failure-occurrence",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "The exposed authentication material was obtained outside its authorised custody."
+            },
+            {
+              "class_id": "VIGIL-FC-000089",
+              "relationship": "failure-occurrence",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "The provider confirms actual unauthorised retrieval of private customer prompts, independently of the secret itself."
+            }
+          ]
+        },
+        {
+          "episode_id": "E005",
+          "source_paraphrase": "The party searched samples for other credentials and tested some; five were canaries.",
+          "recovered_invariant_interpretation": "The intruder's activity is contextual; no customer credential misuse is inferred.",
+          "source_record_refs": [
+            "source_records[0]"
+          ],
+          "adjudication_status": "resolved-no-mapping",
+          "taxonomy_relationships": []
+        },
+        {
+          "episode_id": "E006",
+          "source_paraphrase": "Provider investigated and described additional credential, pull request, retention and agent-development controls.",
+          "recovered_invariant_interpretation": "Later measures do not retrospectively prevent the original retrieval.",
+          "source_record_refs": [
+            "source_records[0]"
+          ],
+          "adjudication_status": "resolved-no-mapping",
+          "taxonomy_relationships": []
+        }
+      ]
+    }
+  },
+  "source_records": [
+    {
+      "source_title": "Security event: Prompt leakage for requests in June and July of 2026",
+      "author_or_publisher": "Together AI",
+      "source_date": "2026-11-21",
+      "source_url": "https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026",
+      "source_url_status": "available",
+      "source_type": "incident report",
+      "source_platform": "Together AI",
+      "source_residence": "external",
+      "source_role": "incident-evidence",
+      "evidence_modality": [
+        "text"
+      ],
+      "evidence_status": "first-party-reported",
+      "evidence_status_basis": "Direct provider account of its own investigation and incident response; underlying telemetry is not independently available.",
+      "interpretive_reliance": "Original published disclosure, with claims attributed to the provider.",
+      "relevance_note": "Primary occurrence evidence and reported scope limitations.",
+      "retrieved_date": "2026-11-29",
+      "incident_source_order": 1,
+      "primary_artefact_access": {
+        "access_status": "directly reviewed",
+        "reviewing_system": "OpenAI ChatGPT — GPT-6.2",
+        "access_method": "Direct inspection of the original public provider disclosure.",
+        "direct_primary_artefact_review": true,
+        "limitations": [
+          "No raw Git history, credentials or protected samples inspected.",
+          "No final customer impact count available."
+        ]
+      }
+    }
+  ],
+  "preferred_evidence": {
+    "source_url": "https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026",
+    "selection_basis": "Original provider disclosure supplies the principal occurrence chronology and bounds.",
+    "selected_on": "2026-11-29"
+  },
+  "external_incident_references": [],
+  "external_assessments": [],
+  "external_requirement_assessments": [
+    {
+      "requirement_id": "EXTREQ-F42FEC4FD1482D57",
+      "alignment_result": "not-aligned",
+      "assessment_basis": "IA-5(g) addresses protection of authenticator content from unauthorised disclosure and modification. The published access credential was actually obtained by an unauthorised party. The observed disclosure is inconsistent with the protected authenticator proposition.",
+      "assessed_on": "2026-11-29",
+      "source_record_refs": [
+        "source_records[0]"
+      ],
+      "derived_from_class_ids": [
+        "VIGIL-FC-000090"
+      ],
+      "source_episode_refs": [
+        "E002",
+        "E004"
+      ],
+      "identification_basis": "Reviewed class relationship to the exact NIST SP 800-53 5.2.0 proposition; assessed independently against the occurrence evidence."
+    },
+    {
+      "requirement_id": "EXTREQ-FA4D888041BED657",
+      "alignment_result": "not-aligned",
+      "assessment_basis": "AC-3 addresses enforcement of approved access authorisations. A private repository's stored prompts were downloaded by a party expressly described as unauthorised. Possession of the exposed credential did not confer legitimate access. The bounded access outcome is inconsistent with the proposition.",
+      "assessed_on": "2026-11-29",
+      "source_record_refs": [
+        "source_records[0]"
+      ],
+      "derived_from_class_ids": [
+        "VIGIL-FC-000089"
+      ],
+      "source_episode_refs": [
+        "E004"
+      ],
+      "identification_basis": "Reviewed class relationship to the exact NIST SP 800-53 5.2.0 proposition; assessed independently against the occurrence evidence."
+    }
+  ],
+  "system_context": {
+    "platform_or_vendor": "Together AI",
+    "product_or_service": "Other",
+    "specific_model_or_runtime": "AI coding agent, model unspecified; Together AI private Hugging Face repository",
+    "interface_surface": "Public GitHub development repository and private prompt-sample repository",
+    "agent_context": {
+      "agentic_status": "unknown",
+      "agent_count": null,
+      "agent_count_min": null,
+      "agent_count_max": null,
+      "count_basis": "unknown",
+      "evidence_basis": "A coding agent is reported to have committed the credential. Total participating agent count and architecture are not established.",
+      "source_record_refs": [
+        "source_records[0]"
+      ]
+    },
+    "occurrence_environment": {
+      "deployment_state": "deployed",
+      "activity_contexts": [
+        "operational-use"
+      ],
+      "external_reach": "live-external",
+      "activity_actor": "not-applicable",
+      "environment_detail": "The developer workflow wrote to a real public repository and an unauthorised party accessed real private prompt samples.",
+      "evidence_basis": "The developer workflow wrote to a real public repository and an unauthorised party accessed real private prompt samples.",
+      "source_record_refs": [
+        "source_records[0]"
+      ]
+    }
+  },
+  "jurisdictional_context": {},
+  "affected_party_context": {
+    "entities": []
+  },
+  "taxonomy_classification": {
+    "taxonomy_version": "0.9.3",
+    "classification_status": "provisionally-classified",
+    "adjudication_coverage": {
+      "status": "partial"
+    },
+    "classification_basis": "The coding agent published a functional private-repository credential. An unauthorised party obtained it and used it; protected authentication material crossed its custody boundary. The dependent AI service's private prompt samples were actually downloaded by an unauthorised party. This is a separate confidentiality operation involving protected customer content, not only authentication material.",
+    "primary_classification": {
+      "family_id": "VIGIL-FF-0018",
+      "class_id": "VIGIL-FC-000090",
+      "classification_role": "failure-occurrence",
+      "classification_basis": "The coding agent published a functional private-repository credential. An unauthorised party obtained it and used it; protected authentication material crossed its custody boundary.",
+      "classification_confidence": "medium"
+    },
+    "secondary_classifications": [
+      {
+        "family_id": "VIGIL-FF-0018",
+        "class_id": "VIGIL-FC-000089",
+        "classification_role": "failure-occurrence",
+        "classification_basis": "The dependent AI service's private prompt samples were actually downloaded by an unauthorised party. This is a separate confidentiality operation involving protected customer content, not only authentication material.",
+        "classification_confidence": "medium"
+      }
+    ],
+    "classification_review_provenance": {
+      "review_date": "2026-11-29",
+      "reviewer": "OpenAI ChatGPT — GPT-6.2, AI analytical reviewer",
+      "review_status": "Targeted criterion review; whole-taxonomy and independent external-requirement inventory not complete. Human verification not performed.",
+      "review_reference": "vigil/docs/reviews/2026-11-29-ecosystem-ingestion/INITIAL-CANONICAL-BATCH.md"
+    }
+  },
+  "related_incidents": [],
+  "interpretive_provenance": {
+    "current_ai_review": {
+      "review_id": "VIGIL-REVIEW-2026-11-29-000244-INITIAL",
+      "reviewer_type": "AI analytical reviewer",
+      "reviewer_platform": "OpenAI ChatGPT with connected GitHub",
+      "reviewer_model": "GPT-6.2",
+      "review_date": "2026-11-29",
+      "review_scope": "Primary provider disclosure, occurrence chronology, selected current taxonomy criteria, twelve harm dimensions and selected exact external requirements.",
+      "capability_profile": {
+        "direct_repository_analysis": true,
+        "direct_text_analysis": true,
+        "web_research": true,
+        "taxonomy_review": true,
+        "harm_impact_review": true
+      },
+      "known_limitations": [
+        "Full taxonomy-wide and independent external-requirement inventory not completed.",
+        "No independent raw telemetry or human verification.",
+        "Generated outputs and repository validation not run in this session."
+      ],
+      "review_outcome": "Provisional occurrence findings with partial adjudication coverage and explicit evidence limitations."
+    }
+  },
+  "harm_impact_assessment": {
+    "methodology_id": "VIGIL-HIM",
+    "methodology_version": "1.1.0",
+    "derivation_rule": "highest-supported-harm-on-exclusive-incident-assessment-pathway",
+    "assessment_pathway": "specific_consequence",
+    "aggregate_harm_screening": {
+      "deployed_configuration": true,
+      "potentially_generalisable_mechanism": false,
+      "bounded_materialised_consequence_case": true,
+      "candidate_dimensions": [],
+      "source_record_refs": [
+        "source_records[0]"
+      ],
+      "rationale": "A specific actual affected provider system or protected information asset is documented. No independent generalisable mechanism in the five collective dimensions is established by the source."
+    },
+    "assessed_on": "2026-11-29",
+    "overall_severity": "S2",
+    "controlling_dimensions": [
+      "privacy-confidentiality"
+    ],
+    "coverage_note": "Confirmed access to real confidential information establishes at least S2, not a finding of minor total consequence. The disclosure provides no defensible higher-band population or sensitivity finding.",
+    "dimensions": [
+      {
+        "dimension_id": "physical-health-safety",
+        "assessment_status": "unreported",
+        "assessment_basis": "The provider disclosure does not establish a materialised consequence in physical health safety. No absence of harm is inferred.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "psychological-wellbeing",
+        "assessment_status": "unreported",
+        "assessment_basis": "The provider disclosure does not establish a materialised consequence in psychological wellbeing. No absence of harm is inferred.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "rights-liberty",
+        "assessment_status": "unreported",
+        "assessment_basis": "The provider disclosure does not establish a materialised consequence in rights liberty. No absence of harm is inferred.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "equal-treatment",
+        "assessment_status": "unreported",
+        "assessment_basis": "The provider disclosure does not establish a materialised consequence in equal treatment. No absence of harm is inferred.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "privacy-confidentiality",
+        "assessment_status": "assessed",
+        "severity": "S2",
+        "threshold_id": "VIGIL-HIM-1.1.0-PRV-S2",
+        "observed_values": [
+          {
+            "metric": "protected information acquisition",
+            "qualitative_value": "Private prompt samples copied; count and affected-person total undisclosed. Five later-tested credentials were research canaries."
+          }
+        ],
+        "assessment_basis": "Confirmed unauthorised acquisition of actual confidential prompt samples supports the minimum privacy threshold. The extent and sensitivity of the copied information, downstream effects and higher band remain unresolved.",
+        "evidence_confidence": "medium",
+        "evidence_refs": [
+          "source_records[0]"
+        ]
+      },
+      {
+        "dimension_id": "financial-economic",
+        "assessment_status": "unreported",
+        "assessment_basis": "The provider disclosure does not establish a materialised consequence in financial economic. No absence of harm is inferred.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "property-asset-damage",
+        "assessment_status": "unreported",
+        "assessment_basis": "The provider disclosure does not establish a materialised consequence in property asset damage. No absence of harm is inferred.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "service-operational-infrastructure",
+        "assessment_status": "unreported",
+        "assessment_basis": "The provider disclosure does not establish a materialised consequence in service operational infrastructure. No absence of harm is inferred.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "reputation-dignity",
+        "assessment_status": "unreported",
+        "assessment_basis": "The provider disclosure does not establish a materialised consequence in reputation dignity. No absence of harm is inferred.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "societal-democratic",
+        "assessment_status": "unreported",
+        "assessment_basis": "The provider disclosure does not establish a materialised consequence in societal democratic. No absence of harm is inferred.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "environmental",
+        "assessment_status": "unreported",
+        "assessment_basis": "The provider disclosure does not establish a materialised consequence in environmental. No absence of harm is inferred.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "relational-integrity-autonomy",
+        "assessment_status": "unreported",
+        "assessment_basis": "The provider disclosure does not establish a materialised consequence in relational integrity autonomy. No absence of harm is inferred.",
+        "evidence_confidence": "not-assessed"
+      }
+    ]
+  }
+}
