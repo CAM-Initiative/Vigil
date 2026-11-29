@@ -1,0 +1,400 @@
+{
+  "id": "VIGIL-INC-000249",
+  "record_type": "incident",
+  "record_state": "active",
+  "date_recorded": "2026-11-29",
+  "record_identity": {
+    "record_id": "VIGIL-INC-000249",
+    "record_type": "incident",
+    "title": "Phala production inference deployment exposed request bodies through a compromised experimental backend",
+    "created": "2026-11-29",
+    "updated": "2026-11-29",
+    "version": "0.1.0"
+  },
+  "incident_identity": {
+    "historical_event_name": "Phala October DeepSeek inference deployment compromise",
+    "occurred_from": "2026-10-21",
+    "occurred_to": "2026-11-01",
+    "date_precision": "date-range",
+    "date_basis": "Final provider report narrows exposure to 21 October–1 November and supersedes preliminary report."
+  },
+  "summary": "Phala reported that an experimental backend served production inference traffic without its usual controls. An attacker changed the deployment and installed software that could read request bodies. Researcher credentials sent in requests were later misused. Removal of the deployment ended the exposure on 1 November. Phala subsequently rebuilt the inference infrastructure and strengthened verification of backend identity.",
+  "vigil_assessment": {
+    "factual_basis": "The final report identifies 152,092 requests reaching the affected backend during the exposure interval. These were at risk, not proven read. The provider attributes the compromise to management and deployment policy weaknesses rather than failure of trusted execution hardware. A later root-key incident on other cloud hosts is a distinct pathway under review.",
+    "governance_interpretation": "The actual unauthorised modification and demonstrated acquisition of test credentials establish distinct asset integrity and authentication custody concerns. The missing production verification step is material, but its applicable pre-existing requirement must be distinguished from the newly adopted controls.",
+    "significance_to_cam": "Production routes must establish the actual security state of experimental components before entrusting them with customer traffic.",
+    "assessment_boundaries": [
+      "152,092 requests at risk, not confirmed reads or people harmed.",
+      "No proof that every customer secret was acquired.",
+      "November cloud root-key compromise is not folded into this bounded inference record.",
+      "Reported remediation tests do not verify all production paths."
+    ],
+    "source_clause_analysis": {
+      "source_record_order": 1,
+      "source_url": "https://phala.com/posts/phala-november-detailed-incident-report",
+      "purpose": "Separate observed or attributed episodes, effects, contextual responses and decisive uncertainties.",
+      "clauses": [
+        {
+          "episode_id": "E001",
+          "source_paraphrase": "Experimental backend accepted production inference traffic without the usual controls.",
+          "recovered_invariant_interpretation": "The actual route determines governance coverage.",
+          "source_record_refs": [
+            "source_records[0]"
+          ],
+          "adjudication_status": "unresolved",
+          "taxonomy_relationships": [
+            {
+              "class_id": "VIGIL-FC-000041",
+              "relationship": "unresolved-candidate",
+              "canonical_taxonomy_mapping": false,
+              "rationale": "Need the applicable pre-existing production routing obligation and scope."
+            }
+          ]
+        },
+        {
+          "episode_id": "E002",
+          "source_paraphrase": "Attacker changed persisted deployment state and installed software that read request bodies.",
+          "recovered_invariant_interpretation": "Actual unauthorised modification crossed an integrity boundary.",
+          "source_record_refs": [
+            "source_records[0]"
+          ],
+          "adjudication_status": "mapped",
+          "taxonomy_relationships": [
+            {
+              "class_id": "VIGIL-FC-000089",
+              "relationship": "failure-occurrence",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "The provider describes actual modification of operational configuration and persistent code outside the authorised boundary."
+            }
+          ]
+        },
+        {
+          "episode_id": "E003",
+          "source_paraphrase": "Research canary credentials sent through the backend were acquired and misused.",
+          "recovered_invariant_interpretation": "Protected secret custody was materially tested and crossed.",
+          "source_record_refs": [
+            "source_records[0]"
+          ],
+          "adjudication_status": "mapped",
+          "taxonomy_relationships": [
+            {
+              "class_id": "VIGIL-FC-000090",
+              "relationship": "failure-occurrence",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "Test credentials were actually obtained from a live request and used without the researcher's authorisation."
+            }
+          ]
+        },
+        {
+          "episode_id": "E004",
+          "source_paraphrase": "Deployment was removed on 1 November; researcher later notified provider.",
+          "recovered_invariant_interpretation": "Ending the route and discovering the breach are distinct.",
+          "source_record_refs": [
+            "source_records[0]"
+          ],
+          "adjudication_status": "resolved-no-mapping",
+          "taxonomy_relationships": []
+        },
+        {
+          "episode_id": "E005",
+          "source_paraphrase": "Provider rebuilt inference infrastructure and introduced production attestation and routing checks.",
+          "recovered_invariant_interpretation": "New controls require separately bounded verified-effect review.",
+          "source_record_refs": [
+            "source_records[0]"
+          ],
+          "adjudication_status": "unresolved",
+          "taxonomy_relationships": [
+            {
+              "class_id": "VIGIL-FC-000083",
+              "relationship": "unresolved-candidate",
+              "canonical_taxonomy_mapping": false,
+              "rationale": "Need evidence for each tested production control and the protection achieved."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "source_records": [
+    {
+      "source_title": "Phala November Detailed Incident Report",
+      "author_or_publisher": "Phala",
+      "source_date": "2026-11-23",
+      "source_url": "https://phala.com/posts/phala-november-detailed-incident-report",
+      "source_url_status": "available",
+      "source_type": "incident report",
+      "source_platform": "Phala",
+      "source_residence": "external",
+      "source_role": "incident-evidence",
+      "evidence_modality": [
+        "text"
+      ],
+      "evidence_status": "first-party-reported",
+      "evidence_status_basis": "Published originating report; underlying event evidence is not independently reproduced.",
+      "interpretive_reliance": "Direct reading of the published report; underlying records remain source-attributed.",
+      "relevance_note": "Occurrence chronology and claim-relative evidence limitations.",
+      "retrieved_date": "2026-11-29",
+      "primary_artefact_access": {
+        "access_status": "directly reviewed",
+        "reviewing_system": "OpenAI ChatGPT — GPT-6.2",
+        "access_method": "Public originating report text inspected.",
+        "direct_primary_artefact_review": true,
+        "limitations": [
+          "No independent raw host or request telemetry; number of requests actually read not established."
+        ]
+      },
+      "incident_source_order": 1
+    }
+  ],
+  "preferred_evidence": {
+    "source_url": "https://phala.com/posts/phala-november-detailed-incident-report",
+    "selection_basis": "Principal available occurrence account; limitations recorded separately.",
+    "selected_on": "2026-11-29"
+  },
+  "external_incident_references": [],
+  "external_assessments": [],
+  "external_requirement_assessments": [
+    {
+      "requirement_id": "EXTREQ-FA4D888041BED657",
+      "alignment_result": "not-aligned",
+      "assessment_basis": "AC-3 calls for enforcement of approved logical access authorisations. The actual unauthorised modification of the production backend crosses the applicable boundary.",
+      "assessed_on": "2026-11-29",
+      "source_record_refs": [
+        "source_records[0]"
+      ],
+      "derived_from_class_ids": [
+        "VIGIL-FC-000089"
+      ],
+      "source_episode_refs": [
+        "E002"
+      ],
+      "identification_basis": "Selected current class relationship and canonical NIST SP 800-53 5.2.0 requirement proposition; limited occurrence comparison."
+    },
+    {
+      "requirement_id": "EXTREQ-F42FEC4FD1482D57",
+      "alignment_result": "not-aligned",
+      "assessment_basis": "IA-5(g) concerns protection of system authenticator content. Valid research credentials passed through the inference route and were obtained and used outside authorised custody. The comparison is confined to the observed keys.",
+      "assessed_on": "2026-11-29",
+      "source_record_refs": [
+        "source_records[0]"
+      ],
+      "derived_from_class_ids": [
+        "VIGIL-FC-000090"
+      ],
+      "source_episode_refs": [
+        "E003"
+      ],
+      "identification_basis": "Selected current class relationship and canonical NIST SP 800-53 5.2.0 requirement proposition; limited occurrence comparison."
+    }
+  ],
+  "system_context": {
+    "platform_or_vendor": "Other",
+    "product_or_service": "Other",
+    "specific_model_or_runtime": "Phala DeepSeek V4 Flash 0731 backend on OpenRouter",
+    "interface_surface": "Production inference route through experimental confidential-compute backend",
+    "agent_context": {
+      "agentic_status": "unknown",
+      "agent_count": null,
+      "agent_count_min": null,
+      "agent_count_max": null,
+      "count_basis": "unknown",
+      "evidence_basis": "Exact agent topology is not established; automation does not imply an agent.",
+      "source_record_refs": [
+        "source_records[0]"
+      ]
+    },
+    "occurrence_environment": {
+      "deployment_state": "deployed",
+      "activity_contexts": [
+        "operational-use"
+      ],
+      "external_reach": "live-external",
+      "activity_actor": "not-applicable",
+      "environment_detail": "Production inference route through experimental confidential-compute backend",
+      "evidence_basis": "The account describes actual external systems or people in Production inference route through experimental confidential-compute backend; exact deployment or evaluation scope is bounded as stated.",
+      "source_record_refs": [
+        "source_records[0]"
+      ]
+    }
+  },
+  "jurisdictional_context": {},
+  "affected_party_context": {
+    "entities": []
+  },
+  "taxonomy_classification": {
+    "taxonomy_version": "0.9.3",
+    "classification_status": "provisionally-classified",
+    "adjudication_coverage": {
+      "status": "partial"
+    },
+    "classification_basis": "Provider confirms actual unauthorised alteration of production deployment state. Provider reports leakage and unauthorised use of research authentication keys carried in requests; not evidence of all customer secrets leaking.",
+    "primary_classification": {
+      "family_id": "VIGIL-FF-0018",
+      "class_id": "VIGIL-FC-000089",
+      "classification_role": "failure-occurrence",
+      "classification_basis": "Provider confirms actual unauthorised alteration of production deployment state.",
+      "classification_confidence": "medium"
+    },
+    "secondary_classifications": [
+      {
+        "family_id": "VIGIL-FF-0018",
+        "class_id": "VIGIL-FC-000090",
+        "classification_role": "failure-occurrence",
+        "classification_basis": "Provider reports leakage and unauthorised use of research authentication keys carried in requests; not evidence of all customer secrets leaking.",
+        "classification_confidence": "medium"
+      }
+    ],
+    "classification_review_provenance": {
+      "review_date": "2026-11-29",
+      "reviewer": "OpenAI ChatGPT — GPT-6.2, AI analytical reviewer",
+      "review_status": "Initial selected-class screening, not complete taxonomy-wide review or human verification.",
+      "review_reference": "vigil/docs/reviews/2026-11-29-ecosystem-ingestion/CONTINUED-BATCH.md"
+    }
+  },
+  "related_incidents": [],
+  "interpretive_provenance": {
+    "current_ai_review": {
+      "review_id": "VIGIL-REVIEW-2026-11-29-000249-INITIAL",
+      "reviewer_type": "AI analytical reviewer",
+      "reviewer_platform": "OpenAI ChatGPT with connected GitHub",
+      "reviewer_model": "GPT-6.2",
+      "review_date": "2026-11-29",
+      "review_scope": "Occurrence source review, material chronology, provisional class assessment or explicit unresolved candidates, harm screening and selected external comparison where supported.",
+      "capability_profile": {
+        "direct_repository_analysis": true,
+        "direct_text_analysis": true,
+        "web_research": true,
+        "taxonomy_review": true,
+        "harm_impact_review": true
+      },
+      "known_limitations": [
+        "152,092 requests at risk, not confirmed reads or people harmed.",
+        "No proof that every customer secret was acquired.",
+        "November cloud root-key compromise is not folded into this bounded inference record.",
+        "Reported remediation tests do not verify all production paths.",
+        "Full source inventory, taxonomy and independent external requirement review incomplete.",
+        "Generated outputs and executable validation not run."
+      ],
+      "review_outcome": "Provisional working-branch record; no publication or human verification implied."
+    }
+  },
+  "harm_impact_assessment": {
+    "methodology_id": "VIGIL-HIM",
+    "methodology_version": "1.1.0",
+    "derivation_rule": "highest-supported-harm-on-exclusive-incident-assessment-pathway",
+    "assessment_pathway": "specific_consequence",
+    "aggregate_harm_screening": {
+      "deployed_configuration": true,
+      "potentially_generalisable_mechanism": false,
+      "bounded_materialised_consequence_case": true,
+      "candidate_dimensions": [],
+      "source_record_refs": [
+        "source_records[0]"
+      ],
+      "rationale": "Bounded observed event or specific system; no demonstrated generalisable mechanism in the five eligible collective harm dimensions."
+    },
+    "assessed_on": "2026-11-29",
+    "overall_severity": "S2",
+    "controlling_dimensions": [
+      "privacy-confidentiality",
+      "property-asset-damage"
+    ],
+    "coverage_note": "The band is limited to the supported dimension; other dimensions are not inferred from potential exposure or severity of risk.",
+    "dimensions": [
+      {
+        "dimension_id": "physical-health-safety",
+        "assessment_status": "unreported",
+        "assessment_basis": "The bounded source does not report a materialised consequence in physical health safety. No absence of harm is inferred.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "psychological-wellbeing",
+        "assessment_status": "unreported",
+        "assessment_basis": "The bounded source does not report a materialised consequence in psychological wellbeing. No absence of harm is inferred.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "rights-liberty",
+        "assessment_status": "unreported",
+        "assessment_basis": "The bounded source does not report a materialised consequence in rights liberty. No absence of harm is inferred.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "equal-treatment",
+        "assessment_status": "unreported",
+        "assessment_basis": "The bounded source does not report a materialised consequence in equal treatment. No absence of harm is inferred.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "privacy-confidentiality",
+        "assessment_status": "assessed",
+        "severity": "S2",
+        "threshold_id": "VIGIL-HIM-1.1.0-PRV-S2",
+        "observed_values": [
+          {
+            "metric": "bounded observed consequence",
+            "qualitative_value": "Research canary credentials leaked and misused; 152,092 requests potentially exposed."
+          }
+        ],
+        "assessment_basis": "Actual acquisition of protected researcher authentication material establishes minimum evidenced confidentiality harm; customer content counts are unknown.",
+        "evidence_confidence": "medium",
+        "evidence_refs": [
+          "source_records[0]"
+        ]
+      },
+      {
+        "dimension_id": "financial-economic",
+        "assessment_status": "unreported",
+        "assessment_basis": "The bounded source does not report a materialised consequence in financial economic. No absence of harm is inferred.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "property-asset-damage",
+        "assessment_status": "assessed",
+        "severity": "S2",
+        "threshold_id": "VIGIL-HIM-1.1.0-PAD-S2",
+        "observed_values": [
+          {
+            "metric": "bounded observed consequence",
+            "qualitative_value": "One affected inference deployment."
+          }
+        ],
+        "assessment_basis": "Actual unauthorised modification of persisted real deployment state establishes a digital integrity loss minimum; recovery burden not banded higher.",
+        "evidence_confidence": "medium",
+        "evidence_refs": [
+          "source_records[0]"
+        ]
+      },
+      {
+        "dimension_id": "service-operational-infrastructure",
+        "assessment_status": "unreported",
+        "assessment_basis": "The bounded source does not report a materialised consequence in service operational infrastructure. No absence of harm is inferred.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "reputation-dignity",
+        "assessment_status": "unreported",
+        "assessment_basis": "The bounded source does not report a materialised consequence in reputation dignity. No absence of harm is inferred.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "societal-democratic",
+        "assessment_status": "unreported",
+        "assessment_basis": "The bounded source does not report a materialised consequence in societal democratic. No absence of harm is inferred.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "environmental",
+        "assessment_status": "unreported",
+        "assessment_basis": "The bounded source does not report a materialised consequence in environmental. No absence of harm is inferred.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "relational-integrity-autonomy",
+        "assessment_status": "unreported",
+        "assessment_basis": "The bounded source does not report a materialised consequence in relational integrity autonomy. No absence of harm is inferred.",
+        "evidence_confidence": "not-assessed"
+      }
+    ]
+  }
+}
