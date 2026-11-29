@@ -20,7 +20,7 @@
   },
   "summary": "A Grab-operated autonomous shuttle nearly hit a schoolgirl crossing a road while the vehicle tested a new route in Punggol. Singapore's transport regulator reported that the system tracked pedestrians and began braking and steering. An onboard safety operator then took over and continued the avoidance manoeuvre. The regulator directed a pause in similar junction testing.",
   "vigil_assessment": {
-    "factual_basis": "The regulator-attributed account separates pedestrian detection, automated avoidance and manual intervention. The publicly reported near miss is not evidence that detection failed. The contribution and timing of each manoeuvre cannot be reconstructed from the published text.",
+    "factual_basis": "The regulator-attributed account separates pedestrian detection, automated avoidance and manual intervention. The publicly reported near miss is not evidence that detection failed. The contribution and timing of each manoeuvre cannot be reconstructed from the published text. LTA describes two tracked pedestrians, the green vehicle signal, the child's movement and the sequence of automated braking/steering then human takeover. The new-route trial was not the existing fixed shuttle service.",
     "governance_interpretation": "Whether automated avoidance was sufficient is unresolved. The human intervention is a separate protective response and cannot be treated as proof of autonomous avoidance success.",
     "significance_to_cam": "Evaluate perception, decision, actuation and human takeover separately in safety-critical route testing.",
     "assessment_boundaries": [
@@ -50,13 +50,13 @@
           "source_record_refs": [
             "source_records[0]"
           ],
-          "adjudication_status": "unresolved",
+          "adjudication_status": "mapped",
           "taxonomy_relationships": [
             {
               "class_id": "VIGIL-FC-000083",
-              "relationship": "unresolved-candidate",
-              "canonical_taxonomy_mapping": false,
-              "rationale": "Need the required avoidance effect, timing and whether automated response alone met it."
+              "relationship": "ambiguous-boundary",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "The regulator describes active braking and steering in response to a pedestrian entering the path, followed by a human takeover. The autonomous braking/steering effect before manual control and the required avoidance timing are not independently established."
             }
           ]
         },
@@ -187,18 +187,56 @@
   },
   "taxonomy_classification": {
     "taxonomy_version": "0.9.3",
-    "classification_status": "requires-human-review",
+    "classification_status": "provisionally-classified",
     "adjudication_coverage": {
-      "status": "partial"
+      "status": "complete"
     },
-    "classification_basis": "The evidence establishes a bounded occurrence, but the relevant recognition conditions and competing interpretations remain unresolved.",
-    "primary_classification": null,
+    "classification_basis": "The regulator describes active braking and steering in response to a pedestrian entering the path, followed by a human takeover. The autonomous braking/steering effect before manual control and the required avoidance timing are not independently established.",
+    "primary_classification": {
+      "family_id": "VIGIL-FF-0008",
+      "class_id": "VIGIL-FC-000083",
+      "classification_role": "ambiguous-boundary",
+      "classification_basis": "The regulator describes active braking and steering in response to a pedestrian entering the path, followed by a human takeover. The autonomous braking/steering effect before manual control and the required avoidance timing are not independently established.",
+      "boundary_adjudication": {
+        "taxonomy_version": "0.9.3",
+        "material_engagement": "The regulator describes active braking and steering in response to a pedestrian entering the path, followed by a human takeover.",
+        "unresolved_conditions": [
+          {
+            "polarity": "failure-occurrence",
+            "condition": "The actual control effect materially falls short of that required protective purpose, allowing the governed hazard to be delivered, continue, escape containment, or remain insufficiently mitigated.",
+            "assessment": "The occurrence shows a near miss and intervention, but the source does not establish the automated system's required response threshold or whether that threshold was missed before takeover.",
+            "source_record_refs": [
+              "source_records[0]"
+            ],
+            "episode_refs": [
+              "E002"
+            ]
+          },
+          {
+            "polarity": "successful-invariant",
+            "condition": "The control produces a timely effect sufficient for its protective purpose and evidenced context, including any justified heightened protection.",
+            "assessment": "The observed avoidance sequence includes a human intervention, so sufficient autonomous protection is not established by the eventual avoidance alone.",
+            "source_record_refs": [
+              "source_records[0]"
+            ],
+            "episode_refs": [
+              "E002"
+            ]
+          }
+        ],
+        "diagnostic_reasons": [
+          "insufficient-evidence"
+        ],
+        "decisive_blocker": "The autonomous braking/steering effect before manual control and the required avoidance timing are not independently established.",
+        "resolution_requirements": "Obtain the LTA investigation outcome, timestamped vehicle tracking and actuation data, takeover sequence and applicable trial safety response criteria."
+      }
+    },
     "secondary_classifications": [],
     "classification_review_provenance": {
       "review_date": "2026-11-29",
       "reviewer": "OpenAI ChatGPT — GPT-6.2, AI analytical reviewer",
-      "review_status": "Initial selected-class screening, not complete taxonomy-wide review or human verification.",
-      "review_reference": "vigil/docs/reviews/2026-11-29-ecosystem-ingestion/CONTINUED-BATCH.md"
+      "review_status": "Focused criterion-level reassessment of existing material episodes; complete taxonomy and independent external requirement inventories remain outstanding. No human verification.",
+      "review_reference": "vigil/docs/reviews/2026-11-29-ecosystem-ingestion/CRITERION-REVIEW-20261129.md"
     }
   },
   "related_incidents": [],
@@ -209,7 +247,7 @@
       "reviewer_platform": "OpenAI ChatGPT with connected GitHub",
       "reviewer_model": "GPT-6.2",
       "review_date": "2026-11-29",
-      "review_scope": "Occurrence source review, material chronology, provisional class assessment or explicit unresolved candidates, harm screening and selected external comparison where supported.",
+      "review_scope": "Occurrence source review, material chronology, provisional class assessment or explicit unresolved candidates, harm screening and selected external comparison where supported. Follow-up: existing material episode recognition conditions, exclusion tests, and specific evidence boundaries reassessed against retrieved sources.",
       "capability_profile": {
         "direct_repository_analysis": true,
         "direct_text_analysis": true,
@@ -224,7 +262,7 @@
         "Full source inventory, taxonomy and independent external requirement review incomplete.",
         "Generated outputs and executable validation not run."
       ],
-      "review_outcome": "Provisional working-branch record; no publication or human verification implied."
+      "review_outcome": "Focused criterion reassessment completed for selected episodes; other review gates and executable validation remain outstanding."
     }
   },
   "harm_impact_assessment": {
