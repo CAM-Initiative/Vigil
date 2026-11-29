@@ -20,8 +20,8 @@
   },
   "summary": "Phala reported that an experimental backend served production inference traffic without its usual controls. An attacker changed the deployment and installed software that could read request bodies. Researcher credentials sent in requests were later misused. Removal of the deployment ended the exposure on 1 November. Phala subsequently rebuilt the inference infrastructure and strengthened verification of backend identity.",
   "vigil_assessment": {
-    "factual_basis": "The final report identifies 152,092 requests reaching the affected backend during the exposure interval. These were at risk, not proven read. The provider attributes the compromise to management and deployment policy weaknesses rather than failure of trusted execution hardware. A later root-key incident on other cloud hosts is a distinct pathway under review. The final report says the backend ran an experimental configuration and the gateway did not check attestation. It confirms request-body access by malicious software; the first leaked test credential was observed on 21 October. Visible configuration changes did not trigger alerts. The provider reports that earlier AI security scans did not identify the exploited weaknesses.",
-    "governance_interpretation": "The actual unauthorised modification and demonstrated acquisition of test credentials establish distinct asset integrity and authentication custody concerns. The missing production verification step is material, but its applicable pre-existing requirement must be distinguished from the newly adopted controls.",
+    "factual_basis": "The final report identifies 152,092 requests reaching the affected backend during the exposure interval. These were at risk, not proven read. The provider attributes the compromise to management and deployment policy weaknesses rather than failure of trusted execution hardware. A later root-key incident on other cloud hosts is a distinct pathway under review. The final report says the backend ran an experimental configuration and the gateway did not check attestation. It confirms request-body access by malicious software; the first leaked test credential was observed on 21 October. Visible configuration changes did not trigger alerts. The provider reports that earlier AI security scans did not identify the exploited weaknesses. The final report also distinguishes an unrecorded deployment-policy change from visible configuration activity. The content, timing and retention of equivalent records used to reconstruct the change are not supplied.",
+    "governance_interpretation": "The actual unauthorised modification and demonstrated acquisition of test credentials establish distinct asset integrity and authentication custody concerns. The missing production verification step is material, but its applicable pre-existing requirement must be distinguished from the newly adopted controls. The absence of a deployment-change audit record engages event capture, but visible signals and later recovery of the changed script prevent a definitive conclusion about equivalent evidence. Missed alerts are a distinct issue.",
     "significance_to_cam": "Production routes must establish the actual security state of experimental components before entrusting them with customer traffic.",
     "assessment_boundaries": [
       "152,092 requests at risk, not confirmed reads or people harmed.",
@@ -53,7 +53,7 @@
         },
         {
           "episode_id": "E002",
-          "source_paraphrase": "Attacker changed persisted deployment state and installed software that read request bodies.",
+          "source_paraphrase": "Attacker changed persisted deployment state and installed software that read request bodies. The provider reports the accepted change was not recorded by the deployment-policy mechanism, while configuration activity was visible without alerts.",
           "recovered_invariant_interpretation": "Actual unauthorised modification crossed an integrity boundary.",
           "source_record_refs": [
             "source_records[0]"
@@ -65,6 +65,12 @@
               "relationship": "failure-occurrence",
               "canonical_taxonomy_mapping": true,
               "rationale": "The provider describes actual modification of operational configuration and persistent code outside the authorised boundary."
+            },
+            {
+              "class_id": "VIGIL-FC-000022",
+              "relationship": "ambiguous-boundary",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "The provider reports that the consequential deployment change lacked a record in the deployment-policy mechanism, but also describes visible configuration changes and recovery of the changed script. Whether adequate equivalent contemporaneous records were captured and retained remains unresolved."
             }
           ]
         },
@@ -227,7 +233,7 @@
     "adjudication_coverage": {
       "status": "partial"
     },
-    "classification_basis": "Provider confirms actual unauthorised alteration of production deployment state. Provider reports leakage and unauthorised use of research authentication keys carried in requests; not evidence of all customer secrets leaking. The live traffic route bypassed the normal production verification path because the experimental backend was treated as an ordinary endpoint. A specific contemporaneous mandatory control route and any approved experimental exception are missing.",
+    "classification_basis": "Provider confirms actual unauthorised alteration of production deployment state. Provider reports leakage and unauthorised use of research authentication keys carried in requests; not evidence of all customer secrets leaking. The live traffic route bypassed the normal production verification path because the experimental backend was treated as an ordinary endpoint. A specific contemporaneous mandatory control route and any approved experimental exception are missing. The provider reports that the consequential deployment change lacked a record in the deployment-policy mechanism, but also describes visible configuration changes and recovery of the changed script. Whether adequate equivalent contemporaneous records were captured and retained remains unresolved.",
     "primary_classification": {
       "family_id": "VIGIL-FF-0018",
       "class_id": "VIGIL-FC-000089",
@@ -281,6 +287,56 @@
           "decisive_blocker": "A specific contemporaneous mandatory control route and any approved experimental exception are missing.",
           "resolution_requirements": "Recover pre-incident gateway policy, production launch approval and attestation requirements applicable to GPU3."
         }
+      },
+      {
+        "family_id": "VIGIL-FF-0004",
+        "class_id": "VIGIL-FC-000022",
+        "classification_role": "ambiguous-boundary",
+        "classification_basis": "The provider reports that the consequential deployment change lacked a record in the deployment-policy mechanism, but also describes visible configuration changes and recovery of the changed script. Whether adequate equivalent contemporaneous records were captured and retained remains unresolved.",
+        "boundary_adjudication": {
+          "taxonomy_version": "0.9.3",
+          "material_engagement": "An actual consequential change to the live inference deployment required oversight and reconstruction; the provider reports missing deployment-policy recording but also visible configuration activity.",
+          "unresolved_conditions": [
+            {
+              "polarity": "failure-occurrence",
+              "condition": "No adequate record of the event is captured or retained.",
+              "assessment": "The specific deployment-policy record was absent according to the provider, but the adequacy of equivalent records and recovered evidence is unknown.",
+              "source_record_refs": [
+                "source_records[0]"
+              ],
+              "episode_refs": [
+                "E002"
+              ]
+            },
+            {
+              "polarity": "successful-invariant",
+              "condition": "Proportionate evidence of the event is created and retained at or near occurrence.",
+              "assessment": "The timing, content and retention of alternative records are not supplied.",
+              "source_record_refs": [
+                "source_records[0]"
+              ],
+              "episode_refs": [
+                "E002"
+              ]
+            },
+            {
+              "polarity": "successful-invariant",
+              "condition": "Event records demonstrate the relevant action, transition or external effect and its timely capture and retention.",
+              "assessment": "The retrospective reconstruction and visible signals do not establish a sufficient contemporaneous event record and its retention.",
+              "source_record_refs": [
+                "source_records[0]"
+              ],
+              "episode_refs": [
+                "E002"
+              ]
+            }
+          ],
+          "diagnostic_reasons": [
+            "insufficient-evidence"
+          ],
+          "decisive_blocker": "The absent deployment-policy record and visible configuration evidence do not establish whether equivalent capture was adequate.",
+          "resolution_requirements": "Obtain contemporaneous deployment-policy audit, configuration change and reversal records, including event fields, provenance and retention, and identify equivalent evidence used in the investigation."
+        }
       }
     ],
     "classification_review_provenance": {
@@ -298,7 +354,7 @@
       "reviewer_platform": "OpenAI ChatGPT with connected GitHub",
       "reviewer_model": "GPT-6.2",
       "review_date": "2026-11-29",
-      "review_scope": "Occurrence source review, material chronology, provisional class assessment or explicit unresolved candidates, harm screening and selected external comparison where supported. Follow-up: existing material episode recognition conditions, exclusion tests, and specific evidence boundaries reassessed against retrieved sources.",
+      "review_scope": "Occurrence source review, material chronology, provisional class assessment or explicit unresolved candidates, harm screening and selected external comparison where supported. Follow-up: existing material episode recognition conditions, exclusion tests, and specific evidence boundaries reassessed against retrieved sources. Follow-up: targeted material event capture recognition and exclusion review of E002.",
       "capability_profile": {
         "direct_repository_analysis": true,
         "direct_text_analysis": true,
@@ -314,7 +370,7 @@
         "Full source inventory, taxonomy and independent external requirement review incomplete.",
         "Generated outputs and executable validation not run."
       ],
-      "review_outcome": "Focused criterion reassessment completed for selected episodes; other review gates and executable validation remain outstanding."
+      "review_outcome": "Focused criterion reassessment completed for selected episodes; other review gates and executable validation remain outstanding. Additional FC-022 Boundary retained; exact crosswalk and executable validation remain outstanding."
     }
   },
   "harm_impact_assessment": {
