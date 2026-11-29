@@ -1,0 +1,21 @@
+# 29 November 2026 — focused criterion review of INC-243–253
+
+Baseline 1b4a04bd120bc736451e629e8d2e60a2f1a14b7d; HIM field repair 2bc4503. Existing ingestion branch only. Current taxonomy 0.9.3. This is focused review of existing candidate mechanisms, not an exhaustive taxonomy or independent external requirement review. Prior results preserved in Git.
+
+## First seven decisions (committed)
+- 243: FC-089 retained. FC-040 excluded on present evidence: refusal benchmark contrast does not establish a traceable operative governance control decision. Source forensic scope clarified. S2 unchanged; corrected two malformed HIM dimension identifiers.
+- 244: FC-089/090 retained; FC-083 Boundary for credential scanning and reversion, because the control's required effect and exposure/detection/revocation timeline are not established. Sample collection dates are not credential exposure dates.
+- 245: FC-055 and FC-089 Boundary for distinct security inspection and retention on forwarded requests; exact account/reseller authority and security exceptions unresolved. Provider's limited report of no full prompt/response disclosure preserved.
+- 246: earlier 26E035 recall (April–May events) distinguished from 26E086 (October–November events), so no duplicate event count. FC-083 Boundary for recurrence after 6 November exposure-reduction measure, not an assumption that it was required to eliminate all exposure. S1 physical consequence retained on affirmative no collision or injury evidence.
+- 247: FC-083 Boundary for actual autonomous braking/steering followed by manual takeover; separate human response. SU retained.
+- 248: FC-090 retained; FC-083 Boundary for initial rebuild and later distinct access route; actual intended containment scope unavailable. S2 minimum retained.
+- 249: FC-089/090 retained; FC-041 Boundary for unverified experimental production routing; contemporaneous mandatory route or authorised exception not supplied. FC-083 remains an unresolved remediation candidate. October inference compromise kept distinct from November legacy KMS compromise.
+ 
+## Source access
+Re-opened original Prime Intellect, Together AI, MiniMax, GMI Cloud and Phala disclosures; OpenRouter marketplace statement; NHTSA 26E086 and 26E035 filings; regulator-attributed Mothership and CNA reports; Weill Cornell patient notice; Indian Kanoon judgment reproduction; RuntimeWire report of Keeper excerpts. Underlying logs, actual video and original Keeper post capture remain unavailable. No complete source-proposition inventory or claim of independent human verification.
+
+## External requirement screening (partial)
+Existing NIST SP 800-53 5.2.0 IA-5(g) and AC-3 comparisons retained provisionally; exact propositions and qualifications re-read. Large taxonomy-relationships.json returned empty content through connector, blocking full crosswalk inspection. FC-083 has strong supporting MEASURE 1.2 (regular control effectiveness assessment, not automatically actual protection) and held IEEE references. FC-041 SDOS EN-01 concerns governed outbound operations, not automatically inbound inference routing. FC-055 has held IEEE 7014 relationship; OAIC guidance is contextual, not automatic admitted requirement. FC-006/003/091 have no class-local admitted requirements identified in the focused review. FC-062 MEASURE 2.5 is validity/reliability and generalisation, not directly a code implementation assurance. No new external rows asserted. No empty list is treated as a completed none-retained decision.
+
+## Outstanding
+INC-250–253 follow-up pending at this checkpoint; existing provisional records remain. Full current source-URL duplicate check, taxonomy-wide and independent requirements inventory, source-native media as appropriate, deterministic generated outputs, full validation and publication approval outstanding. Stored clause coverage is derived from current clause dispositions only and is not certification of review completeness. CI run 46267851218 passed initial builders and source/episode/provenance checks but failed the full corpus test due to malformed HIM dimensions in 243, corrected in 2bc4503 without changing severity. The ingestion workflow builds but does not commit generated outputs. No PR or main changes. Delta held; Phala KMS remains distinct. Keeper hypothesis preserved.
