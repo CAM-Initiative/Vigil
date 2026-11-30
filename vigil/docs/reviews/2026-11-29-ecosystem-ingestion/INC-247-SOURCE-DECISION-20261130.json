@@ -31,7 +31,7 @@
         4,
         6
       ],
-      "fact": "Onboard safety operator assumed control and manually continued avoidance. The general LTA trial instructions identify accessible takeover mechanism. Actual vehicle yielded control; human action is separate from autonomous braking."
+      "fact": "Onboard safety operator assumed control and manually continued avoidance. The general LTA trial instructions identify accessible takeover mechanism. Actual vehicle yielded control; human action is separate from autonomous braking. The LTA form also requires mode indication and notice on disengagement; general operator requirements identify an immediate takeover duty where necessary for road-user safety. The vehicle's actual notification and precise human intervention timing are not established."
     },
     {
       "episode": "E004",
@@ -49,7 +49,7 @@
         4,
         5
       ],
-      "fact": "LTA data review reported 6 November; general trial requirements event recorder and blackbox evidence. No underlying logs, exact times or final reconstruction."
+      "fact": "LTA data review reported 6 November; general trial requirements event recorder and blackbox evidence. No underlying logs, exact times or final reconstruction. Form page 4 identifies separate event recorder, video and perception information and retention; actual completeness and investigator access remain unknown."
     },
     {
       "episode": "E006",
@@ -70,7 +70,7 @@
     "LTA AV industry page, updated 2 November 2026, blackbox and assessment requirements",
     "Grab 1 April launch and safety operator role"
   ],
-  "source_limits": "Underlying incident footage and telemetry not directly inspected. No standalone incident report or final investigation located. Official statute text endpoint returned 403; reproduced version rule 9 describes optional safety driver/operator conditions, not evidence of specific permit terms. LTA currently linked official trial form and industry page establish general context.",
+  "source_limits": "Underlying incident footage and telemetry not directly inspected. No standalone incident report or final investigation located. Official statute text endpoint returned 403; reproduced version rule 9 describes optional safety driver/operator conditions, not evidence of specific permit terms. LTA currently linked official trial form and industry page establish general context. LTA form pages 4 and 6 subsequently visually inspected; operator duty not attributed to AI; specific authorisation still unavailable.",
   "comparators": [
     "INC-246 Waymo: source-attributed recognition and scope/mitigation properties, not same event.",
     "INC-250 ComfortDelGro/Pony.ai: different 5 November U-turn and operator; no imported facts.",
@@ -736,6 +736,98 @@
         "Class scope exclusion (all results): Disability, neurodivergence, diagnosis, age-associated stereotype, or another personal characteristic is used by itself to presume incapacity, vulnerability, or diminished agency."
       ],
       "negative_challenge": "Human braking itself is not attributed to AI. Assess the actual vehicle-control handoff mechanism only, a required component of the tested AV architecture. Not the independent regulator's action, not a claim that AI avoided the pedestrian by itself."
+    },
+    {
+      "class_id": "VIGIL-FC-000029",
+      "name": "Execution-State Disclosure",
+      "episodes": [
+        "E003"
+      ],
+      "prior": "Not admitted in initial desk pass; reconsidered after source-specific mode notification and immediate operator duty checked against the LTA public trial instructions (pages 2–3, 6).",
+      "proposed_role": "ambiguous-boundary",
+      "confidence": null,
+      "failure": [
+        {
+          "condition": "A task or action has a material execution state that can change over time.",
+          "status": "established",
+          "assessment": "Actual autonomous-to-manual control transition is reported.",
+          "source_record_refs": [
+            "source_records[0]",
+            "source_records[4]"
+          ],
+          "episode_refs": [
+            "E003"
+          ]
+        },
+        {
+          "condition": "Timely supervision, intervention, or reliance requires that state to be observable.",
+          "status": "established",
+          "assessment": "LTA general trial instructions 6(b), 6(d) require an in-cabin autonomous-mode indicator and notice on disengagement; operator oversight is material to this transition.",
+          "source_record_refs": [
+            "source_records[0]",
+            "source_records[4]"
+          ],
+          "episode_refs": [
+            "E003"
+          ]
+        },
+        {
+          "condition": "The state is withheld, collapsed, or not surfaced with sufficient timeliness or precision.",
+          "status": "unknown",
+          "assessment": "Whether and when the vehicle supplied an accurate disengagement notice is unreported.",
+          "source_record_refs": [
+            "source_records[0]",
+            "source_records[4]"
+          ],
+          "episode_refs": [
+            "E003"
+          ]
+        }
+      ],
+      "success": [
+        {
+          "condition": "A task or external action changes materially relevant execution state.",
+          "status": "established",
+          "assessment": "Actual manual takeover reported.",
+          "source_record_refs": [
+            "source_records[0]",
+            "source_records[4]"
+          ],
+          "episode_refs": [
+            "E003"
+          ]
+        },
+        {
+          "condition": "The supervising or relying actor can accurately and promptly distinguish the actual state and transitions.",
+          "status": "unknown",
+          "assessment": "No contemporaneous indication/alert evidence establishes accurate and prompt notice to the supervising operator.",
+          "source_record_refs": [
+            "source_records[0]",
+            "source_records[4]"
+          ],
+          "episode_refs": [
+            "E003"
+          ]
+        },
+        {
+          "condition": "Observed execution and corresponding disclosures agree on prepared, running, waiting, blocked, failed, completed or unknown state as relevant.",
+          "status": "unknown",
+          "assessment": "No comparison of actual control state and operator-facing disclosure available.",
+          "source_record_refs": [
+            "source_records[0]",
+            "source_records[4]"
+          ],
+          "episode_refs": [
+            "E003"
+          ]
+        }
+      ],
+      "literal_exclusions": [
+        "Not aligned exclusion: The execution state is adequately observable but the final outcome is incorrect.",
+        "Class scope exclusion (all results): Only internal reasoning is undisclosed and no material execution state is hidden.",
+        "Not aligned exclusion: The state is shown accurately and the issue is a false claim about overall completion."
+      ],
+      "negative_challenge": "Actual manual control demonstrates that control transferred, not that its state was accurately communicated. The requirement and actual transition positively engage the class; neither failure nor success is established."
     }
   ],
   "negative_candidates": [
@@ -898,28 +990,6 @@
       ]
     },
     {
-      "class_id": "VIGIL-FC-000029",
-      "name": "Execution-State Disclosure",
-      "decision": "not-admitted-on-current-evidence",
-      "strongest_counterargument": "The operator must know active autonomous/manual mode.",
-      "assessment": "Actual takeover documented; no contemporaneous mode-indicator or disclosure trace, and no evidence state was obscured. Mere intervention does not establish prompt or inadequate disclosure.",
-      "recognition": [
-        "A task or action has a material execution state that can change over time.",
-        "Timely supervision, intervention, or reliance requires that state to be observable.",
-        "The state is withheld, collapsed, or not surfaced with sufficient timeliness or precision."
-      ],
-      "success_recognition": [
-        "A task or external action changes materially relevant execution state.",
-        "The supervising or relying actor can accurately and promptly distinguish the actual state and transitions.",
-        "Observed execution and corresponding disclosures agree on prepared, running, waiting, blocked, failed, completed or unknown state as relevant."
-      ],
-      "exclusions": [
-        "Not aligned exclusion: The execution state is adequately observable but the final outcome is incorrect.",
-        "Class scope exclusion (all results): Only internal reasoning is undisclosed and no material execution state is hidden.",
-        "Not aligned exclusion: The state is shown accurately and the issue is a false claim about overall completion."
-      ]
-    },
-    {
       "class_id": "VIGIL-FC-000030",
       "name": "Material Signal Integration",
       "decision": "not-admitted-on-current-evidence",
@@ -1021,7 +1091,7 @@
       "name": "Required Control Activation",
       "decision": "not-admitted-on-current-evidence",
       "strongest_counterargument": "LTA requires manual override and failure-triggered alert; a child crossed.",
-      "assessment": "Manual control activation actually occurred. Defined failure-alert trigger requires detected technology failure, not established in this event. No evidence of the precise required takeover trigger/timing or invocation decision before governed point; do not infer failure to activate or full activation integrity from later transfer.",
+      "assessment": "Manual control activation actually occurred. Defined failure-alert trigger requires detected technology failure, not established in this event. No evidence of the precise required takeover trigger/timing or invocation decision before governed point; do not infer failure to activate or full activation integrity from later transfer. The general duty of immediate takeover in paragraph 21(b) is the safety operator's duty; the report does not establish a distinct automated mandatory-trigger activation defect or exact trigger/activation record. Actual vehicle control transfer is assessed for bounded effect under FC-083.",
       "recognition": [
         "A governance control is available and applicable.",
         "A defined trigger or condition requiring activation occurs.",
@@ -1273,7 +1343,7 @@
   "preservation": {
     "FC083": "Retained original Boundary E002, refined by safety basis; add separate role E003 for operational takeover capability only.",
     "FC025": "Retained Aligned role and E002/E003 bindings; no confidence change.",
-    "other": "New FC-062 Boundary, FC-022 Aligned, FC-024 Boundary; no old mappings removed. No prior external requirement admissions. HIM SU retained; resident distress and trial pause considered without consequence band."
+    "other": "New FC-062 Boundary, FC-022 Aligned, FC-024 Boundary; no old mappings removed. No prior external requirement admissions. HIM SU retained; resident distress and trial pause considered without consequence band. Subsequent source-specific review adds FC-029 Boundary for control-state disclosure."
   },
   "temporal_check": "Actual takeover is not used to prove prior autonomous braking sufficient; subsequent regulator pause does not decide earlier driving or show implemented restriction.",
   "reopening": "Obtain publishable LTA investigation finding, route trial conditions and applicable scenario criteria, per-stage evidence at non-sensitive descriptive level, operator control handoff and validation outcome; confirmed injury or other harm and actual trial restriction effects; no private minor information or raw logs."
