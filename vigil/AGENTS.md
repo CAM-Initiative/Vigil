@@ -98,7 +98,7 @@ Write short sentences. Prefer one proposition per sentence. Name the evidence or
 
 The sole VIGIL record-rules contract is `vigil/VIGIL.Schema.json`. Subsystem schemas remain scoped to taxonomy, external governance and CAM assessment.
 
-The optional `external_requirement_assessments` field is governed by `vigil/docs/maintenance/EXTERNAL-REQUIREMENT-ADJUDICATION.md`. Candidate resolution is clause-scoped, on demand and limited to reviewed relationships; it does not determine occurrence relevance or alignment results. Preserve `standards_and_regulatory_references` as contextual references.
+The optional `external_requirement_assessments` field is governed by `vigil/docs/maintenance/EXTERNAL-REQUIREMENT-ADJUDICATION.md`. Candidate resolution is clause-scoped, on demand and limited to reviewed relationships; it does not determine occurrence relevance or alignment results. Ordinary ingestion is resolver-first: review eligible candidates for the actual mapped episodes and reconcile existing assessments. Independent registry-wide discovery or re-review of established crosswalk relationships is not an ordinary completion requirement; pursue targeted discovery only for a concrete coverage gap, source-grounded anomaly or separately commissioned research. Retain the independent occurrence-level relevance and polarity test. Preserve `standards_and_regulatory_references` as contextual references.
 
 Generated public record outputs are:
 
