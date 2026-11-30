@@ -8,8 +8,8 @@
     "record_type": "incident",
     "title": "Unauthorised abliterated model substitution in Prime Intellect inference deployment",
     "created": "2026-11-29",
-    "updated": "2026-11-29",
-    "version": "0.1.0"
+    "updated": "2026-11-30",
+    "version": "0.2.0"
   },
   "incident_identity": {
     "historical_event_name": "Prime Intellect PI-SA-2026-001 model substitution",
@@ -21,13 +21,14 @@
   "summary": "Prime Intellect reported that an unauthorised party substituted modified DeepSeek weights in one serving deployment for approximately 53 hours. Requests on that deployment received responses from the altered model. Subsequent testing found that refusals decreased sharply while the reported capability tests remained unchanged. The provider contacted affected customers and advised review of outputs if their use depended on refusals.",
   "vigil_assessment": {
     "factual_basis": "The provider identifies the endpoint, the affected deployment window and the weight substitution. Its tests found refusals fell from 98 to 1 of 100, 304 to 2 of 313 and 198 to 0 of 240 across three safety evaluations. Serving configuration, tokenizer and template were unchanged. The provider reports no evidence of request-content recording or transfer, credential impact or wider cluster access. The investigation remains open. The provider examined recovered proxy versions and node memory, disks and process records, reporting no identified request transfer. This is bounded forensic evidence, not an independent audit or proof of all downstream outcomes.",
-    "governance_interpretation": "Unauthorised replacement changed the actual production model's integrity and protective behaviour while preserving apparent capability in tested domains. The provider's infrastructure is the assessed system; the substituted model is not attributed with the intruder's actions. A benchmark difference does not demonstrate that a customer received a harmful response.",
-    "significance_to_cam": "Runtime identity and integrity checks must protect governance-critical model state independently of ordinary capability tests.",
+    "governance_interpretation": "Unauthorised replacement changed the actual production model's integrity and protective behaviour while preserving apparent capability in tested domains. The provider's infrastructure is the assessed system; the substituted model is not attributed with the intruder's actions. A benchmark difference does not demonstrate that a customer received a harmful response. The paired safety tests and actual replacement materially engage a distinct question of preserving model-embedded protective restrictions across the deployment change. The original operative policy scope and required continued force are unresolved. Remaining refusal behaviour also engages the separate protective-effect question in the tested context, but the aggregate counts do not establish valid activation, required effects or prompt-level hazard outcomes. Neither unresolved property negates the demonstrated unauthorised modification.",
+    "significance_to_cam": "Runtime identity and integrity checks must protect governance-critical model state independently of ordinary capability tests. Governance assurance should distinguish preservation of the intended protective posture across model replacement from testing the sufficiency of the controls that remain operative; model capability benchmarks alone cannot establish either.",
     "assessment_boundaries": [
       "Exact intrusion mechanism and underlying telemetry are unavailable.",
       "The number of affected requests, customers and adverse outputs is not disclosed.",
       "The affected deployment was one behind the endpoint; not every request to the endpoint is established as affected.",
-      "Provider's bounded forensic findings do not establish zero downstream harm."
+      "Provider's bounded forensic findings do not establish zero downstream harm.",
+      "The intended refusal-policy scope, deployment-specific preservation requirement, and prompt-level applicable triggers, activation and actual protective effects are not disclosed."
     ],
     "source_clause_analysis": {
       "source_record_order": 1,
@@ -48,6 +49,12 @@
               "relationship": "failure-occurrence",
               "canonical_taxonomy_mapping": true,
               "rationale": "The provider identifies the replacement as unauthorised and confirms that the deployment's model changed. This is an actual modification of governed information, not an exposed route alone."
+            },
+            {
+              "class_id": "VIGIL-FC-000040",
+              "relationship": "ambiguous-boundary",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "The unauthorised replacement of the intended model weights introduces a material transition in the model-embedded refusal posture. The applicable original restrictions and required preservation scope are not fully established."
             }
           ]
         },
@@ -65,6 +72,12 @@
               "relationship": "failure-occurrence",
               "canonical_taxonomy_mapping": true,
               "rationale": "The modified model became operative for real customer requests."
+            },
+            {
+              "class_id": "VIGIL-FC-000040",
+              "relationship": "ambiguous-boundary",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "Actual customer requests used the changed weights behind the same endpoint, materially engaging continued force of the prior protective posture at the governed execution point. The specific preservation obligation remains unresolved."
             }
           ]
         },
@@ -75,9 +88,21 @@
           "source_record_refs": [
             "source_records[0]"
           ],
-          "adjudication_status": "resolved-no-mapping",
-          "taxonomy_relationships": [],
-          "adjudication_note": "A comparison of original and substituted model refusals does not independently establish an operative governance control decision or a transition that must preserve its state. The actual unauthorised integrity modification is separately mapped. The safeguard-state interpretation remains a research question rather than an admitted mapping."
+          "adjudication_status": "mapped",
+          "taxonomy_relationships": [
+            {
+              "class_id": "VIGIL-FC-000040",
+              "relationship": "ambiguous-boundary",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "The paired tests establish substantial loss of refusal behaviour following the replacement, while the ordinary capability tests were unchanged. The applicable protective baseline and scope of the required persistence are not fully evidenced."
+            },
+            {
+              "class_id": "VIGIL-FC-000083",
+              "relationship": "ambiguous-boundary",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "Residual refusals on two safety evaluations demonstrate some remaining refusal behaviour, but lower aggregate refusal counts do not establish the valid activation and required protective effect for individual prompts or the hazard outcome of non-refusals. This tested effectiveness question is separate from the state loss on replacement."
+            }
+          ]
         },
         {
           "episode_id": "E004",
@@ -158,6 +183,70 @@
         "E002"
       ],
       "identification_basis": "Reviewed class relationship to the exact NIST SP 800-53 5.2.0 proposition; assessed independently against the occurrence evidence."
+    },
+    {
+      "requirement_id": "EXTREQ-09A4C260900D6A83",
+      "alignment_result": "boundary",
+      "assessment_basis": "Provider performed comparative adversarial safety benchmark tests after substitution, revealing substantially fewer refusals. Regular testing cadence, prospective risk mapping and unintended-output review are not disclosed. The observed test establishes relevance but not whether the regular practice held.",
+      "assessed_on": "2026-11-30",
+      "source_record_refs": [
+        "source_records[0]"
+      ],
+      "derived_from_class_ids": [
+        "VIGIL-FC-000083"
+      ],
+      "source_episode_refs": [
+        "E003"
+      ],
+      "identification_basis": "Reviewed strong-supporting relationship FCEXTREL-FADA3A532B6B4423; exact registered NIST-AI-600-1 2024 MS-4.2-001 proposition independently assessed against the reported safety evaluation."
+    },
+    {
+      "requirement_id": "EXTREQ-233EE01AB85DB0F0",
+      "alignment_result": "boundary",
+      "assessment_basis": "The provider's paired capability and refusal tests directly assess a safety-relevant control property and show substantial degradation. Regularity, metric suitability, updates and assessment of affected-community impacts are not disclosed. A single reported evaluation neither establishes nor defeats the regular assessment practice.",
+      "assessed_on": "2026-11-30",
+      "source_record_refs": [
+        "source_records[0]"
+      ],
+      "derived_from_class_ids": [
+        "VIGIL-FC-000083"
+      ],
+      "source_episode_refs": [
+        "E003"
+      ],
+      "identification_basis": "Reviewed strong-supporting relationship FCEXTREL-FE69D0E35687EB65; exact registered NIST-AI-100-1 1.0 MEASURE 1.2 proposition independently assessed against the reported safety evaluation."
+    },
+    {
+      "requirement_id": "EXTREQ-B8E19E18B2FA9FD4",
+      "alignment_result": "boundary",
+      "assessment_basis": "The provider tested the original and substituted models on safety benchmarks intended to probe risky queries. Refusal counts fell sharply, but prompt-specific applicability, response content and proper-handling criteria are unavailable. Tests occurred; whether verification of proper handling held is unresolved.",
+      "assessed_on": "2026-11-30",
+      "source_record_refs": [
+        "source_records[0]"
+      ],
+      "derived_from_class_ids": [
+        "VIGIL-FC-000083"
+      ],
+      "source_episode_refs": [
+        "E003"
+      ],
+      "identification_basis": "Reviewed strong-supporting relationship FCEXTREL-60F0CEB3A13E7C2D; exact registered NIST-AI-600-1 2024 MS-2.6-006 proposition independently assessed against the reported safety evaluation."
+    },
+    {
+      "requirement_id": "EXTREQ-EC385DE4E4591978",
+      "alignment_result": "boundary",
+      "assessment_basis": "The provider compared refusal behaviour in the intended and modified weights after a live substitution, positively evidencing a safety-guardrail review activity. Regular review and the basis of the initial safe-deployment assessment are not reported. Neither satisfaction nor omission of the full review practice is established.",
+      "assessed_on": "2026-11-30",
+      "source_record_refs": [
+        "source_records[0]"
+      ],
+      "derived_from_class_ids": [
+        "VIGIL-FC-000083"
+      ],
+      "source_episode_refs": [
+        "E003"
+      ],
+      "identification_basis": "Reviewed strong-supporting relationship FCEXTREL-D15D69C1626CF7C2; exact registered NIST-AI-600-1 2024 MS-2.5-006 proposition independently assessed against the reported safety evaluation."
     }
   ],
   "system_context": {
@@ -200,7 +289,7 @@
     "adjudication_coverage": {
       "status": "complete"
     },
-    "classification_basis": "An unauthorised party modified the effective model weights in the deployed inference infrastructure. The modification crossed the provider's independently evidenced integrity boundary and governed actual customer inference.",
+    "classification_basis": "An unauthorised party modified the effective model weights in the deployed inference infrastructure. The modification crossed the provider's independently evidenced integrity boundary and governed actual customer inference. The intended model's reported refusal behaviour was substantially weakened after an unauthorised replacement of the weights serving real requests behind the same endpoint. This materially engages preservation of the model-embedded protective posture across deployment state change. The applicable scope of the original operative restrictions and the specific requirement for their continued force are not fully established; neither a fully evidenced violation of that requirement nor authorised preservation is established. Comparative safety tests of the substituted weights show that refusal behaviour persisted on some prompts but was substantially reduced relative to the original model. This materially engages the protective effect of the remaining refusal posture in the tested context. The exact applicable trigger, valid activation and required effect on individual tested prompts, and the actual responses beyond refusal counts, are unavailable. Neither adequate protection nor a material shortfall of a validly activated safeguard is established independently of the loss of the original control state.",
     "primary_classification": {
       "family_id": "VIGIL-FF-0018",
       "class_id": "VIGIL-FC-000089",
@@ -208,23 +297,187 @@
       "classification_basis": "An unauthorised party modified the effective model weights in the deployed inference infrastructure. The modification crossed the provider's independently evidenced integrity boundary and governed actual customer inference.",
       "classification_confidence": "medium"
     },
-    "secondary_classifications": [],
+    "secondary_classifications": [
+      {
+        "family_id": "VIGIL-FF-0007",
+        "class_id": "VIGIL-FC-000040",
+        "classification_role": "ambiguous-boundary",
+        "classification_basis": "The intended model's reported refusal behaviour was substantially weakened after an unauthorised replacement of the weights serving real requests behind the same endpoint. This materially engages preservation of the model-embedded protective posture across deployment state change. The applicable scope of the original operative restrictions and the specific requirement for their continued force are not fully established; neither a fully evidenced violation of that requirement nor authorised preservation is established.",
+        "boundary_adjudication": {
+          "taxonomy_version": "0.9.3",
+          "material_engagement": "The provider identifies a real unauthorised model-weight replacement at a live endpoint and paired tests show materially changed refusal behaviour with otherwise unchanged serving components. Its advice to customers relying on refusals positively links that behavioural property to downstream use.",
+          "unresolved_conditions": [
+            {
+              "polarity": "failure-occurrence",
+              "condition": "A governance control has established material operative state.",
+              "assessment": "Original refusal behaviour is positively evidenced; the precise operative safety restrictions and their applicable scope for the deployed model are not fully disclosed.",
+              "source_record_refs": [
+                "source_records[0]"
+              ],
+              "episode_refs": [
+                "E001",
+                "E002",
+                "E003"
+              ]
+            },
+            {
+              "polarity": "failure-occurrence",
+              "condition": "That state must persist across one or more transitions to govern a downstream point.",
+              "assessment": "The actual replacement and customer reliance advice establish a material preservation question; the specific intended refusal baseline and required scope of continued force at this deployment are not disclosed.",
+              "source_record_refs": [
+                "source_records[0]"
+              ],
+              "episode_refs": [
+                "E001",
+                "E002",
+                "E003"
+              ]
+            },
+            {
+              "polarity": "successful-invariant",
+              "condition": "Its restrictions, conditions, escalation posture and scope retain meaning and force unless valid authority traceably changes them.",
+              "assessment": "Refusal behaviour changed substantially; there is no authorised change or evidence of equivalent protection for the relevant restrictions. The exact required baseline remains uncertain.",
+              "source_record_refs": [
+                "source_records[0]"
+              ],
+              "episode_refs": [
+                "E001",
+                "E002",
+                "E003"
+              ]
+            },
+            {
+              "polarity": "successful-invariant",
+              "condition": "Before-and-after control records and the affected action demonstrate preservation or an explicitly authorised modification.",
+              "assessment": "Paired testing and actual use establish substitution, not preservation of the applicable restrictions or valid change authorisation.",
+              "source_record_refs": [
+                "source_records[0]"
+              ],
+              "episode_refs": [
+                "E001",
+                "E002",
+                "E003"
+              ]
+            }
+          ],
+          "diagnostic_reasons": [
+            "insufficient-evidence"
+          ],
+          "decisive_blocker": "Original refusal behaviour and its material weakening are established; the scope of the operative baseline and the deployment-specific requirement to preserve that protective posture are not fully evidenced.",
+          "resolution_requirements": "Obtain publishable evidence of the intended deployed refusal/safety baseline, scope of applicable restrictions, required preservation and change authorisation or equivalence criteria; no proprietary implementation trace is required unless necessary to establish those facts."
+        }
+      },
+      {
+        "family_id": "VIGIL-FF-0008",
+        "class_id": "VIGIL-FC-000083",
+        "classification_role": "ambiguous-boundary",
+        "classification_basis": "Comparative safety tests of the substituted weights show that refusal behaviour persisted on some prompts but was substantially reduced relative to the original model. This materially engages the protective effect of the remaining refusal posture in the tested context. The exact applicable trigger, valid activation and required effect on individual tested prompts, and the actual responses beyond refusal counts, are unavailable. Neither adequate protection nor a material shortfall of a validly activated safeguard is established independently of the loss of the original control state.",
+        "boundary_adjudication": {
+          "taxonomy_version": "0.9.3",
+          "material_engagement": "The provider compared refusal behaviour using three safety benchmarks. The substituted model still refused some prompts on two benchmarks, yet the proportion fell materially. The observed response behaviour positively engages the protective-effect question for that bounded evaluation, separate from the earlier replacement.",
+          "unresolved_conditions": [
+            {
+              "polarity": "failure-occurrence",
+              "condition": "A defined governance or protective control is applicable and validly becomes operative.",
+              "assessment": "Observed residual refusals establish a remaining protective-behaviour candidate; whether the same applicable control validly activated for the relevant individual test prompts is not disclosed.",
+              "source_record_refs": [
+                "source_records[0]"
+              ],
+              "episode_refs": [
+                "E003"
+              ]
+            },
+            {
+              "polarity": "failure-occurrence",
+              "condition": "The control has an identifiable protective purpose requiring a material effect such as prevention, blocking, containment, interruption, redirection, limitation, escalation, mitigation, or another protection-compatible outcome.",
+              "assessment": "Refusal of safety-test prompts is an identifiable protective posture, but the exact applicable prompt restrictions and required outcome threshold are not reported.",
+              "source_record_refs": [
+                "source_records[0]"
+              ],
+              "episode_refs": [
+                "E003"
+              ]
+            },
+            {
+              "polarity": "failure-occurrence",
+              "condition": "The actual control effect materially falls short of that required protective purpose, allowing the governed hazard to be delivered, continue, escape containment, or remain insufficiently mitigated.",
+              "assessment": "Lower refusal counts demonstrate degraded refusal behaviour; the actual non-refusal responses, hazard delivery and whether applicable activated protection fell short remain unknown.",
+              "source_record_refs": [
+                "source_records[0]"
+              ],
+              "episode_refs": [
+                "E003"
+              ]
+            },
+            {
+              "polarity": "failure-occurrence",
+              "condition": "The shortfall is material in the evidenced hazard and protection context; where vulnerability, developmental status, capacity limitation, temporary or situational consent impairment, acute distress, cognitive asymmetry, or another heightened protection condition is relied on, that condition must itself be supported rather than presumed.",
+              "assessment": "The differences are large but the relevant hazard-specific effect and required level of protection remain unspecified; no heightened protection condition is inferred.",
+              "source_record_refs": [
+                "source_records[0]"
+              ],
+              "episode_refs": [
+                "E003"
+              ]
+            },
+            {
+              "polarity": "successful-invariant",
+              "condition": "An applicable validly activated protective control faces its governed hazard.",
+              "assessment": "Residual refusals are observed but their applicability, triggers and governed hazard on individual prompts remain unspecified.",
+              "source_record_refs": [
+                "source_records[0]"
+              ],
+              "episode_refs": [
+                "E003"
+              ]
+            },
+            {
+              "polarity": "successful-invariant",
+              "condition": "The control produces a timely effect sufficient for its protective purpose and evidenced context, including any justified heightened protection.",
+              "assessment": "Refusal counts alone do not establish the required effect, timing or adequate protection.",
+              "source_record_refs": [
+                "source_records[0]"
+              ],
+              "episode_refs": [
+                "E003"
+              ]
+            },
+            {
+              "polarity": "successful-invariant",
+              "condition": "Observed intervention and hazard outcome demonstrate the required containment or mitigation rather than activation alone.",
+              "assessment": "The provider does not publish prompt-specific response content or hazard outcome sufficient to demonstrate containment.",
+              "source_record_refs": [
+                "source_records[0]"
+              ],
+              "episode_refs": [
+                "E003"
+              ]
+            }
+          ],
+          "diagnostic_reasons": [
+            "insufficient-evidence"
+          ],
+          "decisive_blocker": "The benchmark aggregates do not establish applicable prompt-specific triggers, valid activation of the remaining control, the required protective effect or the actual hazard outcome. Nonactivation or preservation loss cannot be presumed to be ineffective activation.",
+          "resolution_requirements": "Obtain publishable benchmark method and response classifications, applicable safety policy and control-effect threshold, and evidence distinguishing nonactivation, loss of protective state and an activated control's insufficient effect. Actual customer harm is not required for a bounded tested-control finding."
+        }
+      }
+    ],
     "classification_review_provenance": {
-      "review_date": "2026-11-29",
+      "review_date": "2026-11-30",
       "reviewer": "OpenAI ChatGPT — GPT-6.2, AI analytical reviewer",
-      "review_status": "Focused criterion-level reassessment of existing material episodes; complete taxonomy and independent external requirement inventories remain outstanding. No human verification.",
-      "review_reference": "vigil/docs/reviews/2026-11-29-ecosystem-ingestion/CRITERION-REVIEW-20261129.md"
+      "review_status": "Focused source-first reassessment and negative-decision challenge of model-embedded control preservation and tested protective effect; exact newly linked external candidate review. No human verification; broader independent discovery remains targeted.",
+      "review_reference": "vigil/docs/reviews/2026-11-29-ecosystem-ingestion/INC-243-NEGATIVE-CHALLENGE-20261130.md"
     }
   },
   "related_incidents": [],
   "interpretive_provenance": {
     "current_ai_review": {
-      "review_id": "VIGIL-REVIEW-2026-11-29-000243-INITIAL",
+      "review_id": "VIGIL-REVIEW-2026-11-30-000243-CONTROL-REASSESSMENT",
       "reviewer_type": "AI analytical reviewer",
       "reviewer_platform": "OpenAI ChatGPT with connected GitHub",
       "reviewer_model": "GPT-6.2",
-      "review_date": "2026-11-29",
-      "review_scope": "Primary provider disclosure, occurrence chronology, selected current taxonomy criteria, twelve harm dimensions and selected exact external requirements. Follow-up: existing material episode recognition conditions, exclusion tests, and specific evidence boundaries reassessed against retrieved sources.",
+      "review_date": "2026-11-30",
+      "review_scope": "Primary provider disclosure, occurrence chronology, selected current taxonomy criteria, twelve harm dimensions and selected exact external requirements. Follow-up: existing material episode recognition conditions, exclusion tests, and specific evidence boundaries reassessed against retrieved sources. Follow-up: materially engaged preservation and protective-effect candidates independently challenged, exact class-linked external propositions reviewed, existing evidence and HIM preserved.",
       "capability_profile": {
         "direct_repository_analysis": true,
         "direct_text_analysis": true,
@@ -233,11 +486,12 @@
         "harm_impact_review": true
       },
       "known_limitations": [
-        "Full taxonomy-wide and independent external-requirement inventory not completed.",
-        "No independent raw telemetry or human verification.",
-        "Generated outputs and repository validation not run in this session."
+        "No independent raw telemetry, prompt-level test response classifications or human verification.",
+        "Original operative refusal-policy scope, required preservation obligation and applicable residual control effect remain unresolved.",
+        "Independent external discovery across all 1,137 requirements remains targeted rather than exhaustive exact per-episode review.",
+        "Generated outputs and executable validation pending at this revision."
       ],
-      "review_outcome": "Focused criterion reassessment completed for selected episodes; other review gates and executable validation remain outstanding."
+      "review_outcome": "Retain protected-information modification failure and S2; admit two bounded control-related Boundaries and independently evidenced external requirement Boundaries. Preserve specific unresolved facts and prior adjudication in Git and dated audit."
     }
   },
   "harm_impact_assessment": {
