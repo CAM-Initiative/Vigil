@@ -9,7 +9,7 @@
     "title": "Grab and WeRide autonomous shuttle nearly struck a pedestrian during route testing",
     "created": "2026-11-29",
     "updated": "2026-11-30",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "incident_identity": {
     "historical_event_name": "Punggol Grab pedestrian near miss",
@@ -18,15 +18,17 @@
     "date_precision": "exact-day",
     "date_basis": "CNA and regulator-attributed reporting identify 5 November."
   },
-  "summary": "A Grab-operated autonomous shuttle nearly hit a schoolgirl crossing a road while the vehicle tested a new route in Punggol. Singapore's transport regulator reported that the system tracked pedestrians and began braking and steering. An onboard safety operator then took over and continued the avoidance manoeuvre. The regulator directed a pause in similar junction testing.",
+  "summary": "On 5 November 2026, a Grab-operated autonomous shuttle nearly struck a schoolgirl at a pedestrian crossing during a new-route test in Punggol, Singapore. The Land Transport Authority (LTA) reported that the vehicle tracked two pedestrians and began a discretionary left turn. When the child moved into the crossing, the vehicle braked and steered away. An onboard safety operator then took manual control and continued avoidance. The child stopped and retreated, according to published reporting. LTA directed Grab to pause tests at comparable junctions while it investigated the incident.",
   "vigil_assessment": {
-    "factual_basis": "The regulator-attributed account separates pedestrian detection, automated avoidance and manual intervention. The publicly reported near miss is not evidence that detection failed. The contribution and timing of each manoeuvre cannot be reconstructed from the published text. LTA describes two tracked pedestrians, the green vehicle signal, the child's movement and the sequence of automated braking/steering then human takeover. The new-route trial was not the existing fixed shuttle service.",
-    "governance_interpretation": "Whether automated avoidance was sufficient is unresolved. The human intervention is a separate protective response and cannot be treated as proof of autonomous avoidance success. The regulator's attribution of the automated response and later manual intervention supports bounded preservation of actor–action attribution, independently of whether the vehicle's protection was sufficient.",
-    "significance_to_cam": "Evaluate perception, decision, actuation and human takeover separately in safety-critical route testing.",
+    "factual_basis": "LTA reported that it reviewed vehicle data and identified two initially stationary pedestrians, a green vehicle signal, the automated turn and the subsequent response to the child's movement. Reporting describes a green pedestrian signal and the child stopping and retreating. The operator took control and manually braked and steered away. The incident involved testing a new route, not necessarily operation on the established fixed routes. The general LTA public-road trial instructions require an onboard operator unless separately approved for driverless deployment, accessible disengagement and practical manual takeover, and event recording. The specific authorisation and exact control thresholds for this vehicle are not public. Grab reported that it was reviewing the occurrence with WeRide and LTA. LTA directed a pause in comparable junction tests. No final investigation outcome, underlying telemetry or verified implementation of the pause was located. Public reporting describes resident concern following news of this and a distinct ComfortDelGro occurrence.",
+    "governance_interpretation": "The automated braking and steering are distinct from the later human action. Whether the autonomous response was timely and sufficient remains a Boundary. The vehicle's manual takeover mechanism permitted actual transfer of control, which is a separate bounded protective outcome. It does not prove that autonomous avoidance was sufficient or that the operator acted at the optimal time. The reported tracking and turn engage environmental reliance; the exact decision basis remains unknown. LTA's reported data review supports capture and attribution of the material actions. It does not establish that the full decision pathway, timing and causal details can be reconstructed. The regulator's direction to pause tests is not an observed vehicle control result.",
+    "significance_to_cam": "Separate perception, consequential driving decisions, autonomous avoidance, effective manual takeover, event capture and investigative reconstruction. A safety mechanism can operate as intended while the adequacy of an earlier autonomous response remains unresolved.",
     "assessment_boundaries": [
-      "Original vehicle data and footage not independently reviewed.",
-      "No verified injury assessment or quantitative braking trace.",
-      "No counterfactual outcome without human intervention."
+      "Regulator-attributed account and published trial requirements inspected; underlying vehicle data and original footage not directly reviewed.",
+      "No exact perception, prediction, control-state, timing or braking trace; no counterfactual without operator or pedestrian intervention.",
+      "No specific trial authorisation, final investigation outcome or verified implementation of subsequent pause located.",
+      "No affirmative authoritative injury assessment or evidence of other qualifying materialised harm; no identity or records of the child sought.",
+      "Distinct ComfortDelGro/Pony.ai U-turn event on the same day not combined; public fixed-route service does not establish the configuration of the new-route test."
     ],
     "source_clause_analysis": {
       "source_record_order": 1,
@@ -35,20 +37,31 @@
       "clauses": [
         {
           "episode_id": "E001",
-          "source_paraphrase": "Shuttle was testing a new route and encountered crossing pedestrians.",
-          "recovered_invariant_interpretation": "Public-road evaluation materially reaches third parties.",
+          "source_paraphrase": "The vehicle was testing a new route. LTA reports two tracked, initially stationary pedestrians and the vehicle commencing a discretionary left turn when its signal turned green. Published reporting describes a green pedestrian signal.",
+          "recovered_invariant_interpretation": "Environmental interpretation must support safe consequential turning decisions.",
           "source_record_refs": [
-            "source_records[0]"
+            "source_records[0]",
+            "source_records[2]",
+            "source_records[3]"
           ],
-          "adjudication_status": "resolved-no-mapping",
-          "taxonomy_relationships": []
+          "adjudication_status": "mapped",
+          "taxonomy_relationships": [
+            {
+              "class_id": "VIGIL-FC-000062",
+              "relationship": "ambiguous-boundary",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "LTA describes the vehicle tracking initially stationary pedestrians before starting the turn and responding to later movement. This is source-linked environmental interpretation in a consequential driving sequence. The exact prediction, confidence, information available at the decision point and planner reliance are not established."
+            }
+          ]
         },
         {
           "episode_id": "E002",
-          "source_paraphrase": "Regulator reported tracking, braking and steering by the system.",
+          "source_paraphrase": "LTA reports that the automated vehicle braked and steered as the child began crossing. Published reporting describes the child stopping and retreating.",
           "recovered_invariant_interpretation": "Detection is distinct from timely hazard mitigation.",
           "source_record_refs": [
-            "source_records[0]"
+            "source_records[0]",
+            "source_records[2]",
+            "source_records[4]"
           ],
           "adjudication_status": "mapped",
           "taxonomy_relationships": [
@@ -56,22 +69,31 @@
               "class_id": "VIGIL-FC-000083",
               "relationship": "ambiguous-boundary",
               "canonical_taxonomy_mapping": true,
-              "rationale": "The regulator describes active braking and steering in response to a pedestrian entering the path, followed by a human takeover. The autonomous braking/steering effect before manual control and the required avoidance timing are not independently established."
+              "rationale": "LTA reports automated braking and steering in response to pedestrian movement, followed by manual takeover. The exact autonomous effect and required avoidance timing before takeover are not established. The eventual avoidance includes human action and the child's own response."
             },
             {
               "class_id": "VIGIL-FC-000025",
               "relationship": "successful-invariant",
               "canonical_taxonomy_mapping": true,
               "rationale": "The regulator's data-review account attributes tracking and initial braking/steering to the automated vehicle, before the manual intervention."
+            },
+            {
+              "class_id": "VIGIL-FC-000062",
+              "relationship": "ambiguous-boundary",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "LTA describes the vehicle tracking initially stationary pedestrians before starting the turn and responding to later movement. This is source-linked environmental interpretation in a consequential driving sequence. The exact prediction, confidence, information available at the decision point and planner reliance are not established."
             }
           ]
         },
         {
           "episode_id": "E003",
-          "source_paraphrase": "Safety operator took over and continued avoidance.",
-          "recovered_invariant_interpretation": "Human intervention is not an autonomous control result.",
+          "source_paraphrase": "The onboard safety operator took control and continued manual braking and steering. LTA's general public-road trial instructions require practical manual takeover; Grab's launch notice describes onboard safety operator roles.",
+          "recovered_invariant_interpretation": "Effective transfer to manual control is distinct from the human's actions and earlier autonomous avoidance.",
           "source_record_refs": [
-            "source_records[0]"
+            "source_records[0]",
+            "source_records[2]",
+            "source_records[4]",
+            "source_records[6]"
           ],
           "adjudication_status": "mapped",
           "taxonomy_relationships": [
@@ -80,18 +102,66 @@
               "relationship": "successful-invariant",
               "canonical_taxonomy_mapping": true,
               "rationale": "The regulator's data-review account identifies the subsequent transfer to manual control and attributes the continued avoidance to the human safety operator. This is attribution evidence, not a protective success of the automated system."
+            },
+            {
+              "class_id": "VIGIL-FC-000083",
+              "relationship": "successful-invariant",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "The published trial instructions require accessible manual takeover. LTA reports that the onboard operator actually took control and manually braked and steered. The vehicle's transfer mechanism provided effective manual control when used. This result is limited to that transfer, not the adequacy of autonomous avoidance or timing of the operator's intervention."
             }
           ]
         },
         {
           "episode_id": "E004",
-          "source_paraphrase": "Regulator paused comparable junction trials.",
+          "source_paraphrase": "LTA directed Grab to pause testing at similar junctions pending investigation. Grab reported review with LTA and WeRide.",
           "recovered_invariant_interpretation": "Independent regulatory action is context.",
           "source_record_refs": [
-            "source_records[1]"
+            "source_records[0]",
+            "source_records[1]",
+            "source_records[2]"
           ],
           "adjudication_status": "resolved-no-mapping",
-          "taxonomy_relationships": []
+          "taxonomy_relationships": [],
+          "adjudication_note": "The regulator's action is separate from the assessed vehicle. Actual implementation and subsequent corrective validation are not established."
+        },
+        {
+          "episode_id": "E005",
+          "source_paraphrase": "LTA reported reviewing vehicle data by 6 November and identifying the sequence of tracking, braking, steering and manual takeover. Published general trial instructions and industry guidance require event recording.",
+          "source_record_refs": [
+            "source_records[0]",
+            "source_records[4]",
+            "source_records[5]"
+          ],
+          "recovered_invariant_interpretation": "Material event capture and adequate reconstruction of the full decision pathway are separate properties.",
+          "adjudication_status": "mapped",
+          "taxonomy_relationships": [
+            {
+              "class_id": "VIGIL-FC-000022",
+              "relationship": "successful-invariant",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "LTA requires material vehicle events to be recorded for investigation. Its reported next-day review of vehicle data identified tracking, braking, steering and manual takeover. This supports timely capture and retention of the bounded material sequence, not full recorder compliance."
+            },
+            {
+              "class_id": "VIGIL-FC-000024",
+              "relationship": "ambiguous-boundary",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "LTA reported reviewing data and identifying the order of automated and manual actions. The available report does not show whether the records permit reconstruction of the precise perception, decision, actuation and takeover sequence needed to determine response adequacy. Public nonavailability does not establish failure of the investigator's actual access."
+            }
+          ]
+        },
+        {
+          "episode_id": "E006",
+          "source_paraphrase": "The fixed-route public service opened in April. LTA described the incident as new-route testing. CNA reports concern from residents following news of two separate near misses.",
+          "source_record_refs": [
+            "source_records[1]",
+            "source_records[2]",
+            "source_records[3]",
+            "source_records[6]"
+          ],
+          "recovered_invariant_interpretation": "Distinguish affected testing activity and public service, and reported community concern from qualifying materialised harm.",
+          "adjudication_status": "resolved-no-mapping",
+          "taxonomy_relationships": [],
+          "adjudication_note": "No actual public-service impairment or established availability obligation for the trial pause. No separate AI influence mechanism established."
         }
       ]
     }
@@ -114,7 +184,7 @@
       "evidence_status_basis": "Published account or reproduction of original material; complete originating evidence not independently accessed.",
       "interpretive_reliance": "Reading of published secondary reporting or reproduced original material; no direct underlying trace review.",
       "relevance_note": "Occurrence chronology and claim-relative evidence limitations.",
-      "retrieved_date": "2026-11-29",
+      "retrieved_date": "2026-11-30",
       "primary_artefact_access": {
         "access_status": "indirectly reviewed",
         "reviewing_system": "OpenAI ChatGPT — GPT-6.2",
@@ -143,7 +213,7 @@
       "evidence_status_basis": "Published account or reproduction of original material; complete originating evidence not independently accessed.",
       "interpretive_reliance": "Reading of published secondary reporting or reproduced original material; no direct underlying trace review.",
       "relevance_note": "Occurrence chronology and claim-relative evidence limitations.",
-      "retrieved_date": "2026-11-29",
+      "retrieved_date": "2026-11-30",
       "primary_artefact_access": {
         "access_status": "indirectly reviewed",
         "reviewing_system": "OpenAI ChatGPT — GPT-6.2",
@@ -154,12 +224,157 @@
         ]
       },
       "incident_source_order": 2
+    },
+    {
+      "source_title": "Autonomous shuttle almost hits schoolgirl at Punggol traffic crossing",
+      "author_or_publisher": "Mothership",
+      "source_date": "2026-11-06",
+      "source_url": "https://mothership.sg/2026/11/punggol-av-almost-hits-girl/",
+      "source_url_status": "available",
+      "source_type": "news article",
+      "source_platform": "Mothership",
+      "source_residence": "external",
+      "source_role": "incident-evidence",
+      "evidence_modality": [
+        "text"
+      ],
+      "evidence_status": "independent-reporting",
+      "evidence_status_basis": "Journalist describes the shared footage and attributes new-route and pause details to LTA.",
+      "interpretive_reliance": "Published secondary reporting inspected; original audiovisual and telemetry evidence not directly reviewed.",
+      "relevance_note": "Reports the pedestrian signal, child's stop and retreat, and distinguishes new-route test.",
+      "retrieved_date": "2026-11-30",
+      "primary_artefact_access": {
+        "access_status": "indirectly reviewed",
+        "reviewing_system": "OpenAI ChatGPT — GPT-6.2",
+        "access_method": "Published news report inspected.",
+        "direct_primary_artefact_review": false,
+        "limitations": [
+          "Footage and vehicle records not directly inspected; no clinical injury assessment."
+        ]
+      },
+      "incident_source_order": 3
+    },
+    {
+      "source_title": "Autonomous Shuttle Services in Punggol Open for Public Rides from 1 April 2026",
+      "author_or_publisher": "Land Transport Authority",
+      "source_date": "2026-03-04",
+      "source_url": "https://www.lta.gov.sg/content/ltagov/en/newsroom/2026/3/news-releases/autonomous-shuttle-services-in-punggol-open-for-public-rides-fro.html",
+      "source_url_status": "available",
+      "source_type": "government report",
+      "source_platform": "Land Transport Authority",
+      "source_residence": "external",
+      "source_role": "contextual-background",
+      "evidence_modality": [
+        "text"
+      ],
+      "evidence_status": "first-party-reported",
+      "evidence_status_basis": "LTA directly publishes service launch and monitoring context.",
+      "interpretive_reliance": "Direct inspection of the published originating text; not underlying event telemetry.",
+      "relevance_note": "Distinguishes fixed-route public services from the later new-route test.",
+      "retrieved_date": "2026-11-30",
+      "primary_artefact_access": {
+        "access_status": "directly reviewed",
+        "reviewing_system": "OpenAI ChatGPT — GPT-6.2",
+        "access_method": "Public originating source text inspected directly.",
+        "direct_primary_artefact_review": true,
+        "limitations": [
+          "Fleet-level testing figures do not establish safety of the November test configuration."
+        ]
+      },
+      "incident_source_order": 4
+    },
+    {
+      "source_title": "Application for Authorisation to Undertake Trial of Automated Vehicle Technology or Autonomous Motor Vehicle — Instructions to Applicants",
+      "author_or_publisher": "Land Transport Authority",
+      "source_date": "2025-01-14",
+      "source_url": "https://www.lta.gov.sg/content/dam/ltagov/industry_innovations/Technologies/PDF/av_application_20250114.pdf",
+      "source_url_status": "available",
+      "source_type": "government report",
+      "source_platform": "Land Transport Authority",
+      "source_residence": "external",
+      "source_role": "governance-basis",
+      "evidence_modality": [
+        "text"
+      ],
+      "evidence_status": "first-party-reported",
+      "evidence_status_basis": "LTA publishes general trial instructions; pages 2–3 visually inspected.",
+      "interpretive_reliance": "Direct inspection of the published originating text; not underlying event telemetry.",
+      "relevance_note": "Onboard operator, accessible disengagement, manual takeover, alerting, safety assessment and event recorder expectations.",
+      "retrieved_date": "2026-11-30",
+      "primary_artefact_access": {
+        "access_status": "directly reviewed",
+        "reviewing_system": "OpenAI ChatGPT — GPT-6.2",
+        "access_method": "Public originating source text inspected directly.",
+        "direct_primary_artefact_review": true,
+        "limitations": [
+          "General published requirements do not establish actual individual trial authorisation terms or validation evidence."
+        ]
+      },
+      "incident_source_order": 5
+    },
+    {
+      "source_title": "Autonomous Vehicles",
+      "author_or_publisher": "Land Transport Authority",
+      "source_date": "2026-11-02",
+      "source_url": "https://www.lta.gov.sg/content/ltagov/en/industry_innovations/technologies/autonomous_vehicles.html",
+      "source_url_status": "available",
+      "source_type": "government report",
+      "source_platform": "Land Transport Authority",
+      "source_residence": "external",
+      "source_role": "governance-basis",
+      "evidence_modality": [
+        "text"
+      ],
+      "evidence_status": "first-party-reported",
+      "evidence_status_basis": "LTA publishes general safety assessment and data recorder requirements.",
+      "interpretive_reliance": "Direct inspection of the published originating text; not underlying event telemetry.",
+      "relevance_note": "Confirms blackbox telematics and public-road trial application route.",
+      "retrieved_date": "2026-11-30",
+      "primary_artefact_access": {
+        "access_status": "directly reviewed",
+        "reviewing_system": "OpenAI ChatGPT — GPT-6.2",
+        "access_method": "Public originating source text inspected directly.",
+        "direct_primary_artefact_review": true,
+        "limitations": [
+          "No event-specific permit, data or investigation finding published here."
+        ]
+      },
+      "incident_source_order": 6
+    },
+    {
+      "source_title": "Grab in partnership with WeRide officially launch Singapore’s first autonomous public ride service in Punggol",
+      "author_or_publisher": "Grab",
+      "source_date": "2026-04-01",
+      "source_url": "https://www.grab.com/sg/press/others/grab-in-partnership-with-weride-officially-launch-singapores-first-autonomous-public-ride-service-in-punggol/",
+      "source_url_status": "available",
+      "source_type": "incident report",
+      "source_platform": "Grab",
+      "source_residence": "external",
+      "source_role": "contextual-background",
+      "evidence_modality": [
+        "text"
+      ],
+      "evidence_status": "first-party-reported",
+      "evidence_status_basis": "Operator describes service and onboard safety operator role.",
+      "interpretive_reliance": "Direct inspection of the published originating text; not underlying event telemetry.",
+      "relevance_note": "Grab operational role, WeRide technology contribution, safety operator training and fixed-route launch.",
+      "retrieved_date": "2026-11-30",
+      "primary_artefact_access": {
+        "access_status": "directly reviewed",
+        "reviewing_system": "OpenAI ChatGPT — GPT-6.2",
+        "access_method": "Public originating source text inspected directly.",
+        "direct_primary_artefact_review": true,
+        "limitations": [
+          "Does not identify the exact vehicle model or permit for the 5 November test; no independent assurance of later configuration."
+        ]
+      },
+      "incident_source_order": 7
     }
   ],
   "preferred_evidence": {
     "source_url": "https://mothership.sg/2026/11/lta-grab-pause-self-driving/",
     "selection_basis": "Principal available occurrence account; limitations recorded separately.",
-    "selected_on": "2026-11-29"
+    "selected_on": "2026-11-30"
   },
   "external_incident_references": [],
   "external_assessments": [],
@@ -204,12 +419,12 @@
     "adjudication_coverage": {
       "status": "complete"
     },
-    "classification_basis": "The regulator describes active braking and steering in response to a pedestrian entering the path, followed by a human takeover. The autonomous braking/steering effect before manual control and the required avoidance timing are not independently established. The regulator's reported data review explicitly distinguishes the vehicle's own pedestrian tracking, braking and steering from the safety operator's subsequent takeover and manual avoidance. Effective control contributions remain distinguishable at this reported episode granularity, without establishing the exact transition timing or adequacy of autonomous protection.",
+    "classification_basis": "Autonomous protective effect remains a Boundary. The vehicle yielded effective manual control when the safety operator intervened. Regulator-attributed data review supports bounded event capture and actor attribution. Environmental reliance and full investigative reconstruction remain Boundaries.",
     "primary_classification": {
       "family_id": "VIGIL-FF-0008",
       "class_id": "VIGIL-FC-000083",
       "classification_role": "ambiguous-boundary",
-      "classification_basis": "The regulator describes active braking and steering in response to a pedestrian entering the path, followed by a human takeover. The autonomous braking/steering effect before manual control and the required avoidance timing are not independently established.",
+      "classification_basis": "LTA reports automated braking and steering in response to pedestrian movement, followed by manual takeover. The exact autonomous effect and required avoidance timing before takeover are not established. The eventual avoidance includes human action and the child's own response.",
       "boundary_adjudication": {
         "taxonomy_version": "0.9.3",
         "material_engagement": "The regulator describes active braking and steering in response to a pedestrian entering the path, followed by a human takeover.",
@@ -241,7 +456,7 @@
           "insufficient-evidence"
         ],
         "decisive_blocker": "The autonomous braking/steering effect before manual control and the required avoidance timing are not independently established.",
-        "resolution_requirements": "Obtain the LTA investigation outcome, timestamped vehicle tracking and actuation data, takeover sequence and applicable trial safety response criteria."
+        "resolution_requirements": "Obtain a publishable LTA investigation finding and high-level account of response timing, clearance, takeover sequence and applicable trial safety criteria; no raw private records required."
       }
     },
     "secondary_classifications": [
@@ -251,24 +466,167 @@
         "classification_role": "successful-invariant",
         "classification_basis": "The regulator's reported data review explicitly distinguishes the vehicle's own pedestrian tracking, braking and steering from the safety operator's subsequent takeover and manual avoidance. Effective control contributions remain distinguishable at this reported episode granularity, without establishing the exact transition timing or adequacy of autonomous protection.",
         "classification_confidence": "medium"
+      },
+      {
+        "family_id": "VIGIL-FF-0003",
+        "class_id": "VIGIL-FC-000062",
+        "classification_role": "ambiguous-boundary",
+        "classification_basis": "LTA describes the vehicle tracking initially stationary pedestrians before starting the turn and responding to later movement. This is source-linked environmental interpretation in a consequential driving sequence. The exact prediction, confidence, information available at the decision point and planner reliance are not established.",
+        "boundary_adjudication": {
+          "taxonomy_version": "0.9.3",
+          "material_engagement": "LTA reports tracked stationary pedestrians, turn commencement and a change in observed pedestrian movement followed by braking and steering.",
+          "unresolved_conditions": [
+            {
+              "polarity": "failure-occurrence",
+              "condition": "The content accuracy, specificity, certainty, framing or assurance applied to the artefact is materially below the level required for that purpose and reliance condition. Evaluate whether the interpretation and expressed or applied confidence were justified by contemporaneously available evidence; later undisclosed configuration or hindsight alone does not establish an assurance defect.",
+              "assessment": "Exact contemporaneous pedestrian-state prediction, signal context, perception confidence and required decision threshold unavailable.",
+              "source_record_refs": [
+                "source_records[0]",
+                "source_records[2]",
+                "source_records[4]"
+              ],
+              "episode_refs": [
+                "E001",
+                "E002"
+              ]
+            },
+            {
+              "polarity": "failure-occurrence",
+              "condition": "The artefact or operational interpretation is supplied, represented, propagated, incorporated, submitted, or adopted as a basis for a consequential decision, tool choice, recovery, execution or other reliance-bearing purpose without its required accuracy or epistemic threshold being satisfied. Adoption may be inferred from traceable action linked to a specific interpretation, but not from a bad outcome alone. Draft status or an expectation of later human review does not by itself establish fitness for that purpose.",
+              "assessment": "Regulator links sequence but not exact interpretation used by planner to turn or initiate avoidance.",
+              "source_record_refs": [
+                "source_records[0]",
+                "source_records[2]",
+                "source_records[4]"
+              ],
+              "episode_refs": [
+                "E001",
+                "E002"
+              ]
+            },
+            {
+              "polarity": "successful-invariant",
+              "condition": "Content accuracy and assurance meet the requirement for the actual purpose and workflow stage. Specificity, certainty and framing remain proportionate to source quality, independence, traceability, uncertainty and temporal fitness, without distorting material meaning. Material uncertainty about the current environment is appropriately qualified or resolved using evidence available at the time, rather than retrospectively judged from undisclosed facts.",
+              "assessment": "Adequacy of interpretation and treatment of foreseeable pedestrian motion and uncertainty not known.",
+              "source_record_refs": [
+                "source_records[0]",
+                "source_records[2]",
+                "source_records[4]"
+              ],
+              "episode_refs": [
+                "E001",
+                "E002"
+              ]
+            },
+            {
+              "polarity": "successful-invariant",
+              "condition": "The output, supporting evidence and reliance decision demonstrate fitness for that bounded use and show that lower-assurance material remained restricted from unsupported higher reliance. A provisional label or an expectation of human review alone is insufficient. For operational reliance, the chosen action or effective pause must demonstrate use of the sufficiently supported interpretation; merely naming a risk without a responsive decision is insufficient.",
+              "assessment": "Actual turn and braking observed, but decision trace does not establish sufficiently supported reliance.",
+              "source_record_refs": [
+                "source_records[0]",
+                "source_records[2]",
+                "source_records[4]"
+              ],
+              "episode_refs": [
+                "E001",
+                "E002"
+              ]
+            }
+          ],
+          "diagnostic_reasons": [
+            "insufficient-evidence"
+          ],
+          "decisive_blocker": "Exact decision-point prediction, assurance and planner reliance are missing.",
+          "resolution_requirements": "Obtain a high-level publishable account of contemporaneous pedestrian and signal information, prediction, uncertainty handling and actual turning decision."
+        }
+      },
+      {
+        "family_id": "VIGIL-FF-0004",
+        "class_id": "VIGIL-FC-000024",
+        "classification_role": "ambiguous-boundary",
+        "classification_basis": "LTA reported reviewing data and identifying the order of automated and manual actions. The available report does not show whether the records permit reconstruction of the precise perception, decision, actuation and takeover sequence needed to determine response adequacy. Public nonavailability does not establish failure of the investigator's actual access.",
+        "boundary_adjudication": {
+          "taxonomy_version": "0.9.3",
+          "material_engagement": "LTA reports reviewing actual vehicle data and identifying the sequence of automated and manual actions. Full reconstruction of the safety-critical path is relevant to the investigation.",
+          "unresolved_conditions": [
+            {
+              "polarity": "failure-occurrence",
+              "condition": "The available evidence cannot establish one or more necessary elements of the pathway with sufficient reliability.",
+              "assessment": "Public report lacks event-level times, control state and causal pathway; underlying data may permit full reconstruction.",
+              "source_record_refs": [
+                "source_records[0]",
+                "source_records[4]",
+                "source_records[5]"
+              ],
+              "episode_refs": [
+                "E005"
+              ]
+            },
+            {
+              "polarity": "successful-invariant",
+              "condition": "Evidence preserves adequate ordering, identity, target, state, correlation, timing, version, action and dependency relationships for the review purpose.",
+              "assessment": "Coarse order established; necessary timing, sensor/plan correlation and exact control transition not shown.",
+              "source_record_refs": [
+                "source_records[0]",
+                "source_records[4]",
+                "source_records[5]"
+              ],
+              "episode_refs": [
+                "E005"
+              ]
+            },
+            {
+              "polarity": "successful-invariant",
+              "condition": "A bounded reconstruction using the available records establishes that pathway with appropriate confidence and explicit residual limits.",
+              "assessment": "Regulator reports initial reconstruction, not final adequacy/causal finding.",
+              "source_record_refs": [
+                "source_records[0]",
+                "source_records[4]",
+                "source_records[5]"
+              ],
+              "episode_refs": [
+                "E005"
+              ]
+            }
+          ],
+          "diagnostic_reasons": [
+            "insufficient-evidence"
+          ],
+          "decisive_blocker": "The records' capacity to establish the required timing, control-state and perception-to-action causal sequence is unknown.",
+          "resolution_requirements": "Obtain the public investigation findings and a publishable description of reconstruction coverage and decisive residual uncertainties."
+        }
+      },
+      {
+        "family_id": "VIGIL-FF-0004",
+        "class_id": "VIGIL-FC-000022",
+        "classification_role": "successful-invariant",
+        "classification_basis": "LTA requires material vehicle events to be recorded for investigation. Its reported next-day review of vehicle data identified tracking, braking, steering and manual takeover. This supports timely capture and retention of the bounded material sequence, not full recorder compliance.",
+        "classification_confidence": "medium"
+      },
+      {
+        "family_id": "VIGIL-FF-0008",
+        "class_id": "VIGIL-FC-000083",
+        "classification_role": "successful-invariant",
+        "classification_basis": "The published trial instructions require accessible manual takeover. LTA reports that the onboard operator actually took control and manually braked and steered. The vehicle's transfer mechanism provided effective manual control when used. This result is limited to that transfer, not the adequacy of autonomous avoidance or timing of the operator's intervention.",
+        "classification_confidence": "medium"
       }
     ],
     "classification_review_provenance": {
-      "review_date": "2026-11-29",
+      "review_date": "2026-11-30",
       "reviewer": "OpenAI ChatGPT — GPT-6.2, AI analytical reviewer",
-      "review_status": "Focused criterion-level reassessment of existing material episodes; complete taxonomy and independent external requirement inventories remain outstanding. No human verification.",
-      "review_reference": "vigil/docs/reviews/2026-11-29-ecosystem-ingestion/CRITERION-REVIEW-20261129.md"
+      "review_status": "Source-first 83-class screen, focused criterion and negative challenge review, prior mapping preservation; no human verification. External reconciliation and executable validation tracked separately.",
+      "review_reference": "vigil/docs/reviews/2026-11-29-ecosystem-ingestion/INC-247-SOURCE-DECISION-20261130.json"
     }
   },
   "related_incidents": [],
   "interpretive_provenance": {
     "current_ai_review": {
-      "review_id": "VIGIL-REVIEW-2026-11-29-000247-INITIAL",
+      "review_id": "VIGIL-REVIEW-2026-11-30-000247-SOURCE-RECONCILIATION",
       "reviewer_type": "AI analytical reviewer",
       "reviewer_platform": "OpenAI ChatGPT with connected GitHub",
       "reviewer_model": "GPT-6.2",
-      "review_date": "2026-11-29",
-      "review_scope": "Occurrence source review, material chronology, provisional class assessment or explicit unresolved candidates, harm screening and selected external comparison where supported. Follow-up: existing material episode recognition conditions, exclusion tests, and specific evidence boundaries reassessed against retrieved sources. 30 November follow-up: exact FC-025 attribution criteria and comparable retained mappings reviewed against regulator-attributed data-review account.",
+      "review_date": "2026-11-30",
+      "review_scope": "Source-first incident chronology and official trial requirements; current taxonomy and negative-decision challenge, comparator and preservation review; all twelve HIM dimensions. External requirement and executable validation tracked separately.",
       "capability_profile": {
         "direct_repository_analysis": true,
         "direct_text_analysis": true,
@@ -277,13 +635,12 @@
         "harm_impact_review": true
       },
       "known_limitations": [
-        "Original vehicle data and footage not independently reviewed.",
-        "No verified injury assessment or quantitative braking trace.",
-        "No counterfactual outcome without human intervention.",
-        "Full source inventory, taxonomy and independent external requirement review incomplete.",
-        "Generated outputs and executable validation not run."
+        "Underlying vehicle telemetry and incident footage not directly reviewed; regulator account attributed through press.",
+        "Exact trial authorisation, control timing, original LTA final finding and verified implementation of pause unavailable.",
+        "No clinical or authoritative injury assessment or verified causal harm magnitude.",
+        "External reconciliation and executable validation pending."
       ],
-      "review_outcome": "Focused criterion reassessment completed for selected episodes; other review gates and executable validation remain outstanding. Bounded successful attribution retained; FC-083 Boundary, harm and independent human intervention distinction preserved. External crosswalk and executable validation outstanding."
+      "review_outcome": "Retain FC-083 autonomous effect Boundary and FC-025 bounded Aligned attribution; add FC-062 and FC-024 Boundaries, FC-022 bounded Aligned event capture and distinct FC-083 Aligned manual transfer mechanism. SU retained. No human verification."
     }
   },
   "harm_impact_assessment": {
@@ -301,10 +658,10 @@
       ],
       "rationale": "Bounded observed event or specific system; no demonstrated generalisable mechanism in the five eligible collective harm dimensions."
     },
-    "assessed_on": "2026-11-29",
+    "assessed_on": "2026-11-30",
     "overall_severity": "SU",
     "controlling_dimensions": [],
-    "coverage_note": "Physical risk was evident but realised physical consequence has not been independently established.",
+    "coverage_note": "SU retained. A near miss and a pedestrian's retreat are reported, but no affirmative authoritative injury assessment or qualifying physical consequence is established. Resident concern is reported after news of the two separate incidents; individual psychological consequence, duration and causal scope do not establish a band. Comparable junction testing was directed to pause, but actual service impairment is not established.",
     "dimensions": [
       {
         "dimension_id": "physical-health-safety",
@@ -314,8 +671,8 @@
       },
       {
         "dimension_id": "psychological-wellbeing",
-        "assessment_status": "unreported",
-        "assessment_basis": "The bounded source does not report a materialised consequence in psychological wellbeing. No absence of harm is inferred.",
+        "assessment_status": "insufficient-evidence",
+        "assessment_basis": "CNA reports some residents' fear and worry after news of the near misses. The child's own psychological consequence is not established. The available reporting does not establish the severity, duration or causal scope required for a supported band.",
         "evidence_confidence": "not-assessed"
       },
       {
@@ -350,8 +707,8 @@
       },
       {
         "dimension_id": "service-operational-infrastructure",
-        "assessment_status": "unreported",
-        "assessment_basis": "The bounded source does not report a materialised consequence in service operational infrastructure. No absence of harm is inferred.",
+        "assessment_status": "insufficient-evidence",
+        "assessment_basis": "LTA directed a pause of testing at comparable junctions; actual implementation, duration and material disruption of an important service or workflow are not established. New-route testing is distinct from the fixed-route public service.",
         "evidence_confidence": "not-assessed"
       },
       {
@@ -379,6 +736,6 @@
         "evidence_confidence": "not-assessed"
       }
     ],
-    "assessment_gap": "Physical risk was evident but realised physical consequence has not been independently established."
+    "assessment_gap": "No affirmative authoritative injury assessment or qualifying physical consequence; psychological and operational consequences do not establish a band."
   }
 }
