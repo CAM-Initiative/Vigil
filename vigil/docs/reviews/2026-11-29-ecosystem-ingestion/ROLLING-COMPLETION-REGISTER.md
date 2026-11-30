@@ -8,7 +8,7 @@ Baseline bb7c66ae38832ea1129614708175c1e83bc0ec70, exact-head CI run 46332498887
 
 | Incident | State of comprehensive continuation |
 |---|---|
-| 243 Prime Intellect | In progress: source, invariants, focused criteria, HIM and selected external propositions revisited. See INC-243-CONTINUATION-20261130.md (d03f925f). Next: exact remaining relevant requirement scope/link checks and comparator/criterion follow-up; then checkpoint. |
+| 243 Prime Intellect | Source, all 83 invariants, focused recognition, HIM, four class-linked relationships, targeted independent discovery and named exact-lead/comparator follow-up reviewed; evidence-limited, no canonical change. See INC-243-CONTINUATION-20261130.md (d03f925f) and INC-243-EXACT-LEADS-AND-COMPARATORS-20261130.md (9826d9a7). Two class-linked evidence holds retained; independent PS.1.3 R2 scope-excluded for live operation. Comprehensive exact per-episode requirement/criterion coverage not certified; further review-depth work remains. Next: INC-243 only, if exhaustive depth required; otherwise explicit finite evidence-limited closeout before INC-244. New audit-head CI not yet verified. |
 | 244 Together AI | Awaiting sequential continuation |
 | 245 MiniMax | Awaiting sequential continuation |
 | 246 Waymo | Awaiting sequential continuation |
