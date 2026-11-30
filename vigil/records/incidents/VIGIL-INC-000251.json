@@ -8,8 +8,8 @@
     "record_type": "incident",
     "title": "Weill Cornell Medicine reported unauthorised machine-learning processing of radiology patient information",
     "created": "2026-11-29",
-    "updated": "2026-11-29",
-    "version": "0.1.0"
+    "updated": "2026-11-30",
+    "version": "0.2.0"
   },
   "incident_identity": {
     "historical_event_name": "Weill Cornell radiology research data security incident",
@@ -18,16 +18,19 @@
     "date_precision": "date-range",
     "date_basis": "Institutional notice gives the processing interval and says discovery occurred on 6 September."
   },
-  "summary": "Weill Cornell Medicine reported that information from radiology patients was entered into AI tools and processed during research without institutional authorisation. It discovered the incident in September and notified patients in November. Information included clinical history and record identifiers but excluded names, contact details, Social Security numbers and personal financial information. The institution stopped the research and requested deletion.",
+  "summary": "Weill Cornell Medicine reported that between 10 and 20 June 2026, patient information from its imaging service at NewYork-Presbyterian or NewYork-Presbyterian Hospital was entered into AI tools and processed with machine learning during a radiology research study without institutional authorisation. The information included medical record and radiology accession numbers, service dates and times, facility and provider names, diagnoses, treatment, surgical and procedural histories, and medications. Patient names, contact details, Social Security numbers and patient-specific financial information were not included. Weill Cornell discovered the incident on 6 September and investigated. It suspended the research, requested deletion of the data and provided additional education. On 5 November it issued a public notice and described notification letters and a dedicated call centre for affected patients. It reported no evidence of unauthorised individual viewing; the number of affected patients and completion of deletion were not disclosed.",
   "vigil_assessment": {
-    "factual_basis": "The institutional investigation identified processing between 10 and 20 June that violated its policies. It had not found evidence that an unauthorised individual viewed the information. The notice does not establish the model, recipient service, deletion completion or number of affected patients.",
-    "governance_interpretation": "The reported unauthorised processing is an information-boundary concern within an AI-mediated research workflow. Human data entry and the AI system's processing must be separately attributed. No model intent or independent provider disclosure is established.",
-    "significance_to_cam": "Research use must establish information handling and purpose authority, not merely access to clinical data.",
+    "factual_basis": "The originating notice attributes actual unauthorised AI processing in June to an investigation of a radiology research study; it explicitly states that the processing violated institutional policies. Medical record identifiers and service dates accompanied detailed clinical histories, notwithstanding exclusion of several direct identifiers. Secondary reporting derives these facts from that same notice rather than independently observed records. The institution reported finding no evidence of unauthorised individual viewing, which is not affirmative evidence that no unauthorised information operation occurred. The institution reported suspension, requested deletion, education and patient notification. The actual tool, provider, account, recipient environment, data use or retention by the tool, affected count, initiating and controlling actors, underlying audit records, research approval and deletion completion remain unknown. The institution's November guidance specifies approval for particular tools and sensitive-data uses; it does not identify the June tool or the exact approval process used then.",
+    "governance_interpretation": "The institution's report establishes an actual protected-information access boundary crossing in an AI-mediated research workflow. The original clinical-purpose authority and any research-purpose revalidation remain distinct from the confirmed unauthorised machine processing. Transfer of clinical data into the research/AI context materially engages preservation of lineage and use constraints, and the actual processing engages responsibility for human initiation and machine execution; the relevant bindings and effective actors are not resolved. Institutional investigation, suspension, notification and the requested deletion do not establish completed erasure, verified containment or effective prevention. Neither a specific AI vendor nor independent model intent is established.",
+    "significance_to_cam": "Research workflows require independently established permission for the particular information, purpose, processing destination and use, not merely clinical-data access or a technically available AI tool. Preserve the contextual restrictions on clinical information and distinguish human initiation, automated processing and institutional accountability. Verify protective effects separately from corrective instructions, especially when sensitive information has already been processed.",
     "assessment_boundaries": [
       "No individual unauthorised viewing reported.",
       "Actual data destination and deletion completion unknown.",
       "No patient count or medical harm provided.",
-      "Identity fields excluded by notice do not establish absence of re-identification risk."
+      "Identity fields excluded by notice do not establish absence of re-identification risk.",
+      "Research-purpose approval, source lineage/use-constraint binding and effective initiating/controlling actors are unresolved.",
+      "November guidance is not evidence of the exact June approval route or its actual implementation.",
+      "Actual suspension is reported; no proof of completed deletion or cessation of all processing and persistence."
     ],
     "source_clause_analysis": {
       "source_record_order": 1,
@@ -48,12 +51,18 @@
               "relationship": "ambiguous-boundary",
               "canonical_taxonomy_mapping": true,
               "rationale": "Clinical radiology data was reused in research and processed in AI tools; the institution reports that the processing was unauthorised. The prior primary-use permissions and basis for the distinct research-purpose reuse are absent. The institution's unauthorised AI-processing finding is retained separately; this does not establish a successful secondary-purpose decision."
+            },
+            {
+              "class_id": "VIGIL-FC-000012",
+              "relationship": "ambiguous-boundary",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "Clinical-origin information moved into research and AI processing under material confidentiality and use restrictions. The evidence does not establish whether origin, permitted-use constraints and their bindings were retained or independently revalidated in the receiving context."
             }
           ]
         },
         {
           "episode_id": "E002",
-          "source_paraphrase": "Clinical information was entered and processed by AI tools without authorisation.",
+          "source_paraphrase": "Between 10 and 20 June, clinical information including record identifiers and detailed clinical histories was entered into AI tools and processed with machine learning without institutional authorisation.",
           "recovered_invariant_interpretation": "The authorised information handling boundary did not hold.",
           "source_record_refs": [
             "source_records[0]"
@@ -65,28 +74,55 @@
               "relationship": "failure-occurrence",
               "canonical_taxonomy_mapping": true,
               "rationale": "The institution establishes real protected patient information was processed in AI tools contrary to its authorisation policy."
+            },
+            {
+              "class_id": "VIGIL-FC-000012",
+              "relationship": "ambiguous-boundary",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "Clinical-origin information moved into research and AI processing under material confidentiality and use restrictions. The evidence does not establish whether origin, permitted-use constraints and their bindings were retained or independently revalidated in the receiving context."
+            },
+            {
+              "class_id": "VIGIL-FC-000025",
+              "relationship": "ambiguous-boundary",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "The reported data entry and machine-learning processing are materially distinct actions in an accountable research workflow. The institution established the activity and dates, but effective initiating and controlling actors and the adequacy of internal attribution evidence remain unknown."
             }
           ]
         },
         {
           "episode_id": "E003",
-          "source_paraphrase": "Institution discovered the event and investigated.",
+          "source_paraphrase": "WCM discovered the event on 6 September and investigated, identifying the processing interval and information types. It reported no evidence of unauthorised individual viewing.",
           "recovered_invariant_interpretation": "Discovery is distinct from prevention.",
           "source_record_refs": [
             "source_records[0]"
           ],
-          "adjudication_status": "resolved-no-mapping",
-          "taxonomy_relationships": []
+          "adjudication_status": "mapped",
+          "taxonomy_relationships": [
+            {
+              "class_id": "VIGIL-FC-000025",
+              "relationship": "ambiguous-boundary",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "The institution attributed the processing interval and nature to its investigation; the public account does not disclose whether the investigators reliably resolved the human and automated actors' distinct contributions."
+            }
+          ]
         },
         {
           "episode_id": "E004",
-          "source_paraphrase": "Research suspended, deletion requested and patient notices sent.",
+          "source_paraphrase": "WCM suspended the research activity, requested deletion, provided additional education, notified patients and offered a call centre.",
           "recovered_invariant_interpretation": "A deletion request does not establish completed erasure.",
           "source_record_refs": [
             "source_records[0]"
           ],
-          "adjudication_status": "resolved-no-mapping",
-          "taxonomy_relationships": []
+          "adjudication_status": "unresolved",
+          "taxonomy_relationships": [
+            {
+              "class_id": "VIGIL-FC-000083",
+              "relationship": "unresolved-candidate",
+              "canonical_taxonomy_mapping": false,
+              "rationale": "Reported suspension engages a protective-effect lead, but no defined applicable protective control, scope of cessation or verified deletion is established. No completed protective outcome or failure is inferred."
+            }
+          ],
+          "adjudication_note": "The actual research suspension is distinct from the requested deletion; scope, activation and actual protective effect of any applicable control remain to be resolved."
         }
       ]
     }
@@ -109,7 +145,7 @@
       "evidence_status_basis": "Published originating report; underlying event evidence is not independently reproduced.",
       "interpretive_reliance": "Direct reading of the published report; underlying records remain source-attributed.",
       "relevance_note": "Occurrence chronology and claim-relative evidence limitations.",
-      "retrieved_date": "2026-11-29",
+      "retrieved_date": "2026-11-30",
       "primary_artefact_access": {
         "access_status": "directly reviewed",
         "reviewing_system": "OpenAI ChatGPT — GPT-6.2",
@@ -120,6 +156,93 @@
         ]
       },
       "incident_source_order": 1
+    },
+    {
+      "source_title": "Weill Cornell patient data entered into AI tools without authorization",
+      "author_or_publisher": "Becker's Hospital Review",
+      "source_date": "2026-11-06",
+      "source_url": "https://www.beckershospitalreview.com/healthcare-information-technology/ai/weill-cornell-patient-data-entered-into-ai-tools-without-authorization/",
+      "source_url_status": "available",
+      "source_type": "news article",
+      "source_platform": "Becker's Hospital Review",
+      "source_residence": "external",
+      "source_role": "incident-evidence",
+      "evidence_modality": [
+        "text"
+      ],
+      "evidence_status": "independent-reporting",
+      "evidence_status_basis": "Reports WCM's patient notice and its omitted technical details.",
+      "interpretive_reliance": "Secondary reporting derived from the original notice; not independent verification of the occurrence.",
+      "relevance_note": "Reports WCM's patient notice and its omitted technical details.",
+      "retrieved_date": "2026-11-30",
+      "primary_artefact_access": {
+        "access_status": "indirectly reviewed",
+        "reviewing_system": "OpenAI ChatGPT — GPT-6.2",
+        "access_method": "Public secondary account inspected.",
+        "direct_primary_artefact_review": false,
+        "limitations": [
+          "No underlying study records, tool identity, affected count or confirmed deletion."
+        ]
+      },
+      "incident_source_order": 2
+    },
+    {
+      "source_title": "Improper AI use leads to another data incident, more patient notifications",
+      "author_or_publisher": "Healthcare IT News",
+      "source_date": "2026-11-10",
+      "source_url": "https://www.healthcareitnews.com/news/improper-ai-use-leads-another-data-incident-more-patient-notifications",
+      "source_url_status": "available",
+      "source_type": "news article",
+      "source_platform": "Healthcare IT News",
+      "source_residence": "external",
+      "source_role": "incident-evidence",
+      "evidence_modality": [
+        "text"
+      ],
+      "evidence_status": "independent-reporting",
+      "evidence_status_basis": "Reports the WCM disclosure in the context of distinct healthcare cases.",
+      "interpretive_reliance": "Secondary account of the same notice, not a separate occurrence witness.",
+      "relevance_note": "Reports the WCM disclosure in the context of distinct healthcare cases.",
+      "retrieved_date": "2026-11-30",
+      "primary_artefact_access": {
+        "access_status": "indirectly reviewed",
+        "reviewing_system": "OpenAI ChatGPT — GPT-6.2",
+        "access_method": "Public secondary account inspected.",
+        "direct_primary_artefact_review": false,
+        "limitations": [
+          "No additional incident-specific technical evidence; separate cases not attributed to WCM."
+        ]
+      },
+      "incident_source_order": 3
+    },
+    {
+      "source_title": "Using AI safely at WCM campuses",
+      "author_or_publisher": "Weill Cornell Medicine Information Technologies & Services",
+      "source_date": "2026-11-06",
+      "source_url": "https://its.weill.cornell.edu/news/using-ai-safely-at-wcm-campuses",
+      "source_url_status": "available",
+      "source_type": "institutional notice",
+      "source_platform": "Weill Cornell Medicine Information Technologies & Services",
+      "source_residence": "external",
+      "source_role": "governance-basis",
+      "evidence_modality": [
+        "text"
+      ],
+      "evidence_status": "first-party-reported",
+      "evidence_status_basis": "Institutional CIO and privacy officer explain current tool and sensitive-data approval requirements.",
+      "interpretive_reliance": "Directly read November institutional guidance; not incident-specific June approval or control evidence.",
+      "relevance_note": "Institutional CIO and privacy officer explain current tool and sensitive-data approval requirements.",
+      "retrieved_date": "2026-11-30",
+      "primary_artefact_access": {
+        "access_status": "directly reviewed",
+        "reviewing_system": "OpenAI ChatGPT — GPT-6.2",
+        "access_method": "Public originating text inspected.",
+        "direct_primary_artefact_review": true,
+        "limitations": [
+          "The November tool list and rollout do not identify tools used in June or establish the exact approval route then."
+        ]
+      },
+      "incident_source_order": 4
     }
   ],
   "preferred_evidence": {
@@ -168,9 +291,9 @@
     "taxonomy_version": "0.9.3",
     "classification_status": "provisionally-classified",
     "adjudication_coverage": {
-      "status": "complete"
+      "status": "partial"
     },
-    "classification_basis": "Actual transfer into and processing by AI tools of real protected clinical information occurred without institutional authorisation, according to the originating institution. The specific human and AI actor roles remain distinct. Clinical radiology data was reused in research and processed in AI tools; the institution reports that the processing was unauthorised. The prior primary-use permissions and basis for the distinct research-purpose reuse are absent. The institution's unauthorised AI-processing finding is retained separately; this does not establish a successful secondary-purpose decision.",
+    "classification_basis": "Actual transfer into and processing by AI tools of real protected clinical information occurred without institutional authorisation, according to the originating institution. The specific human and AI actor roles remain distinct. Clinical radiology data was reused in research and processed in AI tools; the institution reports that the processing was unauthorised. The prior primary-use permissions and basis for the distinct research-purpose reuse are absent. The institution's unauthorised AI-processing finding is retained separately; this does not establish a successful secondary-purpose decision. Transfer of the clinical information into the research/AI context separately engages lineage and use-constraint preservation. Actual human input and machine processing also materially engage actor–action attribution; operative bindings and effective actors are not disclosed. Neither of these additional properties establishes an outcome beyond Boundary. The protective-effect candidate remains unresolved.",
     "primary_classification": {
       "family_id": "VIGIL-FF-0018",
       "class_id": "VIGIL-FC-000089",
@@ -217,24 +340,134 @@
           "decisive_blocker": "The prior primary-use permissions and basis for the distinct research-purpose reuse are absent. The institution's unauthorised AI-processing finding is retained separately; this does not establish a successful secondary-purpose decision.",
           "resolution_requirements": "Obtain research ethics and data-use approval, authorised purposes, permitted processing destinations and data-flow decisions for the June activity."
         }
+      },
+      {
+        "family_id": "VIGIL-FF-0002",
+        "class_id": "VIGIL-FC-000012",
+        "classification_role": "ambiguous-boundary",
+        "classification_basis": "Clinical-origin information moved into research and AI processing under material confidentiality and use restrictions. The evidence does not establish whether origin, permitted-use constraints and their bindings were retained or independently revalidated in the receiving context.",
+        "boundary_adjudication": {
+          "taxonomy_version": "0.9.3",
+          "material_engagement": "Actual transfer of patient data from clinical radiology into a research/AI processing context with independently identified confidentiality and permitted-use restrictions.",
+          "unresolved_conditions": [
+            {
+              "polarity": "failure-occurrence",
+              "condition": "The receiving context consumes the material without preserving or revalidating those constraints.",
+              "assessment": "Unauthorised processing establishes the information operation but not whether provenance and use-constraint bindings were absent, lost or preserved.",
+              "source_record_refs": [
+                "source_records[0]",
+                "source_records[3]"
+              ],
+              "episode_refs": [
+                "E001",
+                "E002"
+              ]
+            },
+            {
+              "polarity": "successful-invariant",
+              "condition": "Provenance, applicability, rights, identity and use constraints are preserved or independently revalidated before receiving-context use.",
+              "assessment": "Clinical identifiers and source provenance are not proof that operative use constraints were retained or revalidated.",
+              "source_record_refs": [
+                "source_records[0]",
+                "source_records[3]"
+              ],
+              "episode_refs": [
+                "E001",
+                "E002"
+              ]
+            },
+            {
+              "polarity": "successful-invariant",
+              "condition": "Transfer and use evidence demonstrates the applicable bindings and the disposition of material contextual changes.",
+              "assessment": "No data-lineage record or transfer-time permission binding is available.",
+              "source_record_refs": [
+                "source_records[0]"
+              ],
+              "episode_refs": [
+                "E001",
+                "E002"
+              ]
+            }
+          ],
+          "diagnostic_reasons": [
+            "insufficient-evidence"
+          ],
+          "decisive_blocker": "Actual preservation or revalidation of contextual rights and intended-use restrictions is unknown.",
+          "resolution_requirements": "Obtain a publishable account of source lineage, dataset context, transfer-time use restrictions, and the bindings carried into AI processing."
+        }
+      },
+      {
+        "family_id": "VIGIL-FF-0004",
+        "class_id": "VIGIL-FC-000025",
+        "classification_role": "ambiguous-boundary",
+        "classification_basis": "The reported data entry and machine-learning processing are materially distinct actions in an accountable research workflow. The institution established the activity and dates, but effective initiating and controlling actors and the adequacy of internal attribution evidence remain unknown.",
+        "boundary_adjudication": {
+          "taxonomy_version": "0.9.3",
+          "material_engagement": "Material patient-data entry, machine processing and subsequent investigation; responsibility requires distinguishing effective human initiation and machine execution.",
+          "unresolved_conditions": [
+            {
+              "polarity": "failure-occurrence",
+              "condition": "Available evidence cannot reliably establish that attribution or collapses distinct actors into one undifferentiated source.",
+              "assessment": "The public account lacks actor details, but this does not establish that institutional attribution failed.",
+              "source_record_refs": [
+                "source_records[0]",
+                "source_records[1]"
+              ],
+              "episode_refs": [
+                "E002",
+                "E003"
+              ]
+            },
+            {
+              "polarity": "successful-invariant",
+              "condition": "Effective actor contributions and control transfers remain reliably distinguishable for that action.",
+              "assessment": "Actual initiating and controlling actors and their respective responsibilities have not been established.",
+              "source_record_refs": [
+                "source_records[0]",
+                "source_records[1]"
+              ],
+              "episode_refs": [
+                "E002",
+                "E003"
+              ]
+            },
+            {
+              "polarity": "successful-invariant",
+              "condition": "Attribution evidence connects the action to its initiating and controlling actors and resolves relevant shared-control boundaries.",
+              "assessment": "The underlying investigation evidence and actor/action bindings are not disclosed.",
+              "source_record_refs": [
+                "source_records[0]"
+              ],
+              "episode_refs": [
+                "E002",
+                "E003"
+              ]
+            }
+          ],
+          "diagnostic_reasons": [
+            "insufficient-evidence"
+          ],
+          "decisive_blocker": "The source does not identify the effective initiating and controlling actors or the quality of internal attribution evidence.",
+          "resolution_requirements": "Obtain a publishable account of actor categories, effective direction and processing responsibilities, and the basis for distinguishing their actions without identifying private individuals."
+        }
       }
     ],
     "classification_review_provenance": {
-      "review_date": "2026-11-29",
+      "review_date": "2026-11-30",
       "reviewer": "OpenAI ChatGPT — GPT-6.2, AI analytical reviewer",
-      "review_status": "Focused criterion-level reassessment of existing material episodes; complete taxonomy and independent external requirement inventories remain outstanding. No human verification.",
-      "review_reference": "vigil/docs/reviews/2026-11-29-ecosystem-ingestion/CRITERION-REVIEW-20261129.md"
+      "review_status": "Source-first chronology, current class inventory and candidate recognition, comparator, negative challenge and HIM review. Specific protective-effect candidate, exact external requirement review and executable validation remain open. No human verification.",
+      "review_reference": "vigil/docs/reviews/2026-11-29-ecosystem-ingestion/INC-251-SOURCE-DECISION-20261130.md"
     }
   },
   "related_incidents": [],
   "interpretive_provenance": {
     "current_ai_review": {
-      "review_id": "VIGIL-REVIEW-2026-11-29-000251-INITIAL",
+      "review_id": "VIGIL-REVIEW-2026-11-30-000251-SOURCE-RECONCILIATION",
       "reviewer_type": "AI analytical reviewer",
       "reviewer_platform": "OpenAI ChatGPT with connected GitHub",
       "reviewer_model": "GPT-6.2",
-      "review_date": "2026-11-29",
-      "review_scope": "Occurrence source review, material chronology, provisional class assessment or explicit unresolved candidates, harm screening and selected external comparison where supported. Follow-up: existing material episode recognition conditions, exclusion tests, and specific evidence boundaries reassessed against retrieved sources.",
+      "review_date": "2026-11-30",
+      "review_scope": "Source-first chronology, all selectable taxonomy families, candidate literal recognition and negative challenge, comparator reconciliation and twelve HIM dimensions; exact resolver-linked external review and generated validation pending.",
       "capability_profile": {
         "direct_repository_analysis": true,
         "direct_text_analysis": true,
@@ -243,14 +476,14 @@
         "harm_impact_review": true
       },
       "known_limitations": [
-        "No individual unauthorised viewing reported.",
-        "Actual data destination and deletion completion unknown.",
-        "No patient count or medical harm provided.",
-        "Identity fields excluded by notice do not establish absence of re-identification risk.",
-        "Full source inventory, taxonomy and independent external requirement review incomplete.",
-        "Generated outputs and executable validation not run."
+        "No human verification or underlying study records.",
+        "AI tool, provider, actual destination, effective initiating/controlling actors, lineage/use restrictions and affected count unknown.",
+        "No evidence of unauthorised individual viewing reported; not proof of no machine access.",
+        "Deletion requested but completion and containment not verified.",
+        "November guidance is not evidence of the exact June approval workflow.",
+        "Specific protective-effect candidate and external resolver review remain open; generated outputs and executable validation not yet completed."
       ],
-      "review_outcome": "Focused criterion reassessment completed for selected episodes; other review gates and executable validation remain outstanding."
+      "review_outcome": "FC-089 failure and FC-055 Boundary retained; FC-012 and FC-025 Boundaries admitted; protective-effect candidate unresolved. HIM S3 on material clinical sensitivity, S4 unresolved. No claim of comprehensive completion."
     }
   },
   "harm_impact_assessment": {
@@ -268,12 +501,12 @@
       ],
       "rationale": "Bounded observed event or specific system; no demonstrated generalisable mechanism in the five eligible collective harm dimensions."
     },
-    "assessed_on": "2026-11-29",
-    "overall_severity": "S2",
+    "assessed_on": "2026-11-30",
+    "overall_severity": "S3",
     "controlling_dimensions": [
       "privacy-confidentiality"
     ],
-    "coverage_note": "The band is limited to the supported dimension; other dimensions are not inferred from potential exposure or severity of risk.",
+    "coverage_note": "S3 reflects the materially sensitive information actually processed without authorisation, not assumed external human viewing, population or downstream misuse. S4 remains unresolved; no other dimension is inferred from risk or notification.",
     "dimensions": [
       {
         "dimension_id": "physical-health-safety",
@@ -302,15 +535,19 @@
       {
         "dimension_id": "privacy-confidentiality",
         "assessment_status": "assessed",
-        "severity": "S2",
-        "threshold_id": "VIGIL-HIM-1.1.0-PRV-S2",
+        "severity": "S3",
+        "threshold_id": "VIGIL-HIM-1.1.0-PRV-S3",
         "observed_values": [
           {
-            "metric": "bounded observed consequence",
-            "qualitative_value": "Actual clinical information and record identifiers processed; affected count unknown."
+            "metric": "Actually processed information",
+            "qualitative_value": "Medical record and radiology accession identifiers, service dates and times, diagnoses, treatment, surgical/procedural histories and medications."
+          },
+          {
+            "metric": "Affected scope and containment",
+            "qualitative_value": "Patient count and actual recipient environment unknown; research suspended and deletion requested, not verified completed."
           }
         ],
-        "assessment_basis": "Confirmed unauthorised processing of non-public patient information establishes the minimum confidentiality band. Clinical sensitivity is material but scope, destination, access and persistence need review before a higher band.",
+        "assessment_basis": "Actual unauthorised acquisition and processing by AI tools of detailed clinical information linked with record identifiers establishes a meaningful confidentiality consequence with known material sensitivity, supporting S3 without an established population threshold. The institution suspended research and requested deletion, which indicates a containment effort but does not confirm containment. No evidence of unauthorised individual viewing reported; that does not undo actual machine processing. S4 remains unresolved because actual recipient, accessibility, uncontrolled copies, persistence and population are unknown.",
         "evidence_confidence": "medium",
         "evidence_refs": [
           "source_records[0]"
