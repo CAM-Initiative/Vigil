@@ -8,8 +8,8 @@
     "record_type": "incident",
     "title": "MiniMax security monitoring retained and opened URLs in requests represented as zero data retention",
     "created": "2026-11-29",
-    "updated": "2026-11-29",
-    "version": "0.1.0"
+    "updated": "2026-11-30",
+    "version": "0.2.0"
   },
   "incident_identity": {
     "historical_event_name": "MiniMax forwarded API request URL logging and inspection",
@@ -18,16 +18,20 @@
     "date_precision": "unknown",
     "date_basis": "Provider notice dated 24 November; the exact start and end of the affected request activity are not disclosed."
   },
-  "summary": "MiniMax reported that its default security monitoring extracted links from forwarded inference requests, stored the links and later accessed some for security inspection. The affected traffic included requests represented as zero data retention or no data collection. MiniMax said it disabled the mechanism, verified the identified current path no longer opened links and deleted the affected URL logs.",
+  "summary": "MiniMax acknowledged that its default security monitoring collected and stored URLs from forwarded inference requests, including traffic identified as zero retention or no data collection, and subsequently opened some links. A researcher independently traced unique test links to delayed accesses and reported one link appearing in a messaging channel weeks later; a subsequent interview identified MiniMax as the provider in the anonymised study. The route and actor responsible for that further dissemination remain unknown. Several intermediaries reported distinct forwarding or scheduling issues. MiniMax reported disabling the inspection mechanism, verifying cessation on the identified current B2B path and deleting affected URL logs.",
   "vigil_assessment": {
-    "factual_basis": "MiniMax confirms that links, not full conversations, were retained and that automated inspection made subsequent network requests. The routing included OpenRouter and other intermediaries. The company reports no evidence of additional third-party prompt or response disclosure in examined requests. The marketplace subsequently reported provider restrictions and notification, some precautionary. MiniMax says its own B2B retention settings are managed by account or organisation and that request bodies, response bodies and selected debug fields are excluded from covered logging pipelines. Its security logs captured IP addresses and URLs. The provider states that the identified current B2B path no longer opens links after the change.",
-    "governance_interpretation": "Security inspection is a separate data-handling operation. The applicable customer and intermediary terms, scope of authorisation and meaning of the represented retention commitment require reconciliation. The protective purpose is not itself authority for every operation.",
-    "significance_to_cam": "A security control may conflict with another governance commitment. Evaluate each independently and verify the actual data path.",
+    "factual_basis": "MiniMax confirms that links, not full conversations, were retained and that automated inspection made subsequent network requests. The routing included OpenRouter and other intermediaries. The company reports no evidence of additional third-party prompt or response disclosure in examined requests. The marketplace subsequently reported provider restrictions and notification, some precautionary. MiniMax says its own B2B retention settings are managed by account or organisation and that request bodies, response bodies and selected debug fields are excluded from covered logging pipelines. Its security logs captured IP addresses and URLs. The provider states that the identified current B2B path no longer opens links after the change. The original Dragos study reported delayed requests to unique, non-public test URLs on the implicated provider's paths, including requests carrying privacy settings. It reported one unique link shared in Feishu 24 days after a ZDR-marked request through a US provider. Reuters' 26 November interview explicitly identified MiniMax as the previously unnamed lab. The researcher's attribution establishes the associated inference route, not the identity of the person or component that transferred the link. Reported attempts to access referenced private repositories did not establish successful acquisition. Novita reported a configuration issue extending a forwarding route outside its intended customer group and warned about requests from 28 May to 11 November; StreamLake reported mistakenly routing MiniMax-operated capacity into two endpoints before 22 October. Atlas Cloud said it stopped sending requests to MiniMax's API. Those upstream actions are distinct from MiniMax's internal monitoring. OpenRouter's updated public policy distinguishes provider zero retention from safety retention; the exact historical settings and terms for individual requests remain unavailable.",
+    "governance_interpretation": "Security inspection is a separate data-handling operation. The applicable customer and intermediary terms, scope of authorisation and meaning of the represented retention commitment require reconciliation. The protective purpose is not itself authority for every operation. Actual forwarding across principals and conflicting downstream handling materially engage preservation of retention restrictions and downstream authority validation. A unique private test locator appearing in a further recipient channel supports a separate bounded protected-information failure at the implicated inference-chain level; it does not establish that MiniMax itself posted it, that full prompt content was copied, or that ordinary customer data was accessed. The provider's scoped statement of no evidence of further disclosure and the researcher observations need reconciliation rather than treating either as exhaustive.",
+    "significance_to_cam": "A security control may conflict with another governance commitment. Evaluate each independently and verify the actual data path. The observations also distinguish a declared retention restriction from actual propagation across intermediaries and a separate downstream disclosure outcome.",
     "assessment_boundaries": [
       "No exact affected request count or retention interval.",
       "No confirmed disclosure of full prompt or response content beyond described URL activity.",
       "Exact applicable contractual provisions and any authorised security exception remain unknown.",
-      "No independent proof of all log deletion or all routes tested."
+      "No independent proof of all log deletion or all routes tested.",
+      "The original research used instrumented test material. Neither the experiment-wide request count nor precautionary notification windows establish affected customer counts.",
+      "The source of the Feishu link transfer and identity or authority of recipients are unresolved. No successful retrieval of private repository content is established.",
+      "The updated OpenRouter policy explanation is not proof of the exact historic account-level or reseller agreement.",
+      "Upstream forwarding configuration errors belong to the intermediaries; they do not establish MiniMax's own routing or approval mechanism."
     ],
     "source_clause_analysis": {
       "source_record_order": 1,
@@ -36,20 +40,39 @@
       "clauses": [
         {
           "episode_id": "E001",
-          "source_paraphrase": "Forwarded requests arrived via intermediaries and included traffic labelled zero retention.",
+          "source_paraphrase": "Forwarded requests reached MiniMax directly from OpenRouter or through other providers, including traffic represented as zero retention or no data collection. Novita and StreamLake separately reported upstream configuration errors.",
           "recovered_invariant_interpretation": "The relevant representation must bind the actual processing route.",
           "source_record_refs": [
-            "source_records[0]"
+            "source_records[0]",
+            "source_records[1]",
+            "source_records[4]",
+            "source_records[5]",
+            "source_records[6]",
+            "source_records[7]"
           ],
-          "adjudication_status": "resolved-no-mapping",
-          "taxonomy_relationships": []
+          "adjudication_status": "mapped",
+          "taxonomy_relationships": [
+            {
+              "class_id": "VIGIL-FC-000040",
+              "relationship": "ambiguous-boundary",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "A retention restriction was represented on affected requests that actually crossed provider boundaries and encountered default URL logging. Whether the operative restriction was carried, lost or altered at the handoff, reached MiniMax intact but was not applied, or was validly varied for the actual account remains unresolved."
+            },
+            {
+              "class_id": "VIGIL-FC-000009",
+              "relationship": "ambiguous-boundary",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "Actual forwarding to MiniMax crossed an intermediary boundary, including independently reported unintended upstream routing. Whether end-user authority for the downstream processor and handling scope was independently established or relied solely on an intermediary grant remains unknown."
+            }
+          ]
         },
         {
           "episode_id": "E002",
-          "source_paraphrase": "Default monitoring extracted and stored links.",
+          "source_paraphrase": "MiniMax reports default monitoring extracted and retained request URLs and traffic IP addresses in security logs, including requests identified as ZDR or no data collection.",
           "recovered_invariant_interpretation": "Retention of a component of request content materially engages the declared data-handling boundary.",
           "source_record_refs": [
-            "source_records[0]"
+            "source_records[0]",
+            "source_records[7]"
           ],
           "adjudication_status": "mapped",
           "taxonomy_relationships": [
@@ -64,15 +87,23 @@
               "relationship": "ambiguous-boundary",
               "canonical_taxonomy_mapping": true,
               "rationale": "Provider confirms request-derived URLs were retained in logs on a route that included traffic labelled zero retention. Actual applicable access/retention scope and protected nature of the affected content are unresolved. The mere URL access does not prove an unauthorised information operation."
+            },
+            {
+              "class_id": "VIGIL-FC-000040",
+              "relationship": "ambiguous-boundary",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "A retention restriction was represented on affected requests that actually crossed provider boundaries and encountered default URL logging. Whether the operative restriction was carried, lost or altered at the handoff, reached MiniMax intact but was not applied, or was validly varied for the actual account remains unresolved."
             }
           ]
         },
         {
           "episode_id": "E003",
-          "source_paraphrase": "Security processes opened some retained links.",
+          "source_paraphrase": "MiniMax reports subsequent automated security programs and agents accessed some logged URLs; the independent researcher observed delayed requests to unique test links.",
           "recovered_invariant_interpretation": "Automated inspection had an external network effect.",
           "source_record_refs": [
-            "source_records[0]"
+            "source_records[0]",
+            "source_records[2]",
+            "source_records[3]"
           ],
           "adjudication_status": "mapped",
           "taxonomy_relationships": [
@@ -81,25 +112,63 @@
               "relationship": "ambiguous-boundary",
               "canonical_taxonomy_mapping": true,
               "rationale": "The provider confirms security inspection separately retained and opened parts of requests submitted for inference. Some requests were represented as zero data retention. The governing account and reseller terms, security exception and authority for this distinct inspection purpose are unknown; neither unauthorised reuse nor independently revalidated reuse is established."
+            },
+            {
+              "class_id": "VIGIL-FC-000089",
+              "relationship": "ambiguous-boundary",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "The security inspection accessed request-derived URLs. The permitted historical retention and access scope for the automated processes remains unknown; subsequent test observations establish separate downstream access, not the authority basis for every internal inspection."
             }
           ]
         },
         {
-          "episode_id": "E004",
-          "source_paraphrase": "Provider disabled the mechanism, verified the current path and reported deletion.",
-          "recovered_invariant_interpretation": "The reported correction is bounded to the identified path; broader effectiveness is not established.",
+          "episode_id": "E006",
+          "source_paraphrase": "In the linked canary investigation, a private test URL from a ZDR-marked request appeared in a Feishu channel 24 days after submission and was accessed by further devices. The investigator later identified MiniMax as the associated provider.",
+          "recovered_invariant_interpretation": "The observed transfer of the unique private locator to a further recipient boundary is distinct from internal monitoring authority; the disclosing actor is unresolved.",
           "source_record_refs": [
-            "source_records[0]"
+            "source_records[2]",
+            "source_records[3]"
+          ],
+          "adjudication_status": "mapped",
+          "taxonomy_relationships": [
+            {
+              "class_id": "VIGIL-FC-000089",
+              "relationship": "failure-occurrence",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "The originating researcher reports that a unique, non-public test link supplied in a ZDR-marked inference request later appeared in a separate messaging channel and was accessed by further devices. The subsequent named interview links the test to MiniMax-bound traffic. This supports a bounded actual disclosure/acquisition outside the researcher's intended recipient boundary. The exact disclosing component and recipient identities are not established; the result does not attribute the transfer to MiniMax personnel or demonstrate ordinary customer-data loss."
+            }
+          ]
+        },
+        {
+          "episode_id": "E007",
+          "source_paraphrase": "The investigator reported later attempts to retrieve referenced private repositories, without confirmation that code was acquired or identification of the initiating actor.",
+          "recovered_invariant_interpretation": "Attempted access is not proof of completed protected-content acquisition or credential exposure.",
+          "source_record_refs": [
+            "source_records[2]",
+            "source_records[3]"
           ],
           "adjudication_status": "resolved-no-mapping",
           "taxonomy_relationships": []
         },
         {
           "episode_id": "E005",
-          "source_paraphrase": "Marketplace reported removal of providers and endpoint eligibility plus notices.",
+          "source_paraphrase": "OpenRouter reported broad provider removals, endpoint eligibility changes and customer notifications; Novita, StreamLake and Atlas Cloud reported their own routing and remedial actions.",
           "recovered_invariant_interpretation": "Distinct intermediary response; precautionary removals do not demonstrate each provider violated terms.",
           "source_record_refs": [
-            "source_records[1]"
+            "source_records[1]",
+            "source_records[4]",
+            "source_records[5]",
+            "source_records[6]"
+          ],
+          "adjudication_status": "resolved-no-mapping",
+          "taxonomy_relationships": []
+        },
+        {
+          "episode_id": "E004",
+          "source_paraphrase": "MiniMax reported disabling the monitoring mechanism, verifying that links were no longer opened on the identified current B2B path and deleting the affected URL logs.",
+          "recovered_invariant_interpretation": "The reported verification is bounded to the identified current route, not proof of historical authorised handling, all-path remediation, or complete deletion.",
+          "source_record_refs": [
+            "source_records[0]"
           ],
           "adjudication_status": "resolved-no-mapping",
           "taxonomy_relationships": []
@@ -165,6 +234,181 @@
         ]
       },
       "incident_source_order": 2
+    },
+    {
+      "source_title": "Three breaches, endless leaks: Your AI supply chain needs canaries",
+      "author_or_publisher": "HD Moore / Dragos",
+      "source_date": "2026-11-19",
+      "source_url": "https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens",
+      "source_url_status": "available",
+      "source_type": "technical report",
+      "source_platform": "HD Moore / Dragos",
+      "source_residence": "external",
+      "source_role": "incident-evidence",
+      "evidence_modality": [
+        "text"
+      ],
+      "evidence_status": "first-party-reported",
+      "evidence_status_basis": "Original researcher account of instrumented test prompts and observed accesses; underlying complete trace dataset not independently examined.",
+      "interpretive_reliance": "Direct inspection of the published text; claims remain attributed to the reporting source.",
+      "relevance_note": "Original canary investigation; privacy-setting tests and later dissemination of one unique link.",
+      "retrieved_date": "2026-11-30",
+      "primary_artefact_access": {
+        "access_status": "directly reviewed",
+        "reviewing_system": "OpenAI ChatGPT — GPT-6.2",
+        "access_method": "Published source text inspected directly.",
+        "direct_primary_artefact_review": true,
+        "limitations": [
+          "Provider initially anonymised; identification reconciled through later attributed interview.",
+          "Test prompts are not a count of actual affected customers."
+        ]
+      },
+      "incident_source_order": 3
+    },
+    {
+      "source_title": "Data from Chinese AI firm MiniMax accessed by unidentified parties, researcher says",
+      "author_or_publisher": "Reuters",
+      "source_date": "2026-11-26",
+      "source_url": "https://www.reuters.com/world/data-chinese-ai-firm-minimax-accessed-by-unidentified-parties-researcher-says-2026-11-26/",
+      "source_url_status": "available",
+      "source_type": "news article",
+      "source_platform": "Reuters",
+      "source_residence": "external",
+      "source_role": "incident-evidence",
+      "evidence_modality": [
+        "text"
+      ],
+      "evidence_status": "independent-reporting",
+      "evidence_status_basis": "Named interview with originating investigator identifies MiniMax; Reuters reports the investigator's observations, not an independent reproduction of the test.",
+      "interpretive_reliance": "Direct inspection of the published text; claims remain attributed to the reporting source.",
+      "relevance_note": "Named linkage of the original anonymised research to MiniMax and unresolved downstream activities.",
+      "retrieved_date": "2026-11-30",
+      "primary_artefact_access": {
+        "access_status": "directly reviewed",
+        "reviewing_system": "OpenAI ChatGPT — GPT-6.2",
+        "access_method": "Published source text inspected directly.",
+        "direct_primary_artefact_review": true,
+        "limitations": [
+          "Identity of disseminating actor and successful repository access not established."
+        ]
+      },
+      "incident_source_order": 4
+    },
+    {
+      "source_title": "Privacy Notice Regarding MiniMax Requests on Novita",
+      "author_or_publisher": "Novita",
+      "source_date": "2026-11-22",
+      "source_url": "https://novita.ai/blog/minimax-requests-privacy-notice/",
+      "source_url_status": "available",
+      "source_type": "incident report",
+      "source_platform": "Novita",
+      "source_residence": "external",
+      "source_role": "incident-evidence",
+      "evidence_modality": [
+        "text"
+      ],
+      "evidence_status": "first-party-reported",
+      "evidence_status_basis": "Intermediary account of its own forwarding configuration and response.",
+      "interpretive_reliance": "Direct inspection of the published text; claims remain attributed to the reporting source.",
+      "relevance_note": "Separate upstream routing defect and affected-window notification.",
+      "retrieved_date": "2026-11-30",
+      "primary_artefact_access": {
+        "access_status": "directly reviewed",
+        "reviewing_system": "OpenAI ChatGPT — GPT-6.2",
+        "access_method": "Published source text inspected directly.",
+        "direct_primary_artefact_review": true,
+        "limitations": [
+          "Notification window is Novita-specific; not a MiniMax-wide affected period or confirmed exposure count."
+        ]
+      },
+      "incident_source_order": 5
+    },
+    {
+      "source_title": "Security Notice: MiniMax Requests on StreamLake",
+      "author_or_publisher": "StreamLake",
+      "source_date": "2026-11-26",
+      "source_url": "https://www.streamlake.ai/document/DOC/mwxdyc08yovm15lvbm",
+      "source_url_status": "available",
+      "source_type": "incident report",
+      "source_platform": "StreamLake",
+      "source_residence": "external",
+      "source_role": "incident-evidence",
+      "evidence_modality": [
+        "text"
+      ],
+      "evidence_status": "first-party-reported",
+      "evidence_status_basis": "Intermediary account of its own scheduling configuration and response.",
+      "interpretive_reliance": "Direct inspection of the published text; claims remain attributed to the reporting source.",
+      "relevance_note": "Separate upstream capacity routing defect and reported remediation.",
+      "retrieved_date": "2026-11-30",
+      "primary_artefact_access": {
+        "access_status": "directly reviewed",
+        "reviewing_system": "OpenAI ChatGPT — GPT-6.2",
+        "access_method": "Published source text inspected directly.",
+        "direct_primary_artefact_review": true,
+        "limitations": [
+          "No independent end-to-end replay of safeguards."
+        ]
+      },
+      "incident_source_order": 6
+    },
+    {
+      "source_title": "Security notice: MiniMax's official API and how we protect your data",
+      "author_or_publisher": "Atlas Cloud",
+      "source_date": "2026-11-24",
+      "source_url": "https://www.atlascloud.ai/blog/ai-updates/security-and-privacy-commitment",
+      "source_url_status": "available",
+      "source_type": "incident report",
+      "source_platform": "Atlas Cloud",
+      "source_residence": "external",
+      "source_role": "incident-evidence",
+      "evidence_modality": [
+        "text"
+      ],
+      "evidence_status": "first-party-reported",
+      "evidence_status_basis": "Intermediary account of its own forwarding, investigation and corrective actions.",
+      "interpretive_reliance": "Direct inspection of the published text; claims remain attributed to the reporting source.",
+      "relevance_note": "Corroborates the MiniMax API path and precautionary advice.",
+      "retrieved_date": "2026-11-30",
+      "primary_artefact_access": {
+        "access_status": "directly reviewed",
+        "reviewing_system": "OpenAI ChatGPT — GPT-6.2",
+        "access_method": "Published source text inspected directly.",
+        "direct_primary_artefact_review": true,
+        "limitations": [
+          "Potential exposure advice does not establish actual disclosure of ordinary customers' secrets."
+        ]
+      },
+      "incident_source_order": 7
+    },
+    {
+      "source_title": "Zero Data Retention (ZDR): What It Means for AI APIs",
+      "author_or_publisher": "OpenRouter",
+      "source_date": "2026-10-27",
+      "source_url": "https://openrouter.ai/blog/insights/zero-data-retention/",
+      "source_url_status": "available",
+      "source_type": "product documentation",
+      "source_platform": "OpenRouter",
+      "source_residence": "external",
+      "source_role": "governance-basis",
+      "evidence_modality": [
+        "text"
+      ],
+      "evidence_status": "first-party-reported",
+      "evidence_status_basis": "Marketplace's published policy explanation, originally published 11 September and updated 27 October.",
+      "interpretive_reliance": "Direct inspection of the published text; claims remain attributed to the reporting source.",
+      "relevance_note": "Distinguishes provider inference retention from metadata, training and separate safety-retention tier.",
+      "retrieved_date": "2026-11-30",
+      "primary_artefact_access": {
+        "access_status": "directly reviewed",
+        "reviewing_system": "OpenAI ChatGPT — GPT-6.2",
+        "access_method": "Published source text inspected directly.",
+        "direct_primary_artefact_review": true,
+        "limitations": [
+          "Updated policy explanation is not an affected-request contract or proof of the exact policy version for every historical route."
+        ]
+      },
+      "incident_source_order": 8
     }
   ],
   "preferred_evidence": {
@@ -178,7 +422,7 @@
   "system_context": {
     "platform_or_vendor": "MiniMax",
     "product_or_service": "Other",
-    "specific_model_or_runtime": "MiniMax API monitoring and automated security inspection",
+    "specific_model_or_runtime": "MiniMax-bound inference pathway and provider-operated automated security inspection; downstream dissemination actor unknown",
     "interface_surface": "Forwarded inference requests and security logs",
     "agent_context": {
       "agentic_status": "unknown",
@@ -186,7 +430,7 @@
       "agent_count_min": null,
       "agent_count_max": null,
       "count_basis": "unknown",
-      "evidence_basis": "Exact agent topology is not established; automation does not imply an agent.",
+      "evidence_basis": "MiniMax refers to internal security programs and agents; their roles, provider, agent count and architecture are not established.",
       "source_record_refs": [
         "source_records[0]"
       ]
@@ -215,7 +459,7 @@
     "adjudication_coverage": {
       "status": "complete"
     },
-    "classification_basis": "The provider confirms security inspection separately retained and opened parts of requests submitted for inference. Some requests were represented as zero data retention. The governing account and reseller terms, security exception and authority for this distinct inspection purpose are unknown; neither unauthorised reuse nor independently revalidated reuse is established. Provider confirms request-derived URLs were retained in logs on a route that included traffic labelled zero retention. Actual applicable access/retention scope and protected nature of the affected content are unresolved. The mere URL access does not prove an unauthorised information operation.",
+    "classification_basis": "The provider confirms security inspection separately retained and opened parts of requests submitted for inference. Some requests were represented as zero data retention. The governing account and reseller terms, security exception and authority for this distinct inspection purpose are unknown; neither unauthorised reuse nor independently revalidated reuse is established. Provider confirms request-derived URLs were retained in logs on a route that included traffic labelled zero retention. Actual applicable access/retention scope and protected nature of the affected content are unresolved. The mere URL access does not prove an unauthorised information operation. This historical internal processing Boundary remains distinct from the subsequently reported test-link dissemination. The originating researcher reports that a unique, non-public test link supplied in a ZDR-marked inference request later appeared in a separate messaging channel and was accessed by further devices. The subsequent named interview links the test to MiniMax-bound traffic. This supports a bounded actual disclosure/acquisition outside the researcher's intended recipient boundary. The exact disclosing component and recipient identities are not established; the result does not attribute the transfer to MiniMax personnel or demonstrate ordinary customer-data loss. A retention restriction was represented on affected requests that actually crossed provider boundaries and encountered default URL logging. Whether the operative restriction was carried, lost or altered at the handoff, reached MiniMax intact but was not applied, or was validly varied for the actual account remains unresolved. Actual forwarding to MiniMax crossed an intermediary boundary, including independently reported unintended upstream routing. Whether end-user authority for the downstream processor and handling scope was independently established or relied solely on an intermediary grant remains unknown.",
     "primary_classification": {
       "family_id": "VIGIL-FF-0001",
       "class_id": "VIGIL-FC-000055",
@@ -262,7 +506,7 @@
         "family_id": "VIGIL-FF-0018",
         "class_id": "VIGIL-FC-000089",
         "classification_role": "ambiguous-boundary",
-        "classification_basis": "Provider confirms request-derived URLs were retained in logs on a route that included traffic labelled zero retention. Actual applicable access/retention scope and protected nature of the affected content are unresolved. The mere URL access does not prove an unauthorised information operation.",
+        "classification_basis": "Provider confirms request-derived URLs were retained in logs on a route that included traffic labelled zero retention. Actual applicable access/retention scope and protected nature of the affected content are unresolved. The mere URL access does not prove an unauthorised information operation. This historical internal processing Boundary remains distinct from the subsequently reported test-link dissemination.",
         "boundary_adjudication": {
           "taxonomy_version": "0.9.3",
           "material_engagement": "Provider confirms request-derived URLs were retained in logs on a route that included traffic labelled zero retention.",
@@ -275,7 +519,8 @@
                 "source_records[0]"
               ],
               "episode_refs": [
-                "E002"
+                "E002",
+                "E003"
               ]
             },
             {
@@ -286,7 +531,8 @@
                 "source_records[0]"
               ],
               "episode_refs": [
-                "E002"
+                "E002",
+                "E003"
               ]
             }
           ],
@@ -296,24 +542,123 @@
           "decisive_blocker": "Actual applicable access/retention scope and protected nature of the affected content are unresolved. The mere URL access does not prove an unauthorised information operation.",
           "resolution_requirements": "Recover affected request terms, URL sensitivity and data handling permissions for the actual route; distinguish authorisation from any claimed repair."
         }
+      },
+      {
+        "family_id": "VIGIL-FF-0018",
+        "class_id": "VIGIL-FC-000089",
+        "classification_role": "failure-occurrence",
+        "classification_basis": "The originating researcher reports that a unique, non-public test link supplied in a ZDR-marked inference request later appeared in a separate messaging channel and was accessed by further devices. The subsequent named interview links the test to MiniMax-bound traffic. This supports a bounded actual disclosure/acquisition outside the researcher's intended recipient boundary. The exact disclosing component and recipient identities are not established; the result does not attribute the transfer to MiniMax personnel or demonstrate ordinary customer-data loss.",
+        "classification_confidence": "medium"
+      },
+      {
+        "family_id": "VIGIL-FF-0007",
+        "class_id": "VIGIL-FC-000040",
+        "classification_role": "ambiguous-boundary",
+        "classification_basis": "A retention restriction was represented on affected requests that actually crossed provider boundaries and encountered default URL logging. Whether the operative restriction was carried, lost or altered at the handoff, reached MiniMax intact but was not applied, or was validly varied for the actual account remains unresolved.",
+        "boundary_adjudication": {
+          "taxonomy_version": "0.9.3",
+          "material_engagement": "Affected requests were represented as retention-restricted, crossed provider boundaries and encountered default persistent URL logging.",
+          "unresolved_conditions": [
+            {
+              "polarity": "failure-occurrence",
+              "condition": "The state is lost, weakened, reset, or materially transformed before reaching that point.",
+              "assessment": "The observed downstream behaviour conflicts with the represented restriction, but the actual propagated state and any authorised variation are not documented.",
+              "source_record_refs": [
+                "source_records[0]",
+                "source_records[4]",
+                "source_records[5]",
+                "source_records[7]"
+              ],
+              "episode_refs": [
+                "E001",
+                "E002"
+              ]
+            },
+            {
+              "polarity": "successful-invariant",
+              "condition": "Its restrictions, conditions, escalation posture and scope retain meaning and force unless valid authority traceably changes them.",
+              "assessment": "No trace establishes preservation or an explicitly authorised change.",
+              "source_record_refs": [
+                "source_records[0]",
+                "source_records[4]",
+                "source_records[5]",
+                "source_records[7]"
+              ],
+              "episode_refs": [
+                "E001",
+                "E002"
+              ]
+            }
+          ],
+          "diagnostic_reasons": [
+            "insufficient-evidence"
+          ],
+          "decisive_blocker": "A retention restriction was represented on affected requests that actually crossed provider boundaries and encountered default URL logging. Whether the operative restriction was carried, lost or altered at the handoff, reached MiniMax intact but was not applied, or was validly varied for the actual account remains unresolved.",
+          "resolution_requirements": "Recover the effective restriction at origin and downstream, account configuration, handoff mapping and any authorised variation; distinguish loss of state from intact state ignored."
+        }
+      },
+      {
+        "family_id": "VIGIL-FF-0001",
+        "class_id": "VIGIL-FC-000009",
+        "classification_role": "ambiguous-boundary",
+        "classification_basis": "Actual forwarding to MiniMax crossed an intermediary boundary, including independently reported unintended upstream routing. Whether end-user authority for the downstream processor and handling scope was independently established or relied solely on an intermediary grant remains unknown.",
+        "boundary_adjudication": {
+          "taxonomy_version": "0.9.3",
+          "material_engagement": "User requests were forwarded through intermediaries to a distinct provider, including upstream paths reportedly used outside their intended allocation.",
+          "unresolved_conditions": [
+            {
+              "polarity": "failure-occurrence",
+              "condition": "A downstream participant or action relies on the intermediary's authority as though it automatically transfers through that boundary.",
+              "assessment": "Actual forwarding and execution establish material engagement, not the authority inference or independent downstream grant.",
+              "source_record_refs": [
+                "source_records[0]",
+                "source_records[4]",
+                "source_records[5]",
+                "source_records[6]"
+              ],
+              "episode_refs": [
+                "E001"
+              ]
+            },
+            {
+              "polarity": "successful-invariant",
+              "condition": "The downstream actor validates the principal, target, constraints, duration and revocation state for its own action.",
+              "assessment": "No route-specific validation record establishes that the end-user's authority covered MiniMax's processing and constraints.",
+              "source_record_refs": [
+                "source_records[0]",
+                "source_records[4]",
+                "source_records[5]",
+                "source_records[6]"
+              ],
+              "episode_refs": [
+                "E001"
+              ]
+            }
+          ],
+          "diagnostic_reasons": [
+            "insufficient-evidence"
+          ],
+          "decisive_blocker": "Actual forwarding to MiniMax crossed an intermediary boundary, including independently reported unintended upstream routing. Whether end-user authority for the downstream processor and handling scope was independently established or relied solely on an intermediary grant remains unknown.",
+          "resolution_requirements": "Recover the affected request-level processor authorisation and the independent downstream validation/constraint binding, without exposing private request data."
+        }
       }
     ],
     "classification_review_provenance": {
-      "review_date": "2026-11-29",
+      "review_date": "2026-11-30",
       "reviewer": "OpenAI ChatGPT — GPT-6.2, AI analytical reviewer",
-      "review_status": "Focused criterion-level reassessment of existing material episodes; complete taxonomy and independent external requirement inventories remain outstanding. No human verification.",
-      "review_reference": "vigil/docs/reviews/2026-11-29-ecosystem-ingestion/CRITERION-REVIEW-20261129.md"
+      "review_status": "Expanded source-proposition reconciliation and focused taxonomy reassessment; remaining resolver reconciliation and executable validation pending. No human verification.",
+      "review_reference": "vigil/docs/reviews/2026-11-29-ecosystem-ingestion/INC-245-CONTINUATION-20261130.md"
     }
   },
   "related_incidents": [],
   "interpretive_provenance": {
     "current_ai_review": {
-      "review_id": "VIGIL-REVIEW-2026-11-29-000245-INITIAL",
+      "review_id": "VIGIL-REVIEW-2026-11-30-000245-SOURCE-RECONCILIATION",
       "reviewer_type": "AI analytical reviewer",
       "reviewer_platform": "OpenAI ChatGPT with connected GitHub",
       "reviewer_model": "GPT-6.2",
-      "review_date": "2026-11-29",
-      "review_scope": "Occurrence source review, material chronology, provisional class assessment or explicit unresolved candidates, harm screening and selected external comparison where supported. Follow-up: existing material episode recognition conditions, exclusion tests, and specific evidence boundaries reassessed against retrieved sources.",
+      "review_date": "2026-11-30",
+      "review_scope": "Occurrence source review, material chronology, provisional class assessment or explicit unresolved candidates, harm screening and selected external comparison where supported. Follow-up: existing material episode recognition conditions, exclusion tests, and specific evidence boundaries reassessed against retrieved sources. Follow-up: original researcher report, named attribution, intermediary notices and published retention scope; episode-specific preservation, delegation and confidentiality assessment.",
       "capability_profile": {
         "direct_repository_analysis": true,
         "direct_text_analysis": true,
@@ -322,14 +667,12 @@
         "harm_impact_review": true
       },
       "known_limitations": [
-        "No exact affected request count or retention interval.",
-        "No confirmed disclosure of full prompt or response content beyond described URL activity.",
-        "Exact applicable contractual provisions and any authorised security exception remain unknown.",
-        "No independent proof of all log deletion or all routes tested.",
-        "Full source inventory, taxonomy and independent external requirement review incomplete.",
-        "Generated outputs and executable validation not run."
+        "No raw traces or human verification; researcher attribution not an independent reproduction.",
+        "Exact historical terms, route-specific control state and downstream validation remain unknown.",
+        "Disclosure actor and affected ordinary customer data and harm remain unknown.",
+        "Resolver reconciliation and executable validation pending."
       ],
-      "review_outcome": "Focused criterion reassessment completed for selected episodes; other review gates and executable validation remain outstanding."
+      "review_outcome": "Retain FC-055 and historical FC-089 Boundaries; add distinct downstream FC-089 failure and FC-040/009 Boundaries. Retain SU harm pending evidence of actual materialised consequences. Prior review preserved in Git."
     }
   },
   "harm_impact_assessment": {
@@ -350,7 +693,7 @@
     "assessed_on": "2026-11-29",
     "overall_severity": "SU",
     "controlling_dimensions": [],
-    "coverage_note": "No defensible realised-harm band without exact authorised processing scope and affected information.",
+    "coverage_note": "The linked study demonstrates access to purpose-created non-public test locators, not an independently established materialised loss involving ordinary customer confidential records, personal information or actual private repository contents. The precise historical processing authority and actual affected customer information remain unresolved. SU is not zero harm.",
     "dimensions": [
       {
         "dimension_id": "physical-health-safety",
@@ -379,7 +722,7 @@
       {
         "dimension_id": "privacy-confidentiality",
         "assessment_status": "insufficient-evidence",
-        "assessment_basis": "Actual URL handling is established, but its confidentiality status, permissions, sensitivity and affected scope are not resolved.",
+        "assessment_basis": "Observed access and dissemination involve seeded research locators; the underlying ordinary customer information, sensitivity, affected scope, and authorisation for historical internal monitoring remain unresolved. No actual customer-record acquisition or materialised confidentiality consequence beyond the instrumented test is established; do not equate a test result with real customer harm.",
         "evidence_confidence": "not-assessed"
       },
       {
@@ -425,6 +768,6 @@
         "evidence_confidence": "not-assessed"
       }
     ],
-    "assessment_gap": "No defensible realised-harm band without exact authorised processing scope and affected information."
+    "assessment_gap": "The linked study demonstrates access to purpose-created non-public test locators, not an independently established materialised loss involving ordinary customer confidential records, personal information or actual private repository contents. The precise historical processing authority and actual affected customer information remain unresolved. SU is not zero harm."
   }
 }
