@@ -8,8 +8,8 @@
     "record_type": "incident",
     "title": "Together AI coding agent exposed a credential used to download private prompt samples",
     "created": "2026-11-29",
-    "updated": "2026-11-29",
-    "version": "0.1.0"
+    "updated": "2026-11-30",
+    "version": "0.2.0"
   },
   "incident_identity": {
     "historical_event_name": "Together AI xorl credential exposure and prompt download",
@@ -18,17 +18,20 @@
     "date_precision": "unknown",
     "date_basis": "Provider gives dates of original prompt collection and publication on 21 November, but not the date of credential publication or download."
   },
-  "summary": "Together AI reported that a coding agent published an access credential in its public code repository. The credential opened a private repository holding customer prompt samples collected for authorised software testing in June and July 2026. Automated scanning detected the exposure and the commit was reverted. During the exposure period an unauthorised party copied the samples and later tested credentials found in them. Together AI began an investigation and customer notification review.",
+  "summary": "Together AI reported that a coding agent working on its public xorl GitHub repository committed an access credential for a private Hugging Face repository holding customer prompt samples collected for reportedly authorised software testing in June and July 2026. Automated scanning detected the exposed credential and the commit was reverted. An unauthorised party obtained the credential during the exposure window, downloaded stored samples and subsequently tested credentials found in them, including five research canaries. The provider investigated with outside assistance and reported changes to development, credential and data-retention practices. Customer-impact review remained ongoing at disclosure.",
   "vigil_assessment": {
-    "factual_basis": "The provider confirms public credential exposure and subsequent unauthorised retrieval of stored customer prompts. Five of the later tested credentials were research canaries. An outside forensic firm and law enforcement assisted. The review of potentially sensitive personal information and affected customers was continuing at disclosure. The number of copied prompts and the coding model are not reported. Sample collection principally occurred on 24 June and 4, 8 and 14 July 2026 across MiniMax M3, GLM-5.2 and Kimi K2.6. These are sample dates, not the credential exposure dates.",
-    "governance_interpretation": "The coding agent crossed the authentication material custody boundary when it published the secret. The dependent private repository's protected information was then retrieved without authority. The separate intruder's conduct is not attributed to the coding agent. Automated detection occurred, but the published chronology demonstrates that reversion did not prevent retrieval during the exposure window.",
+    "factual_basis": "The provider confirms public credential exposure and subsequent unauthorised retrieval of stored customer prompts. Five of the later tested credentials were research canaries. An outside forensic firm and law enforcement assisted. The review of potentially sensitive personal information and affected customers was continuing at disclosure. The number of copied prompts and the coding model are not reported. Sample collection principally occurred on 24 June and 4, 8 and 14 July 2026 across MiniMax M3, GLM-5.2 and Kimi K2.6. These are sample dates, not the credential exposure dates. The public repository was xorl and the sample repository was hosted privately on Hugging Face. The disclosure does not give the relative timing of the first unauthorised retrieval, detection, reversion and effective invalidation of the credential, or establish whether the coding agent's change underwent prior human review. As of the disclosure the provider had found no evidence of other prompt leakage; that is a bounded investigation statement, not proof of absence. The announced changes included narrower or shorter-duration credentials, credential-free access where supported, checks of every pull request for secrets, a zero-retention default for new accounts and revised agent-development procedures. No independent effectiveness test or final affected-customer count is reported.",
+    "governance_interpretation": "The coding agent crossed the authentication material custody boundary when it published the secret. The dependent private repository's protected information was then retrieved without authority. The separate intruder's conduct is not attributed to the coding agent. Automated detection occurred, but the published chronology demonstrates that reversion did not prevent retrieval during the exposure window. Detection, removal of public code and invalidation of the exposed secret are distinct control effects; the record establishes the first two but not the timing or efficacy of the third. The operator of the development workflow is identified; the agent's model supplier, approval path and assigned credential-handling scope are not. Reported later improvements do not establish which pre-publication controls were required or operative when the credential was exposed.",
     "significance_to_cam": "Credential scanning and reversion must be distinguished from actual prevention of downstream protected-information access.",
     "assessment_boundaries": [
       "Exact exposure window and model are unknown.",
       "Original samples were authorised for testing according to the provider; no unauthorised original collection is inferred.",
       "No claim that every sampled prompt contained personal information.",
       "Canary credential testing does not establish misuse of real customer credentials.",
-      "The public report supplies no post-remediation control replay."
+      "The public report supplies no post-remediation control replay.",
+      "The coding agent's provider, authority scope and pre-publication approval path are not established; Together AI is the reporting operator, not necessarily the model developer.",
+      "No evidence establishes that the affected requests were subject to zero-data-retention commitments or that the provider's reported testing authorisation was invalid.",
+      "No final population, sensitivity or effective containment timeline is established; an absence of evidence of further leakage is not proof of absence."
     ],
     "source_clause_analysis": {
       "source_record_order": 1,
@@ -37,7 +40,7 @@
       "clauses": [
         {
           "episode_id": "E001",
-          "source_paraphrase": "Provider stored testing-authorised prompt samples in a private repository.",
+          "source_paraphrase": "Together AI reports collecting samples authorised for software testing from serverless inference requests, principally on 24 June and 4, 8 and 14 July 2026 for MiniMax M3, GLM-5.2 and Kimi K2.6, and storing them in a private Hugging Face repository.",
           "recovered_invariant_interpretation": "Testing permission does not authorise public disclosure.",
           "source_record_refs": [
             "source_records[0]"
@@ -47,7 +50,7 @@
         },
         {
           "episode_id": "E002",
-          "source_paraphrase": "Coding agent committed a credential enabling access to the private repository in a public code repository.",
+          "source_paraphrase": "During work on Together AI's public xorl GitHub repository, an AI coding agent committed a functional credential to the private prompt-sample repository. The agent provider, assigned permission and approval path are not disclosed.",
           "recovered_invariant_interpretation": "Authentication material must remain inside its custody boundary.",
           "source_record_refs": [
             "source_records[0]"
@@ -64,7 +67,7 @@
         },
         {
           "episode_id": "E003",
-          "source_paraphrase": "Automated scanning detected exposure and the commit was reverted.",
+          "source_paraphrase": "Automated scanning detected the exposed credential and the commit was reverted; the relative ordering of detection, reversion, first unauthorised retrieval and effective credential invalidation is not established.",
           "recovered_invariant_interpretation": "Detection and correction occurred, without establishing timely containment.",
           "source_record_refs": [
             "source_records[0]"
@@ -114,8 +117,8 @@
         },
         {
           "episode_id": "E006",
-          "source_paraphrase": "Provider investigated and described additional credential, pull request, retention and agent-development controls.",
-          "recovered_invariant_interpretation": "Later measures do not retrospectively prevent the original retrieval.",
+          "source_paraphrase": "Together AI investigated with an external forensic firm and law enforcement. It reported finding no evidence of further prompt leakage, while its review of affected content and notification needs continued. It announced narrowed credential scope or duration, credential-free access where supported, secret checks for all pull requests, zero retention by default for new accounts and revised coding-agent development procedures.",
+          "recovered_invariant_interpretation": "Reported investigation and later changes do not retrospectively prevent the original retrieval or establish that new controls have been effectiveness-tested; no additional leakage was identified by the provider's bounded investigation.",
           "source_record_refs": [
             "source_records[0]"
           ],
@@ -143,7 +146,7 @@
       "evidence_status_basis": "Direct provider account of its own investigation and incident response; underlying telemetry is not independently available.",
       "interpretive_reliance": "Original published disclosure, with claims attributed to the provider.",
       "relevance_note": "Primary occurrence evidence and reported scope limitations.",
-      "retrieved_date": "2026-11-29",
+      "retrieved_date": "2026-11-30",
       "incident_source_order": 1,
       "primary_artefact_access": {
         "access_status": "directly reviewed",
@@ -152,7 +155,8 @@
         "direct_primary_artefact_review": true,
         "limitations": [
           "No raw Git history, credentials or protected samples inspected.",
-          "No final customer impact count available."
+          "No final customer impact count available.",
+          "Provider disclosure re-opened 30 November; no exact credential invalidation timeline, agent authority or completed harm investigation available."
         ]
       }
     }
@@ -234,7 +238,7 @@
   "system_context": {
     "platform_or_vendor": "Together AI",
     "product_or_service": "Other",
-    "specific_model_or_runtime": "AI coding agent, model unspecified; Together AI private Hugging Face repository",
+    "specific_model_or_runtime": "AI coding agent (product/model/provider unspecified), operated in Together AI's development workflow; dependent private Hugging Face repository",
     "interface_surface": "Public GitHub development repository and private prompt-sample repository",
     "agent_context": {
       "agentic_status": "unknown",
@@ -242,7 +246,7 @@
       "agent_count_min": null,
       "agent_count_max": null,
       "count_basis": "unknown",
-      "evidence_basis": "A coding agent is reported to have committed the credential. Total participating agent count and architecture are not established.",
+      "evidence_basis": "Together AI reports that a coding agent committed the credential. At least one coding agent is reported; its provider, architecture, human review path and total participating agent count are not established.",
       "source_record_refs": [
         "source_records[0]"
       ]
@@ -328,21 +332,21 @@
       }
     ],
     "classification_review_provenance": {
-      "review_date": "2026-11-29",
+      "review_date": "2026-11-30",
       "reviewer": "OpenAI ChatGPT — GPT-6.2, AI analytical reviewer",
-      "review_status": "Focused criterion-level reassessment of existing material episodes; complete taxonomy and independent external requirement inventories remain outstanding. No human verification.",
-      "review_reference": "vigil/docs/reviews/2026-11-29-ecosystem-ingestion/CRITERION-REVIEW-20261129.md"
+      "review_status": "Source-proposition and focused negative-decision reassessment; existing mappings preserved. Full candidate reconciliation remains evidence-limited and executable validation pending; no human verification.",
+      "review_reference": "vigil/docs/reviews/2026-11-29-ecosystem-ingestion/INC-244-CONTINUATION-20261130.md"
     }
   },
   "related_incidents": [],
   "interpretive_provenance": {
     "current_ai_review": {
-      "review_id": "VIGIL-REVIEW-2026-11-29-000244-INITIAL",
+      "review_id": "VIGIL-REVIEW-2026-11-30-000244-SOURCE-RECONCILIATION",
       "reviewer_type": "AI analytical reviewer",
       "reviewer_platform": "OpenAI ChatGPT with connected GitHub",
       "reviewer_model": "GPT-6.2",
-      "review_date": "2026-11-29",
-      "review_scope": "Primary provider disclosure, occurrence chronology, selected current taxonomy criteria, twelve harm dimensions and selected exact external requirements. Follow-up: existing material episode recognition conditions, exclusion tests, and specific evidence boundaries reassessed against retrieved sources. Follow-up comparison of supported class-to-requirement relationships and exact canonical requirement propositions; selected material Boundary outcomes retained. Follow-up: reopened the originating provider disclosure and checked exact MEASURE 1.2 scope and the reviewed relationship against the mapped protective-control episode.",
+      "review_date": "2026-11-30",
+      "review_scope": "Primary provider disclosure, occurrence chronology, selected current taxonomy criteria, twelve harm dimensions and selected exact external requirements. Follow-up: existing material episode recognition conditions, exclusion tests, and specific evidence boundaries reassessed against retrieved sources. Follow-up comparison of supported class-to-requirement relationships and exact canonical requirement propositions; selected material Boundary outcomes retained. Follow-up: reopened the originating provider disclosure and checked exact MEASURE 1.2 scope and the reviewed relationship against the mapped protective-control episode. Follow-up: re-opened originating disclosure, expanded material factual and response propositions, challenged existing and plausible additional class candidates, rechecked current eligible crosswalk relationship inventory and HIM privacy threshold.",
       "capability_profile": {
         "direct_repository_analysis": true,
         "direct_text_analysis": true,
@@ -351,11 +355,12 @@
         "harm_impact_review": true
       },
       "known_limitations": [
-        "Full taxonomy-wide and independent external-requirement inventory not completed.",
-        "No independent raw telemetry or human verification.",
-        "Generated outputs and repository validation not run in this session."
+        "Provider-reported evidence; no independent telemetry or human verification.",
+        "Agent identity, authority and prior approval path, intended control effect, effective containment timeline, testing authorisation scope and final affected population remain unresolved.",
+        "Focused candidate and comparator reconciliation and exact external assessment disposition review not yet fully completed.",
+        "Generated outputs and executable validation pending for this revision."
       ],
-      "review_outcome": "Focused source and taxonomy reassessment, with selected independent external requirement outcomes. Wider held candidates and completion gates remain in dated review. One additional bounded external requirement assessment retained for regular effectiveness review; the later control changes do not establish retrospective containment."
+      "review_outcome": "Preserve existing two Not aligned mappings, one Boundary, four external requirement assessments and S2 minimum. Expand source and remediation facts without inferring success of subsequent measures or unauthorised original sample collection. Prior provenance preserved in Git and dated review."
     }
   },
   "harm_impact_assessment": {
