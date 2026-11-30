@@ -8,7 +8,7 @@ Baseline bb7c66ae38832ea1129614708175c1e83bc0ec70, exact-head CI run 46332498887
 
 | Incident | State of comprehensive continuation |
 |---|---|
-| 243 Prime Intellect | Canonical revision 0.2.0: FC-089 failure retained; FC-040 and FC-083 Boundaries admitted; 4 new external Boundaries after 50-link delta review. See INC-243-NEGATIVE-CHALLENGE-20261130.md. S2 unchanged. Pending exact generated-output rebuild and validation; targeted independent discovery and remaining evidence holds disclosed. Stay on INC-243 until executable closure. |
+| 243 Prime Intellect | **Revised canonical record and generated outputs validated.** Revision 0.2.0: FC-089 failure retained; FC-040 and FC-083 Boundaries admitted; four additional external Boundaries after exact 50-link delta review. S2 unchanged. Canonical commit 8a65402; CI-generated output commit bc672fbc; exact-head CI run 46372848026 succeeded. See INC-243-NEGATIVE-CHALLENGE-20261130.md. Two original plus 14 new class-linked evidence holds; targeted independent discovery, not exhaustive requirement-by-episode certification. Remaining: reconcile finite evidence-limited completion against broader discovery/other candidate limits before advancing to INC-244. |
 | 244 Together AI | Awaiting sequential continuation |
 | 245 MiniMax | Awaiting sequential continuation |
 | 246 Waymo | Awaiting sequential continuation |
@@ -45,3 +45,7 @@ Maintainer approved the general method changes on this branch; process commit f4
 This exercise tests the new reasoning step, not the semantic correctness of every canonical class/episode. No corpus-impact measurement or mass repair performed. Further canonical adjudication and exact external requirement crosswalk review for INC-243 remain the next task. No source enquiry sent.
 
 30 November control reassessment delta: 50 new eligible class-linked relationships reviewed ({"excluded":32,"boundary":4,"held":14}). Prior 474 relationship count baseline remains historical; current aggregate 524 relationships, 439 exclusions, 21 admitted assessments and 64 specific holds, subject to exact generated validation. No new external-source admission or outreach.
+
+### INC-243 executable validation checkpoint
+
+Canonical commit 8a65402a8eebbe556a195f0cf41177e037a8988e: run 46372621305 passed all 385 full-suite tests and substantive validators; failed only committed-output freshness. Applied the actual CI builder diff with exact baseline context and target Git blob hashes (HIM 03541643, incident index 4ae30cee, jurisdiction index e333d94a, case examples cd73e05f), committed bc672fbc9d69f1234c5c866838c5711be2f0fab8. Exact-head run 46372848026 succeeded, including generated-output freshness. This subsequent register-only checkpoint changes no canonical or generated content. No main merge, publication or original-source contact. The negative challenge was a disclosed analytical self-challenge, not independent human/model verification. Broader independent discovery depth remains as previously qualified.
