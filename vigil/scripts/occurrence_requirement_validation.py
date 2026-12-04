@@ -45,8 +45,8 @@ def assessment_errors(record: dict, known_ids: set[str] | None, relationships: l
         return ['external_requirement_assessments must be an array when present']
     clauses = record.get('vigil_assessment', {}).get('source_clause_analysis', {}).get('clauses', [])
     sources = record.get('source_records', [])
-    required = {'requirement_id', 'alignment_result', 'assessment_basis', 'assessed_on', 'source_record_refs'}
-    allowed = required | {'derived_from_class_ids', 'source_clause_indices', 'source_episode_refs', 'identification_basis'}
+    required = {'requirement_id', 'alignment_result', 'assessment_basis', 'assessed_on', 'source_record_refs', 'derived_from_class_ids'}
+    allowed = required | {'source_clause_indices', 'source_episode_refs', 'identification_basis'}
     supported = {(r.get('class_id'), r.get('requirement_id')) for r in relationships
                  if supported_crosswalk(r)}
     admitted = admitted_class_roles(record)
@@ -81,7 +81,7 @@ def assessment_errors(record: dict, known_ids: set[str] | None, relationships: l
                 if m is None or int(m[1]) >= len(sources):
                     errors.append(f'{label}.source_record_refs does not resolve: {ref}')
         result = a.get('alignment_result')
-        if result not in {'aligned', 'not-aligned', 'boundary'}:
+        if result not in ('aligned', 'not-aligned', 'boundary'):
             errors.append(f'{label}.alignment_result is not canonical')
         for key in ('assessment_basis',):
             if not isinstance(a.get(key), str) or not a[key].strip():
@@ -95,11 +95,19 @@ def assessment_errors(record: dict, known_ids: set[str] | None, relationships: l
             errors.append(f'{label}.assessed_on must be an ISO date')
         ids = a.get('derived_from_class_ids', [])
         indices = a.get('source_clause_indices', [])
+        if 'identification_basis' in a and (not isinstance(a['identification_basis'], str)
+                                            or not a['identification_basis'].strip()):
+            errors.append(f'{label}.identification_basis must be non-empty when present')
+        if 'source_clause_indices' in a and (not isinstance(indices, list) or not indices or
+                any(type(index) is not int or index < 0 or index >= len(clauses) for index in indices)):
+            errors.append(f'{label}.source_clause_indices do not resolve')
+        elif isinstance(indices, list) and indices and len(indices) != len(set(indices)):
+            errors.append(f'{label}.source_clause_indices contains duplicates')
         episode_refs = a.get('source_episode_refs')
         migrated = any(isinstance(c, dict) and 'episode_id' in c for c in clauses)
         episodes = {c.get('episode_id'): (i, c) for i, c in enumerate(clauses)
                     if isinstance(c, dict) and isinstance(c.get('episode_id'), str)}
-        if episode_refs is not None:
+        if 'source_episode_refs' in a:
             if (not isinstance(episode_refs, list) or not episode_refs or
                     any(not isinstance(eid, str) or re.fullmatch(r'E[0-9]{3,}', eid) is None
                         for eid in episode_refs)):
@@ -131,7 +139,7 @@ def assessment_errors(record: dict, known_ids: set[str] | None, relationships: l
                             else [episodes[eid][1] for eid in episode_refs])
                 mapped = set().union(*(eligible_clause_class_ids(clause, admitted) for clause in selected))
                 for cid in ids:
-                    if cid not in mapped or (cid, req) not in supported:
+                    if cid not in mapped or not isinstance(req, str) or (cid, req) not in supported:
                         errors.append(f'{label}.derived_from_class_ids lacks a supported clause-scoped relationship: {cid}')
     # Compare complete authored explanations only. Shared factual sentences and
     # evidence quotations elsewhere in the record are outside this check.
