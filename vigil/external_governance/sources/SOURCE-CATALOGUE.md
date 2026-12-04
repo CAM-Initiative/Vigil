@@ -3,7 +3,7 @@
 Public knowledge catalogue of external governance sources and their bounded relevance to AI governance. The summaries describe source subject matter; they do not provide legal advice or establish that a source applies to any particular system or organisation.
 
 - Source versions: 114
-- Review-due source versions: 79
+- Review-due source versions: 78
 - Registry updated through: 2026-11-06T03:23:57Z
 
 ## SDOS Runtime Governance Framework — Control Catalog and Reference Document
@@ -518,19 +518,19 @@ IEEE 7002 provides a process for considering privacy throughout the lifecycle of
 
 ## IEEE Standard for Algorithmic Bias Considerations
 
-IEEE 7003 addresses organisational and technical processes for identifying and managing algorithmic bias. Its subject matter includes consideration of affected stakeholders, data and system behaviour, bias-related risks, evaluation and documented response. It matters to AI governance because discriminatory or systematically unequal outcomes can arise from data, design, deployment context and feedback processes rather than from a single model property. The standard can support fairness assurance and impact assessment across the lifecycle. Primary-source analysis has not yet been completed, so this summary remains bounded to the official description and does not state particular clause obligations or conformance evidence.
+IEEE 7003 establishes a lifecycle process for considering algorithmic bias in systems that can produce differential outcomes. Its provisions address stakeholder identification, data representation, bias risk and impact assessment, design evaluation and ongoing monitoring, including changing contexts and drift. The standard distinguishes contextually warranted differentiation from unwanted bias; it does not prescribe a universal fairness metric or guarantee equitable outcomes.
 
 - **Issuer:** IEEE Standards Association
 - **Version:** `2024`
 - **Lifecycle state:** `active`
 - **AI-governance relevance:** accountability, assurance, data-governance, fairness-bias, impact-assessment, testing-evaluation, worker-affected-person-rights
-- **Applicable lifecycle stages:** governance, design, data-acquisition, development, training, testing-evaluation, deployment, operation-use, monitoring
-- **Relevance scope:** An AI-specific algorithmic-bias standard with direct fairness and impact-assessment relevance. Detailed normative content is not attributed until primary-source analysis is completed.
-- **Last substantive review:** 2026-08-24
-- **Next substantive review:** 2026-11-22
-- **Substantive reviewer:** OpenAI / ChatGPT / GPT-5.6 Sol
-- **Review method:** direct-public-primary-review · not-started
-- **Review freshness:** review due
+- **Applicable lifecycle stages:** governance, design, data-acquisition, development, training, testing-evaluation, deployment, operation-use, monitoring, change-management, retirement
+- **Relevance scope:** Direct AI-governance relevance to fairness, stakeholder representation, data quality, impact assessment and evaluation throughout system development, use and decommissioning. Bounded primary-text analysis has identified selected process and documentation requirements; independent conformance interpretation of additional process instructions remains unresolved.
+- **Last substantive review:** 2026-12-04
+- **Next substantive review:** 2027-03-04
+- **Substantive reviewer:** OpenAI / ChatGPT / GPT-6.2
+- **Review method:** direct-licensed-primary-review · partial-review
+- **Review freshness:** current
 - **Official source:** https://standards.ieee.org/ieee/7003/11357/
 
 ## IEEE Standard for Transparent Employer Data Governance
