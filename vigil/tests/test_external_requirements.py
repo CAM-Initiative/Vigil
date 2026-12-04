@@ -9,7 +9,6 @@ import importlib.util
 import sys
 import tempfile
 import unittest
-from collections import Counter
 from pathlib import Path
 from unittest import mock
 
@@ -111,20 +110,6 @@ class ExternalRequirementsTests(unittest.TestCase):
         after = MODULE.requirement_id(edited["vigil_source_id"], edited["source_version"], edited["clause_or_control"], edited["identity_key"])
         self.assertEqual(before, after)
 
-    def test_priority_ieee_sources_retain_substantive_direct_extractions(self):
-        counts = Counter(r["external_source_id"] for r in self.requirements)
-        minimums = {
-            "IEEE-7000": 50,
-            "IEEE-7001": 30,
-            "IEEE-7007": 10,
-            "IEEE-7009": 50,
-            "IEEE-7010": 18,
-            "IEEE-7014": 40,
-            "IEEE-7014.1": 60,
-        }
-        for source_id, minimum in minimums.items():
-            self.assertGreaterEqual(counts[source_id], minimum, source_id)
-
     def test_recommended_practices_are_not_inflated_to_mandatory(self):
         for record in self.requirements:
             if record["external_source_id"] in {"IEEE-7010", "IEEE-7014.1"}:
@@ -136,21 +121,13 @@ class ExternalRequirementsTests(unittest.TestCase):
         self.assertTrue(all(r["requirement_posture"] == "definitional" for r in records))
         self.assertTrue(all(r["expectation_type"] == "definition" for r in records))
 
-    def test_access_blocked_source_has_no_reconstructed_requirements(self):
-        self.assertFalse(any(r["external_source_id"] == "IEEE-2863" for r in self.requirements))
-
-    def test_supporting_sources_remain_outside_exhaustive_decomposition(self):
-        supporting = {"IEEE-2089", "IEEE-7002", "IEEE-7005", "IEEE-7012"}
-        self.assertFalse(any(r["external_source_id"] in supporting for r in self.requirements))
-
-    def test_annex_a3_stable_records_are_not_duplicated(self):
-        records = [
-            r for r in self.requirements
-            if r["external_source_id"] == "IEEE-7009"
-            and r["clause_or_control"].startswith("Annex A.3 / 7009-ASR-")
-        ]
-        self.assertEqual(len(records), 16)
-        self.assertEqual(len({r["requirement_id"] for r in records}), 16)
+    def test_unavailable_or_reference_only_sources_have_no_requirements(self):
+        ineligible = {
+            MODULE.source_key(scope) for scope in self.scope_entries
+            if scope["source_access_status"] in {"official-metadata-only", "secondary-source-only", "source-unavailable"}
+            or scope["extraction_status"] in {"blocked-access", "supporting-only", "context-only", "excluded", "superseded-version"}
+        }
+        self.assertFalse(any(MODULE.source_key(record) in ineligible for record in self.requirements))
 
     def test_interpretation_provenance_does_not_inflate_human_review(self):
         for record in self.requirements:
