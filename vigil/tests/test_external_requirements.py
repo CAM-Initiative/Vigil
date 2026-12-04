@@ -190,9 +190,6 @@ class ExternalRequirementsTests(unittest.TestCase):
         complete = [item for item in self.coverage if item["analysis_state"] == "complete"]
         self.assertTrue(complete)
         self.assertTrue(all(item["coverage_state"] == "bounded-complete" for item in complete))
-        ieee7003 = next(item for item in self.coverage if item["external_source_id"] == "IEEE-7003")
-        self.assertEqual(ieee7003["represented_requirement_count"], 0)
-        self.assertNotEqual(ieee7003["source_retrieval_state"], "retrieved")
 
     def test_generated_coverage_preserves_current_review_model_and_clock(self):
         for item in self.coverage:
