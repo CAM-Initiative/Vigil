@@ -17,8 +17,9 @@ REQ = "EXTREQ-0123456789ABCDEF"
 def sample_record():
     return {
         "source_records": [{}, {}],
+        "taxonomy_classification": {"primary_classification": {"class_id": FC, "classification_role": "successful-invariant"}},
         "vigil_assessment": {"source_clause_analysis": {"clauses": [
-            {"episode_id": "E001", "source_record_refs": ["source_records[0]"],
+            {"episode_id": "E001", "adjudication_status": "mapped", "source_record_refs": ["source_records[0]"],
              "taxonomy_relationships": [{"class_id": FC, "canonical_taxonomy_mapping": True,
                                           "relationship": "successful-invariant"}]},
             {"episode_id": "E002", "source_record_refs": ["source_records[1]"],
@@ -88,6 +89,7 @@ class SourceEpisodeIntegrityTests(unittest.TestCase):
         relationship = self.record["vigil_assessment"]["source_clause_analysis"]["clauses"][0]["taxonomy_relationships"][0]
         for role in ("failure-occurrence", "successful-invariant", "ambiguous-boundary"):
             relationship["relationship"] = role
+            self.record["taxonomy_classification"]["primary_classification"]["classification_role"] = role
             for result in ("aligned", "not-aligned", "boundary"):
                 self.record["external_requirement_assessments"][0]["alignment_result"] = result
                 self.assertEqual(self.requirement_errors(), [])

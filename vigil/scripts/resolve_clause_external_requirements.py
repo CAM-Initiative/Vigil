@@ -4,20 +4,17 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+from occurrence_requirement_validation import admitted_class_roles, eligible_clause_class_ids, supported_crosswalk
 
 ROOT = Path(__file__).resolve().parents[1]
 RELATIONSHIPS = ROOT / 'external_governance/requirements/taxonomy-relationships.json'
 
 
-def resolve_clause(clause: dict, relationships: list[dict], known_ids: set[str]) -> list[dict]:
-    if clause.get('adjudication_status') != 'mapped':
-        return []
-    class_ids = {r.get('class_id') for r in clause.get('taxonomy_relationships', [])
-                 if r.get('canonical_taxonomy_mapping') is True and
-                 r.get('relationship') in {'failure-occurrence', 'successful-invariant', 'ambiguous-boundary'}}
+def resolve_clause(clause: dict, relationships: list[dict], known_ids: set[str], record: dict) -> list[dict]:
+    class_ids = eligible_clause_class_ids(clause, admitted_class_roles(record))
     candidates = {}
     for r in relationships:
-        if (r.get('review_status') != 'supported' or r.get('strength') not in {'direct', 'strong-supporting'}
+        if (not supported_crosswalk(r)
                 or r.get('class_id') not in class_ids or r.get('requirement_id') not in known_ids):
             continue
         candidate = candidates.setdefault(r['requirement_id'], {
@@ -46,7 +43,7 @@ def main():
     known_ids = {r['requirement_id'] for r in requirements}
     print(json.dumps({'incident_id': record['id'], 'clause_index': args.clause_index,
                       'authority': 'disposable-candidates-only',
-                      'candidates': resolve_clause(clauses[args.clause_index], relationships, known_ids)}, indent=2))
+                      'candidates': resolve_clause(clauses[args.clause_index], relationships, known_ids, record)}, indent=2))
 
 
 if __name__ == '__main__':

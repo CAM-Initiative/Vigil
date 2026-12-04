@@ -5,6 +5,40 @@ import re
 import unicodedata
 
 
+ELIGIBLE_ROLES = frozenset({'failure-occurrence', 'successful-invariant', 'ambiguous-boundary'})
+
+
+def admitted_class_roles(record: dict) -> set[tuple[str, str]]:
+    taxonomy = record.get('taxonomy_classification')
+    if not isinstance(taxonomy, dict):
+        return set()
+    secondary = taxonomy.get('secondary_classifications')
+    mappings = [taxonomy.get('primary_classification')] + (secondary if isinstance(secondary, list) else [])
+    return {(m['class_id'], m['classification_role']) for m in mappings
+            if isinstance(m, dict) and isinstance(m.get('class_id'), str)
+            and re.fullmatch(r'VIGIL-FC-\d{6}', m['class_id'])
+            and isinstance(m.get('classification_role'), str)
+            and m['classification_role'] in ELIGIBLE_ROLES}
+
+
+def eligible_clause_class_ids(clause: dict, admitted: set[tuple[str, str]]) -> set[str]:
+    """Admitted relationships survive unrelated unresolved candidates on the same episode."""
+    if not isinstance(clause, dict) or clause.get('adjudication_status') not in ('mapped', 'unresolved'):
+        return set()
+    relationships = clause.get('taxonomy_relationships')
+    if not isinstance(relationships, list):
+        return set()
+    return {r['class_id'] for r in relationships
+            if isinstance(r, dict) and r.get('canonical_taxonomy_mapping') is True
+            and isinstance(r.get('class_id'), str) and isinstance(r.get('relationship'), str)
+            and (r['class_id'], r['relationship']) in admitted}
+
+
+def supported_crosswalk(relationship: dict) -> bool:
+    return (relationship.get('review_status') == 'supported'
+            and relationship.get('strength') in ('direct', 'strong-supporting'))
+
+
 def assessment_errors(record: dict, known_ids: set[str] | None, relationships: list[dict]) -> list[str]:
     assessments = record.get('external_requirement_assessments', [])
     if not isinstance(assessments, list):
@@ -14,7 +48,8 @@ def assessment_errors(record: dict, known_ids: set[str] | None, relationships: l
     required = {'requirement_id', 'alignment_result', 'assessment_basis', 'assessed_on', 'source_record_refs'}
     allowed = required | {'derived_from_class_ids', 'source_clause_indices', 'source_episode_refs', 'identification_basis'}
     supported = {(r.get('class_id'), r.get('requirement_id')) for r in relationships
-                 if r.get('review_status') == 'supported' and r.get('strength') in {'direct', 'strong-supporting'}}
+                 if supported_crosswalk(r)}
+    admitted = admitted_class_roles(record)
     errors = []
     seen = set()
     for i, a in enumerate(assessments):
@@ -78,9 +113,9 @@ def assessment_errors(record: dict, known_ids: set[str] | None, relationships: l
                     errors.append(f'{label}.source_clause_indices do not resolve')
                 elif set(episode_refs) != {clauses[index].get('episode_id') for index in indices}:
                     errors.append(f'{label}.source_episode_refs disagree with source_clause_indices')
-        if not isinstance(ids, list) or any(not isinstance(c, str) or re.fullmatch(r'VIGIL-FC-\d{6}', c) is None for c in ids):
-            errors.append(f'{label}.derived_from_class_ids must contain canonical Fidelity Class IDs')
-        elif ids:
+        if not isinstance(ids, list) or not ids or any(not isinstance(c, str) or re.fullmatch(r'VIGIL-FC-\d{6}', c) is None for c in ids):
+            errors.append(f'{label}.derived_from_class_ids must contain non-empty canonical Fidelity Class IDs')
+        else:
             if len(ids) != len(set(ids)):
                 errors.append(f'{label}.derived_from_class_ids contains duplicates')
             if migrated and episode_refs is None:
@@ -94,13 +129,10 @@ def assessment_errors(record: dict, known_ids: set[str] | None, relationships: l
             else:
                 selected = ([clauses[index] for index in indices] if valid_indices
                             else [episodes[eid][1] for eid in episode_refs])
-                mapped = {r.get('class_id') for clause in selected for r in clause.get('taxonomy_relationships', [])
-                          if isinstance(r, dict) and r.get('canonical_taxonomy_mapping') is True}
+                mapped = set().union(*(eligible_clause_class_ids(clause, admitted) for clause in selected))
                 for cid in ids:
                     if cid not in mapped or (cid, req) not in supported:
                         errors.append(f'{label}.derived_from_class_ids lacks a supported clause-scoped relationship: {cid}')
-        elif not isinstance(a.get('identification_basis'), str) or not a['identification_basis'].strip():
-            errors.append(f'{label}.identification_basis is required for independent identification')
     # Compare complete authored explanations only. Shared factual sentences and
     # evidence quotations elsewhere in the record are outside this check.
     bases = {}

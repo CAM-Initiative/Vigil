@@ -319,7 +319,7 @@
       ],
       "harm_impact_methodology_version_rule": "VIGIL-HIM 1.1.0 is current and requires twelve domain rows, inline quantitative criteria, an exclusive assessment_pathway and versioned 1.1.0 threshold IDs. The 1.0.1 and 1.0.0 versions remain supported solely for existing individually unreviewed historical records: validate their eleven original dimension IDs and their own versioned derivation rule and threshold IDs. New or substantively reassessed records use 1.1.0; never mechanically relabel or reband historical assessments.",
       "external_requirement_assessment_rule": "External requirements and taxonomy share Aligned, Not aligned and Boundary semantics. Assess each relevant external requirement independently from occurrence evidence. Clause-scoped reviewed relationships or independent identification can identify candidates; candidate relevance and alignment are separate decisions. Normative force remains canonical requirement metadata. Evidence references resolve in source_records.",
-      "external_requirement_assessment_reference_rule": "Optional derived_from_class_ids identify supported reviewed FC/EXTREQ relationships on the recorded source_clause_indices or, for migrated records, source_episode_refs. No exhaustive contributor list is required. Independent identification uses identification_basis without requiring an FC mapping.",
+      "external_requirement_assessment_reference_rule": "Mandatory nonempty derived_from_class_ids identify admitted Incident-level and matching episode-level class/role relationships with a supported direct or strong-supporting FC/EXTREQ crosswalk. Use source_episode_refs for migrated records or valid legacy source_clause_indices. No exhaustive contributor list is required. identification_basis is optional candidate-discovery provenance only.",
       "source_episode_reference_rule": "Optional incident-local E001-style episode_id and source_record_refs on every clause, when adopted by an Incident, provide stable episode identity and source provenance. Migrated derived EXTREQ assessments require source_episode_refs, optionally alongside legacy source_clause_indices; where both are given they must identify the same episodes. Historical Incidents without episode IDs remain valid. This rule is referential only and does not certify semantic event distinctness, chronology or source exhaustiveness.",
       "external_requirement_assessment_alignment_values": [
         "aligned",
@@ -521,7 +521,12 @@
         "alignment_result",
         "assessment_basis",
         "assessed_on",
-        "source_record_refs"
+        "source_record_refs",
+        "derived_from_class_ids"
+      ],
+      "anyOf": [
+        {"required": ["source_episode_refs"]},
+        {"required": ["source_clause_indices"]}
       ],
       "properties": {
         "requirement_id": {
@@ -530,6 +535,7 @@
         },
         "derived_from_class_ids": {
           "type": "array",
+          "minItems": 1,
           "uniqueItems": true,
           "items": {
             "type": "string",
