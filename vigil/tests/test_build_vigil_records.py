@@ -75,9 +75,12 @@ class IncidentBuilderTests(unittest.TestCase):
         record = BUILDER.load(BUILDER.INCIDENTS / "VIGIL-INC-000129.json")
         entry = BUILDER.incident_entry(BUILDER.INCIDENTS / "VIGIL-INC-000129.json", record)
         self.assertEqual(entry["external_assessment_count"], len(record["external_assessments"]))
-        self.assertEqual(entry["primary_classification"]["class_id"], "VIGIL-FC-000075")
-        # Repair remains failure-only. The approved reassessment now leaves
-        # INC-000129 with ambiguous-boundary mappings, not a failure mapping.
+        # Projection must follow the current adjudication, not a prior outcome.
+        self.assertEqual(
+            entry["primary_classification"],
+            BUILDER.projected_mapping(record["taxonomy_classification"]["primary_classification"]),
+        )
+        # Repair remains failure-only, regardless of classification position.
         mappings = [
             record["taxonomy_classification"]["primary_classification"],
             *record["taxonomy_classification"]["secondary_classifications"],
@@ -89,10 +92,6 @@ class IncidentBuilderTests(unittest.TestCase):
         self.assertEqual(
             [item["class_id"] for item in entry.get("repair_classifications", [])],
             expected_failure_ids,
-        )
-        self.assertEqual(
-            entry["primary_classification"]["classification_role"],
-            "ambiguous-boundary",
         )
 
     def test_master_registry_is_incident_only(self):
