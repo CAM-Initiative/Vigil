@@ -1,0 +1,36 @@
+name: IEEE 7003 one-time projection rebuild
+on:
+  push:
+    branches:
+      - work/ieee-7003-external-requirements-20261203
+    paths:
+      - ".github/workflows/ieee7003-one-time-rebuild.yml"
+permissions:
+  contents: write
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/work/ieee-7003-external-requirements-20261203'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: work/ieee-7003-external-requirements-20261203
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.x"
+      - run: python -m pip install "jsonschema>=4.18,<5"
+      - name: Rebuild and validate generated projections
+        run: |
+          python vigil/scripts/manage-external-sources.py build
+          python vigil/scripts/manage-external-sources.py validate --check-generated
+          python vigil/scripts/manage-external-requirements.py build
+          python vigil/scripts/manage-external-requirements.py validate --check-generated
+      - name: Commit only allowlisted generated projections
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add vigil/external_governance/sources/source-review-queue.json vigil/external_governance/sources/SOURCE-CATALOGUE.md vigil/external_governance/requirements/requirements.json vigil/external_governance/requirements/requirements-index.json vigil/external_governance/requirements/completeness-report.json vigil/external_governance/requirements/source-coverage-manifests.json vigil/external_governance/requirements/EXTERNAL-AI-GOVERNANCE-REQUIREMENTS.md vigil/external_governance/requirements/SOURCE-ACCESS-LIMITATIONS.md vigil/external_governance/requirements/BLOCKED-SOURCE-PRIORITIES.md vigil/external_governance/requirements/derivative-crosswalk-index.json vigil/external_governance/requirements/DERIVATIVE-CROSSWALKS.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Rebuild IEEE 7003 external governance projections"
+            git push origin HEAD:work/ieee-7003-external-requirements-20261203
+          fi
