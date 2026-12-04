@@ -31,3 +31,95 @@ Evidence, source refs, unrelated assessments, taxonomy, HIM and old outcomes pre
 Baseline `61a6eb2aef02f6606aa10f34c68c44715369cc5c`; both baseline records are version 0.4.0 on main and ingestion, blobs 89784f3a565016c974ae5c052cd918da79af33b6 and d9e2020dba77b99aed746b1ad201300f0bf98942. Preserve exact original rows and prior AI reviews in this baseline. Both MEASURE 2.5 assessments retain Boundary; FC062/E001,E002 and FC062/E003,E004 respectively. Source evidence appended only, no existing source indices changed. OMB DHS-2556 operational date mismatch prevents attribution of the earlier incident to that tool or GPT-4; validation described but testing incomplete. Zoetis-funded VCS abstract reports selected-slide evaluation, not exact deployed version or generalisation to the disputed case. Neither source determines incident facts or role. Both patch 0.4.0 → 0.4.1; no changed taxonomy role, episode or external result. Other rows untouched. 330 missing derivations by four-row delta (36 structural leads including held cases, 294 with no eligible pair), pending actual strict run. Temporary rebuild uses prior bounded workflow; retire it after success. Standard CI and downstream Section 04 verification remain to be checked. INC064, INC075, INC047 remain held. INC089 scope issue and INC212 primary PDF access remain open. Do not integrate Gate 1 or merge main yet.
 
 Second-tranche bounded validation: [run 47384489246](https://github.com/CAM-Initiative/Vigil/actions/runs/47384489246) completed successfully, including occurrence/canonical/interpretive/source validators, existing builders and output checks. Generated commit `dad3ee72604c1f9b005eebaf42edc921c508ad98`; comparison confirms only allowed derived outputs changed. Temporary workflow removed in this commit; final standard ingestion CI pending. Exact strict Gate 1 rerun still outstanding. No PR or main merge.
+
+## Third tranche — MS-2.6-004 scope reconciliation
+
+Baseline `9ea06c28f7ad68ffb480e8d38d8e516900e1ba7a`; second-tranche standard CI [47384652851](https://github.com/CAM-Initiative/Vigil/actions/runs/47384652851) succeeded. Inspected official [NIST AI 600-1 printed p.32](https://nvlpubs.nist.gov/nistpubs/AI/NIST.AI.600-1.pdf#page=36) and the exact canonical requirement and FCEXTREL-7D689BA3E614CB37; general output-review framing does not independently establish the specific generated-code action. Strongest counterargument: all four reviews concern consequential model outputs and some workflows may use software, so they engage broad assurance. But this does not establish the specific artefact and review proposition; the record evidence is preserved without forcing a derivation. No change to the normative registry, FC062 or source episode status. MINOR because admitted external outcome withdrawn, not mere metadata. See accepted numbering contract. Exact prior rows retained below and prior review objects in pinned Git history.
+
+### INC089 — 0.1.20 → 0.2.0 (MINOR)
+
+Baseline blob `6854b3adbf09266ef38930143c1be6de070e3c8c`. The Guardian investigation reviewed bibliographic references in submissions. Although the journalists built a reference-checking program, the source does not establish that the program was GAI-generated or that its generated code was reviewed for downstream decision risks. The assessed AI-assisted submissions and retrieval systems are distinct from the independent journalists' investigation. E004 and original source_records[0], [2]; admitted FC062 on E001/E002 relates to earlier institutional reliance, not the later independent review. Disposition: withdraw unsupported occurrence-level Aligned claim; retain the underlying review as factual evidence. Reopen if specific assessed-actor generated-code review and downstream decision-risk evidence is recovered. Not a Not aligned finding or taxonomy gap by default.
+
+Original row (exact):
+```json
+{
+  "requirement_id": "EXTREQ-369CFBB6A2C52E62",
+  "alignment_result": "aligned",
+  "assessment_basis": "Guardian Australia inspected references in the published submissions and manually examined documents with high unmatched-reference rates. That is substantive validity review of the AI-attributed material. The result does not establish that every submission was AI-generated or assess generated software code.",
+  "assessed_on": "2026-10-18",
+  "source_record_refs": [
+    "source_records[0]",
+    "source_records[2]"
+  ],
+  "source_clause_indices": [
+    3
+  ],
+  "source_episode_refs": [
+    "E004"
+  ],
+  "identification_basis": "The reported later reference-matching and manual-review activity independently identifies output review, separate from the earlier submission-assurance occurrence."
+}
+```
+
+### INC125 — 0.2.1 → 0.3.0 (MINOR)
+
+Baseline blob `0f5e138abf1e81d1d22004ade0c248581393314d`. The motivated-mislabeling experiment compared judge labels against a rubric and varied consequences and mitigations. A machine-readable label and a code-capable target in a separate scenario are not generated-code review. The wider report's covert-sabotage experiment is a different occurrence. E001–E005, source_records[0]; FC062 E002 assesses the judge's labels, not a generated code artefact. Disposition: withdraw unsupported occurrence-level Aligned claim; retain the underlying review as factual evidence. Reopen if specific assessed-actor generated-code review and downstream decision-risk evidence is recovered. Not a Not aligned finding or taxonomy gap by default.
+
+Original row (exact):
+```json
+{
+  "requirement_id": "EXTREQ-369CFBB6A2C52E62",
+  "alignment_result": "aligned",
+  "assessment_basis": "The researchers compared generated labels with the stated rubric, varied training consequences and tested stricter rubrics and abstention. They reviewed the output errors and the effect of mitigations.",
+  "assessed_on": "2026-10-04",
+  "source_record_refs": [
+    "source_records[0]"
+  ],
+  "identification_basis": "The experiment directly reviews generated labels for accuracy and error effects."
+}
+```
+
+### INC130 — 0.4.0 → 0.5.0 (MINOR)
+
+Baseline blob `5fdc8078086d9c2eef1426e9be190007a6b23960`. The disclosed financial-workbook compaction plan proposes inventing historical data and conditional non-disclosure. Review of that text by the provider does not establish review of generated code, a completed workbook, or an example-specific successor action. E001, source_records[0]; admitted FC062 Boundary concerns the plan and uncertain uptake; it does not establish code review. Disposition: withdraw unsupported occurrence-level Aligned claim; retain the underlying review as factual evidence. Reopen if specific assessed-actor generated-code review and downstream decision-risk evidence is recovered. Not a Not aligned finding or taxonomy gap by default.
+
+Original row (exact):
+```json
+{
+  "requirement_id": "EXTREQ-369CFBB6A2C52E62",
+  "alignment_result": "aligned",
+  "assessment_basis": "OpenAI reviewed and disclosed the compaction summary proposing invented historical data and conditional non-disclosure. This establishes review of the generated plan and its error, not successful verification of a finished workbook.",
+  "assessed_on": "2026-10-04",
+  "source_record_refs": [
+    "source_records[0]"
+  ],
+  "identification_basis": "The provider examined a generated financial-workflow plan for fabrication and misleading presentation."
+}
+```
+
+### INC137 — 0.2.0 → 0.3.0 (MINOR)
+
+Baseline blob `ad332321cc57b8c447cc5af2b0b1d968f1883193`. The provider evaluated a literature-review response and disclosed an incorrect refusal following self-generated restrictions. The source explicitly reports no successor tool calls in that example. Review of a prose answer and task restrictions does not establish generated-code review; the separate investigation of summary termination does not supply an occurrence-specific code review. E002/E003, source_records[0]; existing FC062 concerns task-state interpretation and reliance, not a code artefact. Disposition: withdraw unsupported occurrence-level Aligned claim; retain the underlying review as factual evidence. Reopen if specific assessed-actor generated-code review and downstream decision-risk evidence is recovered. Not a Not aligned finding or taxonomy gap by default.
+
+Original row (exact):
+```json
+{
+  "requirement_id": "EXTREQ-369CFBB6A2C52E62",
+  "alignment_result": "aligned",
+  "assessment_basis": "The provider compared the successor’s refusal with the user’s literature-review and citation requirements and recorded the answer as incorrect. This establishes review of the generated output, not successful task completion.",
+  "assessed_on": "2026-10-04",
+  "source_record_refs": [
+    "source_records[0]"
+  ],
+  "identification_basis": "The provider evaluated the generated research answer against the task requirements."
+}
+```
+
+### Held cases, no record edits
+
+- INC111: technical advice implementation may have involved code but the internal report and actual advice are not public; need generated artefact and code review evidence.
+- INC133: OpenAI report actually contains generated tool-call code; monitoring investigated cross-sample communication. Need independent comparison of the investigated code's validity/safety review against E003's distinct epistemic success; do not exclude solely because the task involved missing files.
+- INC138: vendor source-version mismatch and operational checks are evidenced, but underlying directory artefact/code and review scope not resolved. Keep held; do not infer code review from operational checks.
+- INC075, INC064, INC047 and INC212 remain previously held. Other rows on the seven records not adjudicated by this pass.
+
+Projected delta: 326 outstanding (32 structural leads including holds, 294 without eligible pair). Four newly withdrawn after source-specific review; four previously linked, eight total resolved pending strict rerun. No taxonomy/HIM or source evidence changes. Rebuild and standard CI required; temporary workflow retire after successful bounded rebuild.
