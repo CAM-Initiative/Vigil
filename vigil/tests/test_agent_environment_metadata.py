@@ -27,6 +27,8 @@ class AgentEnvironmentMetadataTests(unittest.TestCase):
 
     def errors(self, mutate):
         record = copy.deepcopy(self.fixture)
+        # Environment rule fixtures do not adjudicate optional external requirements.
+        record.pop("external_requirement_assessments", None)
         mutate(record)
         errors, _ = VALIDATOR.validate_record(Path(record["id"] + ".json"), record)
         return errors

@@ -37,6 +37,9 @@ jobs:
       - name: Full permanent test discovery
         if: always()
         run: python -m unittest discover -s vigil/tests -p 'test_*.py'
-      - name: Verify no tracked changes
+      - name: Reapply existing deterministic publication eligibility filter after discovery
+        if: always()
+        run: python vigil/taxonomy/filter_publication_case_examples.py
+      - name: Verify no tracked changes after normal publication filter
         if: always()
         run: git diff --exit-code

@@ -20,6 +20,9 @@ class ValidateIncidentCorpusTests(unittest.TestCase):
         cls.fixture = json.loads(
             (VIGIL / "records" / "incidents" / "VIGIL-INC-000001.json").read_text(encoding="utf-8")
         )
+        # Mutation tests must start from valid unrelated fields; the corpus test
+        # below still validates all real external requirement assessments.
+        cls.fixture.pop("external_requirement_assessments", None)
 
     def validate_mutation(self, mutate):
         record = copy.deepcopy(self.fixture)
