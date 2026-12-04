@@ -123,3 +123,5 @@ Original row (exact):
 - INC075, INC064, INC047 and INC212 remain previously held. Other rows on the seven records not adjudicated by this pass.
 
 Projected delta: 326 outstanding (32 structural leads including holds, 294 without eligible pair). Four newly withdrawn after source-specific review; four previously linked, eight total resolved pending strict rerun. No taxonomy/HIM or source evidence changes. Rebuild and standard CI required; temporary workflow retire after successful bounded rebuild.
+
+Third-tranche bounded validation: [run 47388174124](https://github.com/CAM-Initiative/Vigil/actions/runs/47388174124) completed successfully. Generated-only commit `e93177469d6ed50f37f991f01880f68af4ca2bd1` verified against allowed builder outputs. Temporary workflow retired in this commit. Final standard ingestion CI pending; strict Gate 1 corpus validation not yet rerun. No PR or main merge.
