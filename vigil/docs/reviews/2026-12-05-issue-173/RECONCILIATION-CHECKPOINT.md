@@ -380,3 +380,19 @@ Baseline 617e8e8; eighth-tranche standard push CI completed successfully. Read a
 | 175 | Boundary | E002 probes; platform policy decision trace unavailable. |
 
 Six adverse scope outcomes warrant preservation and targeted architecture/crosswalk review, not automatic inference of SDOS enforcement-point failure. Four boundaries remain evidence holds; INC094 also has explicit actor/scope concern. Check version applicability and voluntary comparison versus actual adoption before any final external disposition. Existing FCs unchanged. Ten of 92 screened at canonical-record level, 82 not yet screened in this tranche series. 29 resolved overall, 305 outstanding unchanged. No strict Gate 1 rerun, live OECD reference repair, downstream checks or merge. Only this checkpoint changed.
+
+## Tenth tranche — NIST MANAGE 2.4 eight-row canonical evidence screen
+Baseline 3548904; ninth-tranche standard push CI passed. Exact NIST AI RMF 1.0 requirement EXTREQ-F1F3A6472A08E764 and all eight canonical records read. Requirement includes providing and applying supersession/disengagement/deactivation mechanisms with assigned and understood responsibilities. Voluntary contextual comparison, not certification. Eligible FC083 absent on these Incidents. Six Aligned, one Not aligned, one Boundary. No fresh primary incident-source verification.
+
+| INC | Existing outcome | Episode-specific review routing |
+| --- | --- | --- |
+| 029 | Boundary | E001–E003 allegations and distress do not establish contemporary disengagement inventory, assigned responsibilities or exercised mechanism. E005 later safeguards do not resolve earlier evidence gap. Preserve Boundary. |
+| 098 | Aligned | E003 actual temporary people-image generation pause. Preserve responsible provider action; FC038 explicitly rejected, no automatic re-admission. Verify assigned responsibilities and exact mechanism. |
+| 112 | Not aligned | E002 repeated abort attempts blocked by harness misconfiguration, admitted FC038 failure. Strongest targeted crosswalk review lead: activation versus effect, and whether an FC038 relationship to MANAGE 2.4 is justified independently of this case. No new pair or FC083 inference. |
+| 117 | Aligned | E004 operator rerouted forensic workflow to self-hosted alternative. Preserve supersession evidence; distinguish substitution from activation of a pre-existing control. FC038 rejected, FC041 not established. |
+| 148 | Aligned | E004 announced pilot termination and reported future deadline; actual completion not established by announcement. Verify implementation and responsibilities before confirming full alignment. |
+| 149 | Aligned | E005 provider disabled affected component. Preserve affirmative response, investigate mechanism and responsibility evidence. |
+| 176 | Aligned | E008 temporary model removal and later restoration; preserve independent remediation, not cancellation of earlier failures. |
+| 177 | Aligned | E004 failed automatic stop (FC038 failure) and later manual termination; E006 wider pause. Preserve manual response and failed automatic activation separately. Do not derive positive external result from the negative FC038 occurrence merely to clear validator. |
+
+Research priority: FC038/MANAGE 2.4 exact relationship review (INC112 positive relevance test; INC177 mixed-stage negative control for polarity transfer); distinguish ordinary organisational withdrawal/substitution from activated technical control effect. No class or crosswalk proposal approved by this screen. Six positive rows preserved; INC148 announcement-versus-completion evidence gap specifically flagged. All eight remain unresolved for strict derivation. Cumulative 18/92 screened, 74 remaining; 29 resolved overall, 305 outstanding. Only checkpoint changed; strict Gate 1, live OECD reference repair and downstream checks outstanding. No merge.
