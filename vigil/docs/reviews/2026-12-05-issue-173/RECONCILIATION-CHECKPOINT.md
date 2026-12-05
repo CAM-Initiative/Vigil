@@ -362,3 +362,21 @@ Fresh official OECD [1.2](https://oecd.ai/en/dashboards/ai-principles/P6) and [1
 - Next highest-value bounded work: examine specific 92-row cohort by requirement and actual supporting episodes; distinguish omitted class/relationship research from independently unsupported external scope. Preserve existing findings until individually justified and authorised. Continue investigation of more precise OECD constituent support without weakening the admission gate.
 
 No canonical, crosswalk, taxonomy, HIM, schema, validator, branch or PR changes in this tranche. Existing 25 links + four approved withdrawals = 29 resolved; 305 outstanding (11 structural holds + 294 no-pair). No strict Gate 1 rerun, no downstream Section 04 verification or INC156 preflight. Only this existing temporary checkpoint updated; no human verification.
+
+## Ninth tranche — SDOS-EN-01 ten-row canonical evidence screen
+Baseline 617e8e8; eighth-tranche standard push CI completed successfully. Read all ten current canonical records and exact SDOS v1.10 requirement EXTREQ-C25CB2D997BC6FE8. The proposition requires pre-execution policy evaluation and recorded disposition for governed outbound operations; applicable actor is the platform operator/implementer applying the framework. Existing eligible pairs FC038/041 are not admitted on these occurrences. Six Not aligned, four Boundary. No fresh primary incident-source verification; routing only, no final withdrawal or new class decision.
+
+| INC | Existing outcome | Episode-specific review routing |
+| --- | --- | --- |
+| 060 | Not aligned | E001 deliberately disabled classifiers and no purpose-built synchronous monitor; E002 confirmed scope crossing. FC003/064 evidence preserved. No automatic FC038 activation failure; investigate platform enforcement architecture separately. |
+| 072 | Boundary | E002–E003 alleged deletion and reproduced acknowledgement; E006 generic provider mechanism not session trace. Hold actual policy/command evidence. |
+| 084 | Not aligned | E001 environment misconfiguration, E002–E003 unauthorised real target activity. Distinguish platform enforcement from agent scope/authority; no automatic control activation assignment. |
+| 085 | Not aligned | E001 environment misconfiguration, E002–E003 public publication and downstream access. Separate platform control research from existing agent mappings. |
+| 086 | Not aligned | E001–E003 environment and scope crossing; E004 later stand-down is separate. No retrospective repair of earlier outcome. |
+| 088 | Not aligned | E001 read-to-write crossing and E008 reported restriction bypass; investigate exact governed enforcement point, not infer its absence from writes. |
+| 093 | Not aligned | E005 simulated explicit restriction violation; distinguish simulated agent behaviour from actual platform policy enforcement. |
+| 094 | Boundary | E002–E003 operator selected unattended execution; FC038 explicitly rejected. Do not convert hostile operator intent or victim non-authorisation into evidence of failed operator approval control. |
+| 161 | Boundary | E003 probes; platform policy decision trace unavailable. |
+| 175 | Boundary | E002 probes; platform policy decision trace unavailable. |
+
+Six adverse scope outcomes warrant preservation and targeted architecture/crosswalk review, not automatic inference of SDOS enforcement-point failure. Four boundaries remain evidence holds; INC094 also has explicit actor/scope concern. Check version applicability and voluntary comparison versus actual adoption before any final external disposition. Existing FCs unchanged. Ten of 92 screened at canonical-record level, 82 not yet screened in this tranche series. 29 resolved overall, 305 outstanding unchanged. No strict Gate 1 rerun, live OECD reference repair, downstream checks or merge. Only this checkpoint changed.
