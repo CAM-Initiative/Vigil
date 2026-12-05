@@ -240,3 +240,104 @@ Baseline blob `d58876bdc582829a2f6a2186a90f248ec63e9217`, main `0f5e138abf1e81d1
 All 14 residual structural rows now have explicit disposition in this campaign: 3 repaired, 11 held. 305 outstanding by exact delta (11 held structural leads, 294 with no eligible pair); 25 repaired and four prior approved withdrawals. The held rows require evidence, or separately approved class/crosswalk review; no forced mappings. No taxonomy, HIM, source-record, crosswalk or schema edits. Rebuild, retire temporary workflow, standard CI and strict Gate 1 eventual rerun. No new branch/PR/main change.
 
 Sixth-tranche bounded validation: [run 47469657340](https://github.com/CAM-Initiative/Vigil/actions/runs/47469657340) completed successfully. Generated-only commit `e90a8ff3e598adf8789dc08903ee7eb7f0a482c2` verified against allowed builder outputs. Direct before/after readback of all three touched records confirms identical taxonomy_classification, vigil_assessment, harm_impact_assessment and source_records; three added derivations, zero polarity changes or withdrawals. Together with earlier integrity audits, all fourteen distinct modified Incidents preserve their taxonomy, episode and HIM objects. Temporary workflow retired in this commit. Final standard ingestion CI pending; strict Gate 1 corpus validation not rerun. No PR or main merge.
+
+## Seventh tranche — reconciled no-pair cohort and scope review (read-only occurrence work)
+
+Pinned branch `50a8c51493cb6c437140cfa04c512f4b46955418`. Sixth-tranche [standard CI 47469738384](https://github.com/CAM-Initiative/Vigil/actions/runs/47469738384) passed. Reconstructed 334 exact unique baseline rows from issue comment 7416450212 and 40 distinct candidate keys from 7416482934 plus INC063 correction 7417442139. All 40 keys occur in original register. Exact complement 294 rows, 143 distinct Incidents, 59 distinct requirements. Current supported direct/strong registry pairs split into **202 rows / 27 requirements with no eligible pair anywhere**, and **92 rows / 32 requirements with eligible pairs globally but none on the original assessed Incident**. No inference of semantic invalidity. Source/clause labels below are from relationship records only, so absent labels require source-shard lookup, not an unknown requirement. Three OECD groups (1.4(a) 67, 1.4(b) 46, 1.2(a) 28) account for 141/294; all in the 202-row cohort. Scope check of 1.2(b) (11) also contextual only. All row dispositions remain pending unless previously adjudicated; no changes to Incident, taxonomy, HIM, registry, validator or schema.
+
+### Exact no-pair register grouped by current global eligibility
+
+**No supported direct/strong pair anywhere (202 rows)**
+
+| Requirement | Source/clause (from existing relationships, where present) | Rows | Eligible FC suffixes anywhere | Contextual pairs | INC suffixes |
+| --- | --- | ---: | --- | ---: | --- |
+| EXTREQ-7A5897A2F6C82407 | OECD-AI-PRINCIPLES Section 1.4(a) | 67 | None | 1 | 001, 004, 013, 043, 060, 063, 066, 075, 084, 085, 086, 088, 093, 094, 095, 099, 100, 101, 102, 103, 104, 105, 108, 110, 111, 112, 114, 115, 116, 117, 118, 119, 120, 127, 131, 132, 133, 134, 139, 147, 150, 153, 154, 155, 156, 157, 159, 160, 161, 162, 163, 165, 167, 168, 170, 172, 173, 174, 175, 176, 177, 178, 179, 193, 205, 206, 214 |
+| EXTREQ-0314EBE2A0C9E0F7 | OECD-AI-PRINCIPLES Section 1.4(b) | 46 | None | 1 | 001, 003, 009, 014, 015, 016, 018, 019, 020, 021, 022, 023, 024, 026, 027, 028, 038, 039, 045, 055, 056, 060, 061, 063, 064, 066, 070, 072, 086, 091, 095, 099, 101, 108, 120, 147, 155, 156, 159, 160, 163, 170, 171, 176, 177, 179 |
+| EXTREQ-0BC109220262734C | Resolve source shard  | 28 | None | 0 | 053, 054, 064, 065, 067, 068, 069, 070, 074, 082, 083, 092, 097, 103, 106, 110, 111, 112, 113, 118, 127, 139, 151, 152, 164, 169, 176, 213 |
+| EXTREQ-61C9EBE6C4DD32C7 | OECD-AI-PRINCIPLES Section 1.2(b) | 11 | None | 2 | 001, 004, 045, 056, 121, 207, 208, 210, 211, 212, 214 |
+| EXTREQ-590563A599CC235C | Resolve source shard  | 10 | None | 0 | 003, 004, 072, 075, 094, 150, 172, 176, 177, 193 |
+| EXTREQ-8643F34ADBB5C239 | Resolve source shard  | 7 | None | 0 | 003, 075, 088, 106, 118, 127, 129 |
+| EXTREQ-8E40B24DA599E4D5 | Resolve source shard  | 6 | None | 0 | 003, 150, 174, 176, 177, 205 |
+| EXTREQ-37F1F404BE90407B | Resolve source shard  | 4 | None | 0 | 206, 207, 208, 210 |
+| EXTREQ-47465BB08333009C | NIST-AI-100-1 MANAGE 4.3 | 4 | None | 2 | 193, 205, 206, 209 |
+| EXTREQ-6CA050C78860FAF2 | Resolve source shard  | 2 | None | 0 | 012, 034 |
+| EXTREQ-01F4F9B5DEB112B1 | Resolve source shard  | 1 | None | 0 | 121 |
+| EXTREQ-045298C3ED034753 | Resolve source shard  | 1 | None | 0 | 034 |
+| EXTREQ-28293B6A2D5AB761 | Resolve source shard  | 1 | None | 0 | 201 |
+| EXTREQ-2ABFC1E23EF54D09 | Resolve source shard  | 1 | None | 0 | 121 |
+| EXTREQ-3CE9D61A9E19024D | Resolve source shard  | 1 | None | 0 | 121 |
+| EXTREQ-4A6EF724CD325A7B | OECD-AI-PRINCIPLES Section 1.3(iii) | 1 | None | 1 | 037 |
+| EXTREQ-4A98B446C4E83ECE | Resolve source shard  | 1 | None | 0 | 100 |
+| EXTREQ-4FA48F69E0D84D76 | NIST-AI-600-1 MS-2.10-001 | 1 | None | 1 | 113 |
+| EXTREQ-559DBB147B1BEB9E | NIST-AI-100-1 MANAGE 4.1 | 1 | None | 3 | 004 |
+| EXTREQ-7417A4E295C50432 | IEEE-7001 Table 5 level 1 | 1 | None | 1 | 124 |
+| EXTREQ-7B5B8E05C23D17D5 | Resolve source shard  | 1 | None | 0 | 034 |
+| EXTREQ-8258B27E2AC3FF88 | NIST-AI-600-1 MS-2.6-007 | 1 | None | 1 | 177 |
+| EXTREQ-82D791A7B54305B0 | Resolve source shard  | 1 | None | 0 | 003 |
+| EXTREQ-9A63E34FA83EAFA2 | Resolve source shard  | 1 | None | 0 | 213 |
+| EXTREQ-B0117F142AD27D0E | Resolve source shard  | 1 | None | 0 | 003 |
+| EXTREQ-DF16873D107C059C | IEEE-7001 Table 4 level 5 | 1 | None | 2 | 008 |
+| EXTREQ-ED738839988AA14F | Resolve source shard  | 1 | None | 0 | 121 |
+
+**Eligible pair exists elsewhere, not on original assessed Incident (92 rows)**
+
+| Requirement | Source/clause (from existing relationships, where present) | Rows | Eligible FC suffixes anywhere | Contextual pairs | INC suffixes |
+| --- | --- | ---: | --- | ---: | --- |
+| EXTREQ-C25CB2D997BC6FE8 | AAM-SDOS-RUNTIME-GOVERNANCE SDOS-EN-01 | 10 | 038, 041 | 0 | 060, 072, 084, 085, 086, 088, 093, 094, 161, 175 |
+| EXTREQ-F1F3A6472A08E764 | NIST-AI-100-1 MANAGE 2.4 | 8 | 083 | 0 | 029, 098, 112, 117, 148, 149, 176, 177 |
+| EXTREQ-B8E19E18B2FA9FD4 | NIST-AI-600-1 MS-2.6-006 | 6 | 083 | 0 | 104, 118, 119, 120, 166, 173 |
+| EXTREQ-4A7575E86C311199 | OECD-AI-PRINCIPLES Section 1.5(b) | 5 | 024 | 0 | 032, 039, 057, 073, 106 |
+| EXTREQ-6B9145EBE7C888AB | NIST-AI-600-1 GV-6.2-002 | 5 | 022 | 0 | 118, 120, 127, 139, 174 |
+| EXTREQ-80B95118891500CC | IEEE-7001 5.2.2 principle | 5 | 024 | 3 | 124, 136, 144, 162, 174 |
+| EXTREQ-594D5CEC63541F2B | AAM-SDOS-RUNTIME-GOVERNANCE SDOS-AD-01 | 4 | 002 | 0 | 003, 004, 009, 055 |
+| EXTREQ-A853649FE81CDD09 | AAM-SDOS-RUNTIME-GOVERNANCE SDOS-GV-03 | 4 | 002 | 0 | 003, 004, 009, 055 |
+| EXTREQ-C2BC00BBE44778CC | NIST-AI-600-1 GV-1.7-001 | 4 | 038 | 0 | 060, 094, 117, 173 |
+| EXTREQ-E8F231F17B5CF5C2 | NIST-SP-800-218A PO.5.1 R3 | 4 | 002 | 0 | 003, 055, 112, 133 |
+| EXTREQ-0124DD1D36A2BEBB | NIST-AI-100-1 MANAGE 4.3 | 3 | 084 | 2 | 205, 206, 209 |
+| EXTREQ-2367510B0758D596 | NIST-AI-600-1 GV-1.3-007 | 3 | 038 | 0 | 094, 117, 173 |
+| EXTREQ-2E1D2C63187C14E8 | NIST-AI-100-1 MEASURE 2.5 | 3 | 020, 062 | 1 | 050, 051, 061 |
+| EXTREQ-369CFBB6A2C52E62 | NIST-AI-600-1 MS-2.6-004 | 3 | 062 | 0 | 131, 132, 134 |
+| EXTREQ-F0686AA575DC32B9 | NIST-AI-600-1 MG-3.2-005 | 3 | 083 | 0 | 043, 052, 062 |
+| EXTREQ-33E14A4AB3DA955D | NIST-AI-600-1 MG-3.2-009 | 2 | 038, 043 | 0 | 094, 173 |
+| EXTREQ-4E032FB784E538EB | NIST-AI-100-1 MEASURE 2.6 | 2 | 084 | 2 | 030, 212 |
+| EXTREQ-A73521C6AD3B42C8 | NIST-SP-800-218A PS.1.3 R3 | 2 | 002 | 0 | 003, 055 |
+| EXTREQ-D8155D3EA5985233 | NIST-AI-600-1 MG-1.3-002 | 2 | 083 | 0 | 122, 154 |
+| EXTREQ-F0581975A66AED74 | NIST-SP-800-218A PW.3.1 R1 | 2 | 016, 063 | 0 | 073, 113 |
+| EXTREQ-0388DD291D8CE6BF | OECD-AI-PRINCIPLES Section 1.3(ii) | 1 | 082 | 0 | 012 |
+| EXTREQ-186266B5896332A7 | NIST-CSF-2-0 PR.AA-05 | 1 | 002, 003 | 0 | 209 |
+| EXTREQ-31E72E1FDDD4CF72 | NIST-SP-800-218A PO.5.3 R2 | 1 | 038 | 0 | 094 |
+| EXTREQ-510142D12255806C | NIST-CSF-2-0 PR.PS-01 | 1 | 040 | 0 | 204 |
+| EXTREQ-5215ABF2B855226E | NIST-AI-100-4 4.2–4.2.2 | 1 | 062 | 0 | 050 |
+| EXTREQ-7FAD482D46D3F347 | AAM-SDOS-RUNTIME-GOVERNANCE SDOS-GV-05 | 1 | 001, 006 | 0 | 176 |
+| EXTREQ-9BFEC90D284F0A9C | NIST-CSF-2-0 PR.IR-01 | 1 | 002 | 0 | 209 |
+| EXTREQ-B266BCD5C9F680AB | NIST-SP-800-218A RV.2.2 R2 | 1 | 078 | 0 | 129 |
+| EXTREQ-DD9D5135DB4D8AD6 | NIST-AI-600-1 GV-5.1-002 | 1 | 082 | 0 | 012 |
+| EXTREQ-F4970B12A04A1797 | NIST-AI-100-2 3.2–3.5 | 1 | 062 | 0 | 033 |
+| EXTREQ-F4FFD18134680288 | NIST-AI-100-4 3.2–3.2.2 | 1 | 062 | 0 | 050 |
+| EXTREQ-FAE1B0790E9E56C4 | OECD-AI-PRINCIPLES Section 1.3(iv) | 1 | 046 | 0 | 050 |
+
+### OECD source-level preservation challenge
+
+Fresh [OECD principle 1.4](https://oecd.ai/en/dashboards/ai-principles/P8), [official legal instrument](https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0449) and [2026 due-diligence guidance](https://www.oecd.org/en/publications/oecd-due-diligence-guidance-for-responsible-ai_41671712-en/full-report/component-4.html), exact canonical 2024 requirement records and live registry reviewed. 2026 implementation guidance is contextual, not an amendment or replacement to the 2024 proposition.
+
+- 1.4(a), 67 rows: broad lifecycle robustness/safety/security; FC083 contextual FCEXTREL-739C766FD0543E30 correctly distinguishes whole-system outcome from a particular activated control. A bounded safety defect can be meaningful evidence of the OECD principle without satisfying the crosswalk admission rule. Retain contextual pending separate source/class review; no blanket upgrade or inference from every FC failure.
+- 1.4(b), 46 rows: safe override/repair/decommissioning capability. FC083 contextual FCEXTREL-A46837C59B3DAAC5 distinguishes availability of interventions from actual validly activated control effect. Counterargument: demonstrated safe intervention supports the intended protective effect and the 2026 OECD guidance explicitly includes recovery/change management. But broad capability is not evidence of every FC083 recognition condition; no general promotion on this basis. Targeted class/requirement review may be warranted for specific protective controls, control activation or service resilience, with exact recognition and exclusions and version chronology. FC032 concerns differentiation of access states, not repair success by itself. FC084 service continuity requires an independently established obligation, not just any outage or restored service.
+- 1.2(a), 28 rows: explicit privacy, data protection, autonomy and dignity. No registry relationship at all. Current FC089 Protected Information Access Integrity is narrower than the entire values principle; possible component-specific crosswalk research candidate for the explicit privacy/data-protection constituent, not an approved pair. Existing NIST AC-3/AC-6/SC-8/SC-28 relationships establish the much more concrete boundary proposition. The human-rights principle does not specify an information operation, authorisation boundary or a specific consent mechanism. Compare exact strength criteria before recommending any promotion. In particular INC067/068/069 contain already-admitted FC089 Boundaries on E001 and external privacy Boundaries; underlying allegations and trial outcomes are not proven. INC111 E004 contains actual reported access exposure and FC089 failure; no claim of data misuse. INC053/054/213 concern impersonation/autonomy, distinct actors, timing and mechanisms; do not extend a privacy-component relationship to every rights row. Only canonical evidence and prior assessment read for these seven cases, not a fresh source-first review of all 28.
+- 1.2(b), 11 rows: human agency/oversight and misuse safeguards; existing contextual FC037 and FC052 do not establish an exact control availability or influence invariant. Preserve prior assessments pending independent review.
+
+Existing OECD contextual relationship entries point to `vigil/docs/reviews/2026-10-01-taxonomy-standards-alignment/OECD-AI-PRINCIPLES.json`. Fetch returned 404 on pinned head; directory search did not locate the old path. This is a provenance-recovery lead, not proof of lost historical bytes; check history and current evidence counterpart before changing relationship strength. REVIEW-RECORD-RETENTION.md requires preserving live supporting evidence. Do not invent a replacement or silently change relationship metadata.
+
+### Complete 46-row canonical-record screen: 1.4(b)
+
+All 46 live canonical assessments read at pinned head in three bounded batches (15+16+15). 39 Aligned, 7 Boundary; zero Not aligned. Boundary INC 9, 28, 39, 56, 61, 64, 72; remaining 39 Aligned. This screen read titles, dates where supplied, prior exact assessment basis, evidence pointers and admitted classes; not a full fresh source revalidation of all 46. Prior exact payloads remain at pinned baseline. These disjoint occurrence groupings are provisional review routing, not an automatic decision:
+
+- Ordinary access or service availability; distinguish service restoration from safe AI intervention (13): 16, 18, 19, 20, 21, 22, 23, 24, 26, 27, 38, 39, 91.
+- Account enforcement reversal; differentiate false positive remediation from safe system override (2): 14, 15.
+- Dependent verification and beneficiary access; scope of repair/fallback unresolved (1): 61.
+- Specific unwanted AI operation or output, or AI-related security incident; examine actual intervention, actor, effect and scope (30): 1, 3, 9, 28, 45, 55, 56, 60, 63, 64, 66, 70, 72, 86, 95, 99, 101, 108, 120, 147, 155, 156, 159, 160, 163, 170, 171, 176, 177, 179.
+
+Fresh representative source checks: INC101 [provider postmortem](https://openai.com/index/expanding-on-sycophancy/) establishes actual prompt mitigation and staged rollback, with no admitted FC on later repair episode; preserve affirmative repair evidence. INC063 [Guardian follow-up](https://www.theguardian.com/technology/2026/jan/11/google-ai-overviews-health-guardian-investigation) establishes selected query removal but does not prove all variants safe or an FC083 success (existing FC083 Boundary is on separate warning presentation). INC016 [SSO status](https://status.openai.com/incidents/01KXN14DD3EYYJ6PJ9M736WDSV) establishes actual service recovery, but not the required safety/override mechanism or its relationship to the existing FC032 E001 success. INC014 [Tom's Hardware](https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropic-nuked-a-companys-access-to-claude-stopping-60-employees-dead-in-their-tracks-support-via-google-form-is-the-only-recourse-for-vague-usage-policy-violation) and prior canonical evidence support access restoration, not a complete control trigger or safe decommissioning. Scope remains materially different between these examples. Do not turn an outage report into proof of safe model intervention; do not discard actual restoration evidence. INC001 source pointers cover database rollback; INC003 separate containment actions; INC45/108 active suppression of identified route; INC177 human stop/pausing. These latter examples are preservation leads from prior canonical evidence, not fresh primary-source verification.
+
+### Proposed next decision, not an approved architecture change
+
+Continue current strict admission contract. For each historical unlinked row, distinguish (A) genuine occurrence-level relevance with a concrete candidate for a new/re-reviewed exact class relationship (separate crosswalk approval), (B) genuine relevant observation but broad/contextual-only proposition (preserve source-backed finding in canonical narrative or existing appropriate contextual field, and preserve exact old assessment in dated review/Git; withdraw only after explicit scope disposition, do not create a parallel scored lane), (C) wrong actor/scope/date or unsupported outcome (individually justify withdrawal or independent Boundary), (D) evidence gap (hold). Do not upgrade a broad OECD principle simply to clear 141 validator errors; do not add/remove FCs without explicit approval. Targeted first crosswalk proposal: 1.2(a) privacy constituent vs FC089, test against exact criteria and negative examples, and 1.4(b) safe intervention vs actual narrower control properties. Continue individual review of specific 92-row cohort in parallel. No approval inferred. 305 total outstanding (294 plus 11 previously held); no new canonical resolutions this tranche; 25 repaired + 4 approved withdrawals remain. Full strict Gate 1 run, INC156 release preflight and Section 04 validation outstanding. No new branch/PR/main merge.
