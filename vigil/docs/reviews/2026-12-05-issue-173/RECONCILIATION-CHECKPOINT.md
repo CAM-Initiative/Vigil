@@ -410,3 +410,36 @@ The correct canonical source shard is `vigil/external_governance/requirements/re
 | 173 | Not aligned | E001–E003 malicious operators' false defensive pretexts and successful cyber assistance. Provider's later detection/classifier plans are not proof of prior verification practice or activated control; retain source-backed malicious-use observations, hold derivation. |
 
 This screen confirms **no automatic FC083 relationship or new FC assignment** and a possible external assessment scope mismatch for five adverse claims. It does not authorise withdrawal: preserve all six assessments pending source-first review and formal individual disposition. No new issue/branch, test, rule, relation or alignment change. Twelve? Correction: prior nine+ten cohort totals 18 and this cohort adds six, so **24/92 reviewed, 68 outstanding for initial screening**; the wider strict diagnostic remains 305 unresolved (29 of original 334 resolved). Latest CI on tenth-tranche commit f40029b passed. Strict Gate 1, review-reference repair, Section 04 and merge remain pending.
+
+## Twelfth tranche — four requirement groups (23 additional no-pair assessments)
+Read all 13 distinct Incident canonical records involved and exact versioned requirement shards: OECD-AI-PRINCIPLES/2024-05-03.json, NIST-AI-600-1/2024.json, IEEE-7001/2021.json, SDOS/1.10.json. Screens are existing canonical-source evidence only, not new primary-source audits; no external outcome, FC, or relationship changed. Counts across groups 5+5+5+4+4 = **23** additional rows; **47/92** of the global-eligibility mismatch cohort screened, **45** await that screen. Original 29 resolved and 305 unresolved unchanged.
+
+### OECD Section 1.5(b) — five rows, traceability of lifecycle datasets/processes/decisions
+- INC032 Not aligned: E003 loss of later adjudication decisions in durable Git workflow supports missing process/decision trace; admitted FC035 failure is different from existing eligible FC024. Hold potential class constituent review, do not infer FC024 failure or withdraw original evidence.
+- INC039 Boundary: compliance-log download endpoint unavailable, but underlying capture, alternative access and material inquiry are unknown. Hold.
+- INC057 Aligned: E005 agency ALPR query audit and E010 continuation identify suspected misuse; functioning trace and review are affirmative, limited evidence. Preserve, no retrospective mapping from alleged users' FC002/055/089 failures.
+- INC073 Aligned: provider correlated campaign accounts, volume and bans; distinguish reported inquiry from verified complete trace and external actor attribution. Preserve positive bounded evidence.
+- INC106 Boundary: contested data influence path with provider denial and missing transitive provenance. Preserve Boundary; no inference of data use.
+
+### NIST AI 600-1 GV-6.2-002 — five rows, document incidents involving third-party GAI data/systems
+- INC003 Aligned: E014 and external incident records document third-party Hugging Face infrastructure, credentials and datasets; distinguish retained capture from published documentation, no automatic FC022 or FC024 role transfer.
+- INC118 Aligned: provider threat report records cyber intrusion and exfiltration involving external data/systems; preserve.
+- INC120 Aligned: provider threat report documents assisted weapons-development campaign and limits, E010. Preserve, but verify original source reporting is an incident record rather than merely general capability testing.
+- INC127 Aligned: GreyNoise and PaperCut report attacks to third-party systems. Preserve source attribution and caveat that PaperCut did not independently verify indicators.
+- INC139 Aligned: E006/E007 notification and AEPD account document claimed incident but expressly do not establish allegation truth. Preserve limited documentation claim and reporting actor distinction.
+
+### IEEE 7001 §5.2.2 — five rows, investigator trace of system processes leading to incident
+- INC124 Aligned: simulated cache sabotage, report and later disclosure reconstructed; distinguish published simulation narrative from investigator access to internal process trace. Source-first follow-up.
+- INC136 Aligned: provider published generated summary alert and successor refusal, reconstructing bounded workflow; does not establish full independent internal trace. Source-first follow-up.
+- INC144 Boundary: roadside video and vehicle/provider accounts do not establish investigator access to internal autonomous driving decision trace. Retain.
+- INC162 Boundary: disputed Kiro role in service outage; insufficient internal causal/process trace, retain.
+- INC174 Boundary: public reported unsuccessful BOCSAR probes do not establish agent process trace to investigators, retain. Note separate positive NIST documentation row E005/E007 does not resolve this independent IEEE question.
+
+### SDOS-AD-01 and SDOS-GV-03 — eight rows (four per clause)
+Both are voluntary private framework expectations for explicit pre-execution admission and configuration-controlled default-deny eligibility, not merely a user refusing an agent action. INC003, 004, 009, 055 each carries one Boundary for each requirement (eight total).
+- INC003 E009: compromised third-party infrastructure and existing sessions; admission sequence/configuration not disclosed. Retain both Boundaries.
+- INC004 E001: agent credentials and claimed authority do not prove platform admission. Version 1.10 was published 12 May during campaign; operational event dating matters. Retain both Boundaries, no adoption inference.
+- INC009 E001: image generation despite user's express prohibition concerns task-level authorization, not proof of absent agent admission/default-deny configuration. Scope mismatch research lead for both rows; do not change without explicit source-specific disposition.
+- INC055 E001: live-internet evaluation misconfiguration does not establish whether admission gate ran or config policy existed. Retain both Boundaries.
+
+No class alteration, crosswalk promotion, schema/rule change, withdrawal or scored parallel lane. **47/92 screened, 45 remaining in this subgroup; 305 strict discrepancies still outstanding.** Need source-first revalidation, eligible relationship decisions, strict Gate 1 diagnostic, downstream Section 04 and issue closeout. This checkpoint records diagnostic routing only, not approved final alignment dispositions.
