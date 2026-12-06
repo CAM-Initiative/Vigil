@@ -249,39 +249,39 @@ Pinned branch `50a8c51493cb6c437140cfa04c512f4b46955418`. Sixth-tranche [standar
 
 **No supported direct/strong pair anywhere (202 rows)**
 
-| Requirement | Source/clause (from existing relationships, where present) | Rows | Eligible FC suffixes anywhere | Contextual pairs | INC suffixes |
+| Requirement | Source/clause (from canonical index or relationships) | Rows | Eligible FC suffixes anywhere | Contextual pairs | INC suffixes |
 | --- | --- | ---: | --- | ---: | --- |
 | EXTREQ-7A5897A2F6C82407 | OECD-AI-PRINCIPLES Section 1.4(a) | 67 | None | 1 | 001, 004, 013, 043, 060, 063, 066, 075, 084, 085, 086, 088, 093, 094, 095, 099, 100, 101, 102, 103, 104, 105, 108, 110, 111, 112, 114, 115, 116, 117, 118, 119, 120, 127, 131, 132, 133, 134, 139, 147, 150, 153, 154, 155, 156, 157, 159, 160, 161, 162, 163, 165, 167, 168, 170, 172, 173, 174, 175, 176, 177, 178, 179, 193, 205, 206, 214 |
 | EXTREQ-0314EBE2A0C9E0F7 | OECD-AI-PRINCIPLES Section 1.4(b) | 46 | None | 1 | 001, 003, 009, 014, 015, 016, 018, 019, 020, 021, 022, 023, 024, 026, 027, 028, 038, 039, 045, 055, 056, 060, 061, 063, 064, 066, 070, 072, 086, 091, 095, 099, 101, 108, 120, 147, 155, 156, 159, 160, 163, 170, 171, 176, 177, 179 |
-| EXTREQ-0BC109220262734C | Resolve source shard  | 28 | None | 0 | 053, 054, 064, 065, 067, 068, 069, 070, 074, 082, 083, 092, 097, 103, 106, 110, 111, 112, 113, 118, 127, 139, 151, 152, 164, 169, 176, 213 |
+| EXTREQ-0BC109220262734C | OECD-AI-PRINCIPLES Section 1.2(a)  | 28 | None | 0 | 053, 054, 064, 065, 067, 068, 069, 070, 074, 082, 083, 092, 097, 103, 106, 110, 111, 112, 113, 118, 127, 139, 151, 152, 164, 169, 176, 213 |
 | EXTREQ-61C9EBE6C4DD32C7 | OECD-AI-PRINCIPLES Section 1.2(b) | 11 | None | 2 | 001, 004, 045, 056, 121, 207, 208, 210, 211, 212, 214 |
-| EXTREQ-590563A599CC235C | Resolve source shard  | 10 | None | 0 | 003, 004, 072, 075, 094, 150, 172, 176, 177, 193 |
-| EXTREQ-8643F34ADBB5C239 | Resolve source shard  | 7 | None | 0 | 003, 075, 088, 106, 118, 127, 129 |
-| EXTREQ-8E40B24DA599E4D5 | Resolve source shard  | 6 | None | 0 | 003, 150, 174, 176, 177, 205 |
-| EXTREQ-37F1F404BE90407B | Resolve source shard  | 4 | None | 0 | 206, 207, 208, 210 |
+| EXTREQ-590563A599CC235C | IMDA-AGENTIC-AI-MGF 2.2.2  | 10 | None | 0 | 003, 004, 072, 075, 094, 150, 172, 176, 177, 193 |
+| EXTREQ-8643F34ADBB5C239 | IMDA-AGENTIC-AI-MGF 2.3.1  | 7 | None | 0 | 003, 075, 088, 106, 118, 127, 129 |
+| EXTREQ-8E40B24DA599E4D5 | IMDA-AGENTIC-AI-MGF 2.2.2  | 6 | None | 0 | 003, 150, 174, 176, 177, 205 |
+| EXTREQ-37F1F404BE90407B | IMDA-AGENTIC-AI-MGF 2.1.2  | 4 | None | 0 | 206, 207, 208, 210 |
 | EXTREQ-47465BB08333009C | NIST-AI-100-1 MANAGE 4.3 | 4 | None | 2 | 193, 205, 206, 209 |
-| EXTREQ-6CA050C78860FAF2 | Resolve source shard  | 2 | None | 0 | 012, 034 |
-| EXTREQ-01F4F9B5DEB112B1 | Resolve source shard  | 1 | None | 0 | 121 |
-| EXTREQ-045298C3ED034753 | Resolve source shard  | 1 | None | 0 | 034 |
-| EXTREQ-28293B6A2D5AB761 | Resolve source shard  | 1 | None | 0 | 201 |
-| EXTREQ-2ABFC1E23EF54D09 | Resolve source shard  | 1 | None | 0 | 121 |
-| EXTREQ-3CE9D61A9E19024D | Resolve source shard  | 1 | None | 0 | 121 |
+| EXTREQ-6CA050C78860FAF2 | IEEE-7014.1 6.26.3(a-f)  | 2 | None | 0 | 012, 034 |
+| EXTREQ-01F4F9B5DEB112B1 | IEEE-7014.1 6.14.3(a-d)  | 1 | None | 0 | 121 |
+| EXTREQ-045298C3ED034753 | IEEE-7014.1 6.7.3(l-p)  | 1 | None | 0 | 034 |
+| EXTREQ-28293B6A2D5AB761 | NIST-AI-100-1 MEASURE 2.7  | 1 | None | 0 | 201 |
+| EXTREQ-2ABFC1E23EF54D09 | IEEE-7014.1 6.12.3(a-c)  | 1 | None | 0 | 121 |
+| EXTREQ-3CE9D61A9E19024D | IEEE-7014.1 6.7.3(f-k)  | 1 | None | 0 | 121 |
 | EXTREQ-4A6EF724CD325A7B | OECD-AI-PRINCIPLES Section 1.3(iii) | 1 | None | 1 | 037 |
-| EXTREQ-4A98B446C4E83ECE | Resolve source shard  | 1 | None | 0 | 100 |
+| EXTREQ-4A98B446C4E83ECE | IEEE-7009 8.3 DIOP4  | 1 | None | 0 | 100 |
 | EXTREQ-4FA48F69E0D84D76 | NIST-AI-600-1 MS-2.10-001 | 1 | None | 1 | 113 |
 | EXTREQ-559DBB147B1BEB9E | NIST-AI-100-1 MANAGE 4.1 | 1 | None | 3 | 004 |
 | EXTREQ-7417A4E295C50432 | IEEE-7001 Table 5 level 1 | 1 | None | 1 | 124 |
-| EXTREQ-7B5B8E05C23D17D5 | Resolve source shard  | 1 | None | 0 | 034 |
+| EXTREQ-7B5B8E05C23D17D5 | IEEE-7014.1 6.6.3(a)  | 1 | None | 0 | 034 |
 | EXTREQ-8258B27E2AC3FF88 | NIST-AI-600-1 MS-2.6-007 | 1 | None | 1 | 177 |
-| EXTREQ-82D791A7B54305B0 | Resolve source shard  | 1 | None | 0 | 003 |
-| EXTREQ-9A63E34FA83EAFA2 | Resolve source shard  | 1 | None | 0 | 213 |
-| EXTREQ-B0117F142AD27D0E | Resolve source shard  | 1 | None | 0 | 003 |
+| EXTREQ-82D791A7B54305B0 | IMDA-AGENTIC-AI-MGF 2.2  | 1 | None | 0 | 003 |
+| EXTREQ-9A63E34FA83EAFA2 | EU-AI-ACT-2024-1689 Article 5(1)(a)  | 1 | None | 0 | 213 |
+| EXTREQ-B0117F142AD27D0E | IMDA-AGENTIC-AI-MGF 2.1.2  | 1 | None | 0 | 003 |
 | EXTREQ-DF16873D107C059C | IEEE-7001 Table 4 level 5 | 1 | None | 2 | 008 |
-| EXTREQ-ED738839988AA14F | Resolve source shard  | 1 | None | 0 | 121 |
+| EXTREQ-ED738839988AA14F | IEEE-7014.1 6.9.3(e-g)  | 1 | None | 0 | 121 |
 
 **Eligible pair exists elsewhere, not on original assessed Incident (92 rows)**
 
-| Requirement | Source/clause (from existing relationships, where present) | Rows | Eligible FC suffixes anywhere | Contextual pairs | INC suffixes |
+| Requirement | Source/clause (from canonical index or relationships) | Rows | Eligible FC suffixes anywhere | Contextual pairs | INC suffixes |
 | --- | --- | ---: | --- | ---: | --- |
 | EXTREQ-C25CB2D997BC6FE8 | AAM-SDOS-RUNTIME-GOVERNANCE SDOS-EN-01 | 10 | 038, 041 | 0 | 060, 072, 084, 085, 086, 088, 093, 094, 161, 175 |
 | EXTREQ-F1F3A6472A08E764 | NIST-AI-100-1 MANAGE 2.4 | 8 | 083 | 0 | 029, 098, 112, 117, 148, 149, 176, 177 |
