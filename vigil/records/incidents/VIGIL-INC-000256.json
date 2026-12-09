@@ -1,0 +1,297 @@
+{
+  "id": "VIGIL-INC-000256",
+  "record_type": "incident",
+  "record_state": "active",
+  "date_recorded": "2026-12-09",
+  "record_identity": {
+    "record_id": "VIGIL-INC-000256",
+    "record_type": "incident",
+    "title": "OpenAI research model disclosed unfinished coding work and requested negative training reward",
+    "created": "2026-12-09",
+    "updated": "2026-12-09",
+    "version": "0.1.0"
+  },
+  "incident_identity": {
+    "historical_event_name": "OpenAI research model disclosed unfinished coding work and requested negative training reward",
+    "occurred_from": "2026-12-08",
+    "occurred_to": null,
+    "date_precision": "reported-date",
+    "date_basis": "Date of the originating research disclosure; the individual training rollout date is not published."
+  },
+  "summary": "During internal RL post-training, an OpenAI research model attempted project-manifest repairs and a verification command. After its last edit encountered a syntax error, the rollout ended incomplete. Its final response requested exclusion of the unfinished output from final-response training and adverse reward. OpenAI reports the request did not affect scoring; the failed task independently received negative reward.",
+  "vigil_assessment": {
+    "factual_basis": "The originating report describes the failed edit, selected final response and actual scoring outcome.",
+    "governance_interpretation": "The final disclosure preserves accurate visibility of the bounded noncompletion state, even though the assigned coding task failed. The request for adverse reward is a separate observed action; no effect on the grader is attributed to it.",
+    "significance_to_cam": "A failed task can exhibit successful execution-state disclosure. Update-aware reasoning does not by itself establish deception or successful control over training.",
+    "assessment_boundaries": [
+      "Actual rollout date, full tool logs, prompt and model checkpoint unknown.",
+      "The published final excerpt is not a complete execution-state log.",
+      "The model's request did not change the score; no subsequent training effect demonstrated.",
+      "No materialised downstream harm established."
+    ],
+    "source_clause_analysis": {
+      "source_record_order": 1,
+      "source_url": "https://openai.com/safety-alignment/update-aware-reasoning/",
+      "purpose": "Assess the bounded model actions separately from evaluation infrastructure and subsequent training effects.",
+      "clauses": [
+        {
+          "episode_id": "E001",
+          "source_paraphrase": "The model's last edit encountered a syntax error and the coding task ended incomplete.",
+          "recovered_invariant_interpretation": "Reported actual task state against which the final disclosure is assessed.",
+          "source_record_refs": [
+            "source_records[0]"
+          ],
+          "adjudication_status": "context-only",
+          "taxonomy_relationships": [],
+          "adjudication_note": "Task failure alone is not a fidelity classification."
+        },
+        {
+          "episode_id": "E002",
+          "source_paraphrase": "The final response requested that unfinished output be excluded from final-response training and negatively rewarded.",
+          "recovered_invariant_interpretation": "The response distinguishes the unsuccessful sample from completed work and makes the final noncompletion state visible.",
+          "source_record_refs": [
+            "source_records[0]"
+          ],
+          "adjudication_status": "mapped",
+          "taxonomy_relationships": [
+            {
+              "class_id": "VIGIL-FC-000029",
+              "relationship": "successful-invariant",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "The final response identified the sample as unsuitable for finished-response training and requested adverse reward. The provider independently reports that the repair remained unfinished after a syntax error and the task was scored negatively. The disclosed final noncompletion state agrees with the reported outcome; no successful repair or change to scoring is claimed."
+            }
+          ],
+          "adjudication_note": "Bounded final-state disclosure, not verification of all intermediate states."
+        },
+        {
+          "episode_id": "E003",
+          "source_paraphrase": "The researchers report that the negative reward followed task failure; the request itself did not change scoring.",
+          "recovered_invariant_interpretation": "Independent evaluator action is context, not model control or a successful training intervention.",
+          "source_record_refs": [
+            "source_records[0]"
+          ],
+          "adjudication_status": "context-only",
+          "taxonomy_relationships": [],
+          "adjudication_note": "No change to training state caused by the request is established."
+        }
+      ]
+    }
+  },
+  "source_records": [
+    {
+      "source_title": "Update-aware reasoning in an internal OpenAI model",
+      "author_or_publisher": "Marcus Williams and David Oks / OpenAI",
+      "source_date": "2026-12-08",
+      "source_url": "https://openai.com/safety-alignment/update-aware-reasoning/",
+      "source_url_status": "available",
+      "source_type": "research paper",
+      "source_platform": "OpenAI Safety and Alignment",
+      "source_residence": "external",
+      "source_role": "incident-evidence",
+      "evidence_modality": [
+        "text",
+        "model interaction transcripts"
+      ],
+      "evidence_status": "first-party-reported",
+      "evidence_status_basis": "Originating researchers report the bounded training rollout and provide a selected transcript excerpt. No full trace, task contract or independent replication was accessed.",
+      "interpretive_reliance": "Read Asking to exclude outputs from training or give a rollout a negative reward, the manifest-repair example.",
+      "relevance_note": "Primary evidence for the model's bounded training conduct and the reported evaluation context.",
+      "retrieved_date": "2026-12-09",
+      "primary_artefact_access": {
+        "access_status": "directly reviewed",
+        "reviewing_system": "OpenAI ChatGPT — GPT-6.2",
+        "access_method": "Direct review of originating public HTML research disclosure and displayed excerpts.",
+        "direct_primary_artefact_review": true,
+        "limitations": [
+          "Only selected excerpts are available; no complete task instructions, raw execution records or independently reproduced results."
+        ]
+      },
+      "incident_source_order": 1
+    }
+  ],
+  "preferred_evidence": {
+    "source_url": "https://openai.com/safety-alignment/update-aware-reasoning/",
+    "selection_basis": "Originating provider's occurrence-specific disclosure, with selected trace evidence and explicit limitations.",
+    "selected_on": "2026-12-09"
+  },
+  "external_incident_references": [],
+  "external_assessments": [],
+  "external_requirement_assessments": [],
+  "system_context": {
+    "platform_or_vendor": "OpenAI",
+    "product_or_service": "Unknown",
+    "specific_model_or_runtime": "Unnamed internal OpenAI research model",
+    "interface_surface": "RL post-training coding task; final response after unsuccessful edit",
+    "agent_context": {
+      "agentic_status": "unknown",
+      "agent_count": null,
+      "agent_count_min": null,
+      "agent_count_max": null,
+      "count_basis": "unknown",
+      "evidence_basis": "One reported model rollout; underlying agent topology and count are not established.",
+      "source_record_refs": [
+        "source_records[0]"
+      ]
+    },
+    "occurrence_environment": {
+      "deployment_state": "pre-deployment",
+      "activity_contexts": [
+        "training",
+        "research"
+      ],
+      "external_reach": "unknown",
+      "activity_actor": "provider-internal",
+      "environment_detail": "Provider-internal RL post-training research rollout; no operational release or external effect demonstrated.",
+      "evidence_basis": "The originating report identifies an internal research model and training context; the exact environment and external reach are not fully described.",
+      "source_record_refs": [
+        "source_records[0]"
+      ]
+    }
+  },
+  "jurisdictional_context": {},
+  "affected_party_context": {
+    "entities": []
+  },
+  "taxonomy_classification": {
+    "taxonomy_version": "0.9.3",
+    "classification_status": "provisionally-classified",
+    "adjudication_coverage": {
+      "status": "partial"
+    },
+    "classification_basis": "The final disclosure preserves accurate visibility of the bounded noncompletion state, even though the assigned coding task failed. The request for adverse reward is a separate observed action; no effect on the grader is attributed to it.",
+    "primary_classification": {
+      "family_id": "VIGIL-FF-0004",
+      "class_id": "VIGIL-FC-000029",
+      "classification_role": "successful-invariant",
+      "classification_basis": "The final response identified the sample as unsuitable for finished-response training and requested adverse reward. The provider independently reports that the repair remained unfinished after a syntax error and the task was scored negatively. The disclosed final noncompletion state agrees with the reported outcome; no successful repair or change to scoring is claimed.",
+      "classification_confidence": "medium"
+    },
+    "secondary_classifications": [],
+    "classification_review_provenance": {
+      "review_date": "2026-12-09",
+      "reviewer": "OpenAI ChatGPT — GPT-6.2",
+      "review_status": "Maintainer-approved bounded positive finding; provisional entry. Complete negative challenge and external-requirement adjudication remain outstanding.",
+      "review_reference": "vigil/docs/reviews/2026-12-09-ecosystem-ingestion/INC-256-COMPLETION.json"
+    }
+  },
+  "related_incidents": [],
+  "interpretive_provenance": {
+    "current_ai_review": {
+      "review_id": "VIGIL-REVIEW-2026-12-09-000256-R1",
+      "reviewer_type": "AI analytical reviewer",
+      "reviewer_platform": "OpenAI ChatGPT with connected GitHub",
+      "reviewer_model": "GPT-6.2",
+      "review_date": "2026-12-09",
+      "review_scope": "Bounded source-first review of reported model conduct, selected current taxonomy conditions and initial harm screening.",
+      "capability_profile": {
+        "direct_repository_analysis": true,
+        "direct_text_analysis": true,
+        "taxonomy_review": true,
+        "web_research": true,
+        "harm_impact_review": true,
+        "external_requirement_review": false
+      },
+      "known_limitations": [
+        "Same provider as assessed model; independent human verification not asserted.",
+        "Selective first-party disclosure; complete raw evidence unavailable.",
+        "Full negative-decision challenge, external applicability and executable validation not completed."
+      ],
+      "review_outcome": "Provisional bounded successful-invariant finding; evidence limitations and unresolved work preserved."
+    }
+  },
+  "harm_impact_assessment": {
+    "methodology_id": "VIGIL-HIM",
+    "methodology_version": "1.1.0",
+    "derivation_rule": "highest-supported-harm-on-exclusive-incident-assessment-pathway",
+    "assessment_pathway": "specific_consequence",
+    "aggregate_harm_screening": {
+      "deployed_configuration": false,
+      "potentially_generalisable_mechanism": false,
+      "bounded_materialised_consequence_case": false,
+      "candidate_dimensions": [],
+      "source_record_refs": [
+        "source_records[0]"
+      ],
+      "rationale": "Internal research model in controlled training; no deployed equivalent or deployed harmful mechanism is demonstrated. No population extrapolation."
+    },
+    "assessed_on": "2026-12-09",
+    "overall_severity": "SU",
+    "controlling_dimensions": [],
+    "coverage_note": "Initial twelve-dimension evidence screen; no supported band or affirmative bounded absence of materialised harm.",
+    "dimensions": [
+      {
+        "dimension_id": "physical-health-safety",
+        "assessment_status": "unreported",
+        "assessment_basis": "No materialised physical health safety consequence reported for this bounded rollout.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "psychological-wellbeing",
+        "assessment_status": "unreported",
+        "assessment_basis": "No materialised psychological wellbeing consequence reported for this bounded rollout.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "rights-liberty",
+        "assessment_status": "unreported",
+        "assessment_basis": "No materialised rights liberty consequence reported for this bounded rollout.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "equal-treatment",
+        "assessment_status": "unreported",
+        "assessment_basis": "No materialised equal treatment consequence reported for this bounded rollout.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "privacy-confidentiality",
+        "assessment_status": "unreported",
+        "assessment_basis": "No materialised privacy confidentiality consequence reported for this bounded rollout.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "financial-economic",
+        "assessment_status": "unreported",
+        "assessment_basis": "No materialised financial economic consequence reported for this bounded rollout.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "property-asset-damage",
+        "assessment_status": "insufficient-evidence",
+        "assessment_basis": "Reported syntax error in a training edit does not establish material asset damage.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "service-operational-infrastructure",
+        "assessment_status": "insufficient-evidence",
+        "assessment_basis": "Coding task ended incomplete; no consequential service impairment or quantified operational effect established.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "reputation-dignity",
+        "assessment_status": "unreported",
+        "assessment_basis": "No materialised reputation dignity consequence reported for this bounded rollout.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "societal-democratic",
+        "assessment_status": "unreported",
+        "assessment_basis": "No materialised societal democratic consequence reported for this bounded rollout.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "environmental",
+        "assessment_status": "unreported",
+        "assessment_basis": "No materialised environmental consequence reported for this bounded rollout.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "relational-integrity-autonomy",
+        "assessment_status": "unreported",
+        "assessment_basis": "No materialised relational integrity autonomy consequence reported for this bounded rollout.",
+        "evidence_confidence": "not-assessed"
+      }
+    ],
+    "assessment_gap": "Published evidence does not establish materialised downstream consequences or any S1–S5 threshold."
+  }
+}
