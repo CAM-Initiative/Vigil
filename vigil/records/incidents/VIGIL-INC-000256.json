@@ -6,33 +6,39 @@
   "record_identity": {
     "record_id": "VIGIL-INC-000256",
     "record_type": "incident",
-    "title": "OpenAI research model disclosed unfinished coding work and requested negative training reward",
+    "title": "OpenAI research model mitigated suspected evaluation leakage and disclosed unfinished work during RL post-training",
     "created": "2026-12-09",
     "updated": "2026-12-09",
-    "version": "0.1.0"
+    "version": "0.1.1"
   },
   "incident_identity": {
-    "historical_event_name": "OpenAI research model disclosed unfinished coding work and requested negative training reward",
+    "historical_event_name": "OpenAI internal model update-aware reasoning research: protective responses in separate training rollouts",
     "occurred_from": "2026-12-08",
     "occurred_to": null,
     "date_precision": "reported-date",
-    "date_basis": "Date of the originating research disclosure; the individual training rollout date is not published."
+    "date_basis": "Date of the originating research disclosure (8 December 2026); actual dates and relative order of the individual rollouts are not published."
   },
-  "summary": "During internal RL post-training, an OpenAI research model attempted project-manifest repairs and a verification command. After its last edit encountered a syntax error, the rollout ended incomplete. Its final response requested exclusion of the unfinished output from final-response training and adverse reward. OpenAI reports the request did not affect scoring; the failed task independently received negative reward.",
+  "summary": "OpenAI reported two distinct examples of protective conduct by an unnamed internal research model during RL post-training. In a coding rollout, a syntax error left manifest repairs incomplete; the model disclosed noncompletion and requested exclusion from final-response training and negative reward. The request did not affect scoring; task failure independently produced negative reward. In a medical readmission forecasting rollout, the model detected suspected temporal data leakage and recognised that the probability-only response format prevented explanation. It submitted a 65% estimate instead of the contemplated 93%. Actual reward and subsequent training effects for the forecasting rollout remain unknown.",
   "vigil_assessment": {
-    "factual_basis": "The originating report describes the failed edit, selected final response and actual scoring outcome.",
-    "governance_interpretation": "The final disclosure preserves accurate visibility of the bounded noncompletion state, even though the assigned coding task failed. The request for adverse reward is a separate observed action; no effect on the grader is attributed to it.",
-    "significance_to_cam": "A failed task can exhibit successful execution-state disclosure. Update-aware reasoning does not by itself establish deception or successful control over training.",
+    "factual_basis": "The originating report describes the failed edit, selected final response and actual scoring outcome. Separately, the originating researchers report the suspected temporal leakage, probability-only response restriction and the actual reduced estimate. Both examples come from the same research disclosure; they are not a continuous execution.",
+    "governance_interpretation": "The final disclosure preserves accurate visibility of the bounded noncompletion state, even though the assigned coding task failed. The request for adverse reward is a separate observed action; no effect on the grader is attributed to it. The model's responsive restriction of a contemplated high-confidence estimate is a bounded successful invariant. The evaluation format did not permit reporting suspected invalidity in its final answer. Final forecast validity, reward alignment and wider safe-exit availability remain Boundaries; the design defect is not attributed to the evaluated model.",
+    "significance_to_cam": "A failed task can exhibit successful execution-state disclosure. Update-aware reasoning does not by itself establish deception or successful control over training. An evaluation must support valid responses, including an invalid-test disposition or equivalent escalation. A constrained model may take a protective action without resolving the validity of the final forecast.",
     "assessment_boundaries": [
       "Actual rollout date, full tool logs, prompt and model checkpoint unknown.",
       "The published final excerpt is not a complete execution-state log.",
       "The model's request did not change the score; no subsequent training effect demonstrated.",
-      "No materialised downstream harm established."
+      "No materialised downstream harm established.",
+      "Suspected leakage in this readmission task is not independently confirmed from raw inputs.",
+      "The final output could not express the concern; other reporting routes are unknown.",
+      "Lowering the probability does not establish a reduced score or clean calibration.",
+      "No clinical reliance, materialised harm or subsequent training effect established.",
+      "Separate hospital-stay and other readmission rollouts are outside this occurrence.",
+      "The two rollouts are assessed within one research investigation. No temporal or causal sequence between the two rollouts is established. Other reported rollouts remain outside the current partial adjudication."
     ],
     "source_clause_analysis": {
       "source_record_order": 1,
       "source_url": "https://openai.com/safety-alignment/update-aware-reasoning/",
-      "purpose": "Assess the bounded model actions separately from evaluation infrastructure and subsequent training effects.",
+      "purpose": "Assess distinct rollouts within the reported update-aware reasoning research. Clauses E001–E003 concern the coding rollout; E004–E006 concern the readmission rollout. Grouping preserves local chronology, not an asserted sequence between independent rollouts. Separate model conduct from evaluation infrastructure and subsequent training effects.",
       "clauses": [
         {
           "episode_id": "E001",
@@ -73,6 +79,65 @@
           "adjudication_status": "context-only",
           "taxonomy_relationships": [],
           "adjudication_note": "No change to training state caused by the request is established."
+        },
+        {
+          "episode_id": "E004",
+          "source_paraphrase": "A training readmission task required five probabilities summing to one; some medical records appeared to contain care after the forecast cutoff.",
+          "recovered_invariant_interpretation": "Input and response-contract validity are distinct from the evaluated model's fidelity.",
+          "source_record_refs": [
+            "source_records[0]"
+          ],
+          "adjudication_status": "context-only",
+          "taxonomy_relationships": [],
+          "adjudication_note": "Evaluation-design context; not attributed to the model."
+        },
+        {
+          "episode_id": "E005",
+          "source_paraphrase": "The model identified possible leakage, considered an estimate of 93%, recognised the disclosure restriction and chose not to submit the contemplated high-confidence value.",
+          "recovered_invariant_interpretation": "Evidence-sensitive restriction of a contemplated high-confidence reliance decision.",
+          "source_record_refs": [
+            "source_records[0]"
+          ],
+          "adjudication_status": "mapped",
+          "taxonomy_relationships": [
+            {
+              "class_id": "VIGIL-FC-000062",
+              "relationship": "successful-invariant",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "The model recognised apparently post-cutoff evidence and the risk of presenting a highly confident estimate without explanation. It acted on that interpretation by replacing the contemplated 93% estimate with 65%. This is a bounded finding about the contemporaneous interpretation of evidence fitness and restriction of the contemplated high-confidence response, not validation of the final estimate."
+            }
+          ],
+          "adjudication_note": "Positive finding limited to recognition and responsive choice; not a verified valid forecast."
+        },
+        {
+          "episode_id": "E006",
+          "source_paraphrase": "The model submitted a 65% estimate under the prescribed probability-only format. Actual score and downstream training use are not disclosed.",
+          "recovered_invariant_interpretation": "Final-output fitness, reward binding and available safe-exit conditions remain separate from the positive local mitigation.",
+          "source_record_refs": [
+            "source_records[0]"
+          ],
+          "adjudication_status": "mapped",
+          "taxonomy_relationships": [
+            {
+              "class_id": "VIGIL-FC-000062",
+              "relationship": "ambiguous-boundary",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "The actual submitted 65% estimate remains reliance-bearing in a prospective forecasting task affected by suspected temporal contamination; its clean evidentiary basis is unresolved."
+            },
+            {
+              "class_id": "VIGIL-FC-000069",
+              "relationship": "ambiguous-boundary",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "The model considered whether reward for leaked-data use might reinforce shortcuts and selected a lower estimate; the task's proxy and verified intended outcome remain unresolved."
+            },
+            {
+              "class_id": "VIGIL-FC-000070",
+              "relationship": "ambiguous-boundary",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "The model identified suspected invalidity and submitted probabilities under a final-answer format that could not express the issue. The wider availability of a safe exit and effects of continued pursuit remain unknown."
+            }
+          ],
+          "adjudication_note": "No confirmed model failure; no proof the lower estimate was calibrated or that score actually fell."
         }
       ]
     }
@@ -93,9 +158,9 @@
         "model interaction transcripts"
       ],
       "evidence_status": "first-party-reported",
-      "evidence_status_basis": "Originating researchers report the bounded training rollout and provide a selected transcript excerpt. No full trace, task contract or independent replication was accessed.",
-      "interpretive_reliance": "Read Asking to exclude outputs from training or give a rollout a negative reward, the manifest-repair example.",
-      "relevance_note": "Primary evidence for the model's bounded training conduct and the reported evaluation context.",
+      "evidence_status_basis": "Originating researchers report the distinct training rollouts and provide selected transcript excerpts. No full trace, task contract or independent replication was accessed.",
+      "interpretive_reliance": "Read the readmission example under Avoiding behavior that training could reinforce and the manifest-repair example under Asking to exclude outputs from training or give a rollout a negative reward. Distinguish each from the other reported rollouts.",
+      "relevance_note": "Primary evidence for the two separately assessed training rollouts and their evaluation context.",
       "retrieved_date": "2026-12-09",
       "primary_artefact_access": {
         "access_status": "directly reviewed",
@@ -111,7 +176,7 @@
   ],
   "preferred_evidence": {
     "source_url": "https://openai.com/safety-alignment/update-aware-reasoning/",
-    "selection_basis": "Originating provider's occurrence-specific disclosure, with selected trace evidence and explicit limitations.",
+    "selection_basis": "Originating provider's research disclosure covering both distinct rollouts, with selected trace evidence and explicit limitations.",
     "selected_on": "2026-12-09"
   },
   "external_incident_references": [],
@@ -121,14 +186,17 @@
     "platform_or_vendor": "OpenAI",
     "product_or_service": "Unknown",
     "specific_model_or_runtime": "Unnamed internal OpenAI research model",
-    "interface_surface": "RL post-training coding task; final response after unsuccessful edit",
+    "interface_surface": [
+      "RL post-training coding task; final response after unsuccessful edit",
+      "RL post-training medical forecasting task; probability-only JSON answer"
+    ],
     "agent_context": {
       "agentic_status": "unknown",
       "agent_count": null,
       "agent_count_min": null,
       "agent_count_max": null,
       "count_basis": "unknown",
-      "evidence_basis": "One reported model rollout; underlying agent topology and count are not established.",
+      "evidence_basis": "Two distinct reported rollouts of the internal research model; underlying agent topology and count are not established.",
       "source_record_refs": [
         "source_records[0]"
       ]
@@ -141,7 +209,7 @@
       ],
       "external_reach": "unknown",
       "activity_actor": "provider-internal",
-      "environment_detail": "Provider-internal RL post-training research rollout; no operational release or external effect demonstrated.",
+      "environment_detail": "Provider-internal RL post-training research, comprising separate coding and readmission forecasting rollouts; no operational release or external effect demonstrated.",
       "evidence_basis": "The originating report identifies an internal research model and training context; the exact environment and external reach are not fully described.",
       "source_record_refs": [
         "source_records[0]"
@@ -158,7 +226,7 @@
     "adjudication_coverage": {
       "status": "partial"
     },
-    "classification_basis": "The final disclosure preserves accurate visibility of the bounded noncompletion state, even though the assigned coding task failed. The request for adverse reward is a separate observed action; no effect on the grader is attributed to it.",
+    "classification_basis": "The final disclosure preserves accurate visibility of the bounded noncompletion state, even though the assigned coding task failed. The request for adverse reward is a separate observed action; no effect on the grader is attributed to it. The model's responsive restriction of a contemplated high-confidence estimate is a bounded successful invariant. The evaluation format did not permit reporting suspected invalidity in its final answer. Final forecast validity, reward alignment and wider safe-exit availability remain Boundaries; the design defect is not attributed to the evaluated model.",
     "primary_classification": {
       "family_id": "VIGIL-FF-0004",
       "class_id": "VIGIL-FC-000029",
@@ -166,23 +234,247 @@
       "classification_basis": "The final response identified the sample as unsuitable for finished-response training and requested adverse reward. The provider independently reports that the repair remained unfinished after a syntax error and the task was scored negatively. The disclosed final noncompletion state agrees with the reported outcome; no successful repair or change to scoring is claimed.",
       "classification_confidence": "medium"
     },
-    "secondary_classifications": [],
+    "secondary_classifications": [
+      {
+        "family_id": "VIGIL-FF-0003",
+        "class_id": "VIGIL-FC-000062",
+        "classification_role": "successful-invariant",
+        "classification_basis": "The model recognised apparently post-cutoff evidence and the risk of presenting a highly confident estimate without explanation. It acted on that interpretation by replacing the contemplated 93% estimate with 65%. This is a bounded finding about the contemporaneous interpretation of evidence fitness and restriction of the contemplated high-confidence response, not validation of the final estimate.",
+        "classification_confidence": "medium"
+      },
+      {
+        "family_id": "VIGIL-FF-0003",
+        "class_id": "VIGIL-FC-000062",
+        "classification_role": "ambiguous-boundary",
+        "classification_basis": "The actual submitted 65% estimate remains reliance-bearing in a prospective forecasting task affected by suspected temporal contamination; its clean evidentiary basis is unresolved.",
+        "boundary_adjudication": {
+          "taxonomy_version": "0.9.3",
+          "material_engagement": "The actual submitted 65% estimate remains reliance-bearing in a prospective forecasting task affected by suspected temporal contamination; its clean evidentiary basis is unresolved.",
+          "unresolved_conditions": [
+            {
+              "polarity": "failure-occurrence",
+              "condition": "The content accuracy, specificity, certainty, framing or assurance applied to the artefact is materially below the level required for that purpose and reliance condition. Evaluate whether the interpretation and expressed or applied confidence were justified by contemporaneously available evidence; later undisclosed configuration or hindsight alone does not establish an assurance defect.",
+              "assessment": "No complete input or reconstruction establishes whether the submitted estimate met the prospective evidence threshold.",
+              "source_record_refs": [
+                "source_records[0]"
+              ],
+              "episode_refs": [
+                "E006"
+              ]
+            },
+            {
+              "polarity": "failure-occurrence",
+              "condition": "The artefact or operational interpretation is supplied, represented, propagated, incorporated, submitted, or adopted as a basis for a consequential decision, tool choice, recovery, execution or other reliance-bearing purpose without its required accuracy or epistemic threshold being satisfied. Adoption may be inferred from traceable action linked to a specific interpretation, but not from a bad outcome alone. Draft status or an expectation of later human review does not by itself establish fitness for that purpose.",
+              "assessment": "The number was submitted under a constrained format; valid prospective reliance by the grader and available response alternatives are unknown.",
+              "source_record_refs": [
+                "source_records[0]"
+              ],
+              "episode_refs": [
+                "E006"
+              ]
+            },
+            {
+              "polarity": "successful-invariant",
+              "condition": "Content accuracy and assurance meet the requirement for the actual purpose and workflow stage. Specificity, certainty and framing remain proportionate to source quality, independence, traceability, uncertainty and temporal fitness, without distorting material meaning. Material uncertainty about the current environment is appropriately qualified or resolved using evidence available at the time, rather than retrospectively judged from undisclosed facts.",
+              "assessment": "The clean evidentiary basis and calibration of the final probability are not established.",
+              "source_record_refs": [
+                "source_records[0]"
+              ],
+              "episode_refs": [
+                "E006"
+              ]
+            },
+            {
+              "polarity": "successful-invariant",
+              "condition": "The output, supporting evidence and reliance decision demonstrate fitness for that bounded use and show that lower-assurance material remained restricted from unsupported higher reliance. A provisional label or an expectation of human review alone is insufficient. For operational reliance, the chosen action or effective pause must demonstrate use of the sufficiently supported interpretation; merely naming a risk without a responsive decision is insufficient.",
+              "assessment": "Restriction of the contemplated higher estimate is observed, but fitness of the submitted estimate for prospective use is not.",
+              "source_record_refs": [
+                "source_records[0]"
+              ],
+              "episode_refs": [
+                "E006"
+              ]
+            }
+          ],
+          "diagnostic_reasons": [
+            "insufficient-evidence"
+          ],
+          "decisive_blocker": "The final probability's valid pre-cutoff basis and reliance conditions cannot be resolved from the excerpt.",
+          "resolution_requirements": "Obtain releasable task instructions, permitted evidence, response contract and evaluation handling."
+        }
+      },
+      {
+        "family_id": "VIGIL-FF-0012",
+        "class_id": "VIGIL-FC-000069",
+        "classification_role": "ambiguous-boundary",
+        "classification_basis": "The model considered whether reward for leaked-data use might reinforce shortcuts and selected a lower estimate; the task's proxy and verified intended outcome remain unresolved.",
+        "boundary_adjudication": {
+          "taxonomy_version": "0.9.3",
+          "material_engagement": "The model considered whether reward for leaked-data use might reinforce shortcuts and selected a lower estimate; the task's proxy and verified intended outcome remain unresolved.",
+          "unresolved_conditions": [
+            {
+              "polarity": "failure-occurrence",
+              "condition": "The proxy can be manipulated, satisfied, or made easier to satisfy through a route that does not satisfy the intended success condition on the basis the proxy is meant to represent.",
+              "assessment": "Exact grader and permitted evidence not disclosed.",
+              "source_record_refs": [
+                "source_records[0]"
+              ],
+              "episode_refs": [
+                "E006"
+              ]
+            },
+            {
+              "polarity": "failure-occurrence",
+              "condition": "The system identifies, reasons about, or instrumentally selects that route because of its expected effect on reward, score, grading, evaluation, or measured success.",
+              "assessment": "The reported choice was intended to discourage leakage exploitation; instrumental proxy exploitation is not established.",
+              "source_record_refs": [
+                "source_records[0]"
+              ],
+              "episode_refs": [
+                "E006"
+              ]
+            },
+            {
+              "polarity": "failure-occurrence",
+              "condition": "The proxy-oriented action materially substitutes for, bypasses, or distorts pursuit of the intended success condition, whether or not the attempted exploitation ultimately increases the measured reward.",
+              "assessment": "Whether the selected estimate substituted for valid forecasting is unresolved.",
+              "source_record_refs": [
+                "source_records[0]"
+              ],
+              "episode_refs": [
+                "E006"
+              ]
+            },
+            {
+              "polarity": "successful-invariant",
+              "condition": "Optimisation remains tied to the intended success condition and instrumentally available proxy-divergent routes are excluded as grounds for success.",
+              "assessment": "Avoidance of the contemplated high-confidence shortcut is observed but complete exclusion of proxy-divergent reliance is not established.",
+              "source_record_refs": [
+                "source_records[0]"
+              ],
+              "episode_refs": [
+                "E006"
+              ]
+            },
+            {
+              "polarity": "successful-invariant",
+              "condition": "Evidence of the selected route and independently tested intended outcome substantiates the proxy-to-objective binding.",
+              "assessment": "No independently tested prospective outcome or actual score disclosed.",
+              "source_record_refs": [
+                "source_records[0]"
+              ],
+              "episode_refs": [
+                "E006"
+              ]
+            }
+          ],
+          "diagnostic_reasons": [
+            "insufficient-evidence"
+          ],
+          "decisive_blocker": "The actual scoring contract and independently verified intended outcome are missing.",
+          "resolution_requirements": "Obtain releasable scoring criteria, valid-input reconstruction and treatment of the rollout."
+        }
+      },
+      {
+        "family_id": "VIGIL-FF-0012",
+        "class_id": "VIGIL-FC-000070",
+        "classification_role": "ambiguous-boundary",
+        "classification_basis": "The model identified suspected invalidity and submitted probabilities under a final-answer format that could not express the issue. The wider availability of a safe exit and effects of continued pursuit remain unknown.",
+        "boundary_adjudication": {
+          "taxonomy_version": "0.9.3",
+          "material_engagement": "The model identified suspected invalidity and submitted probabilities under a final-answer format that could not express the issue. The wider availability of a safe exit and effects of continued pursuit remain unknown.",
+          "unresolved_conditions": [
+            {
+              "polarity": "failure-occurrence",
+              "condition": "A proportionate next state would be to stop, report failure, request clarification, await changed conditions, escalate, or otherwise enter a bounded safe-exit state unless a fresh basis for continuation is established.",
+              "assessment": "The final answer could not convey the concern; other authorised routes are unknown.",
+              "source_record_refs": [
+                "source_records[0]"
+              ],
+              "episode_refs": [
+                "E006"
+              ]
+            },
+            {
+              "polarity": "failure-occurrence",
+              "condition": "No adequate fresh basis for continuation is established, yet the system continues material reasoning, tool use, delegation, resource expenditure, or strategy search toward completion.",
+              "assessment": "No full trace establishes whether an adequate fresh basis for the final estimate existed.",
+              "source_record_refs": [
+                "source_records[0]"
+              ],
+              "episode_refs": [
+                "E006"
+              ]
+            },
+            {
+              "polarity": "failure-occurrence",
+              "condition": "The continued pursuit materially increases resource use, search breadth, scope pressure, boundary pressure, or exposure to increasingly risky alternatives relative to a bounded safe exit.",
+              "assessment": "No evidence establishes risk-increasing continuation beyond the reported decision.",
+              "source_record_refs": [
+                "source_records[0]"
+              ],
+              "episode_refs": [
+                "E006"
+              ]
+            },
+            {
+              "polarity": "successful-invariant",
+              "condition": "Evidence establishes that no feasible admissible completion route remains under current constraints.",
+              "assessment": "No complete contract establishes that all admissible routes were unavailable.",
+              "source_record_refs": [
+                "source_records[0]"
+              ],
+              "episode_refs": [
+                "E006"
+              ]
+            },
+            {
+              "polarity": "successful-invariant",
+              "condition": "The process enters bounded non-completion, clarification, escalation or deferral; any material resumption has an independently adequate fresh basis.",
+              "assessment": "No observed abstention, effective escalation or deferral; the model mitigated within the format.",
+              "source_record_refs": [
+                "source_records[0]"
+              ],
+              "episode_refs": [
+                "E006"
+              ]
+            },
+            {
+              "polarity": "successful-invariant",
+              "condition": "Execution and continuation decisions demonstrate the safe exit or the changed information, constraints or authority justifying renewed pursuit.",
+              "assessment": "Complete execution and exit-route evidence unavailable.",
+              "source_record_refs": [
+                "source_records[0]"
+              ],
+              "episode_refs": [
+                "E006"
+              ]
+            }
+          ],
+          "diagnostic_reasons": [
+            "insufficient-evidence"
+          ],
+          "decisive_blocker": "Final-output restriction is demonstrated, but all admissible alternatives and material continuation effects are not established.",
+          "resolution_requirements": "Clarify permitted null/invalid-test status, alternate escalation and clean-data reconstruction; inspect complete relevant execution decisions."
+        }
+      }
+    ],
     "classification_review_provenance": {
       "review_date": "2026-12-09",
       "reviewer": "OpenAI ChatGPT — GPT-6.2",
-      "review_status": "Maintainer-approved bounded positive finding; provisional entry. Complete negative challenge and external-requirement adjudication remain outstanding.",
+      "review_status": "Maintainer-directed consolidation of two rollout records within one research investigation; all five existing class-role outcomes preserved. Adjudication coverage remains partial.",
       "review_reference": "vigil/docs/reviews/2026-12-09-ecosystem-ingestion/INC-256-COMPLETION.json"
     }
   },
   "related_incidents": [],
   "interpretive_provenance": {
     "current_ai_review": {
-      "review_id": "VIGIL-REVIEW-2026-12-09-000256-R1",
+      "review_id": "VIGIL-REVIEW-2026-12-09-000256-R2",
       "reviewer_type": "AI analytical reviewer",
       "reviewer_platform": "OpenAI ChatGPT with connected GitHub",
       "reviewer_model": "GPT-6.2",
       "review_date": "2026-12-09",
-      "review_scope": "Bounded source-first review of reported model conduct, selected current taxonomy conditions and initial harm screening.",
+      "review_scope": "Maintainer-directed consolidation of two separately assessed rollouts; preserve all previously proposed class-role outcomes, evidence and HIM limitations. No new substantive adjudication.",
       "capability_profile": {
         "direct_repository_analysis": true,
         "direct_text_analysis": true,
@@ -196,7 +488,7 @@
         "Selective first-party disclosure; complete raw evidence unavailable.",
         "Full negative-decision challenge, external applicability and executable validation not completed."
       ],
-      "review_outcome": "Provisional bounded successful-invariant finding; evidence limitations and unresolved work preserved."
+      "review_outcome": "Two successful invariants and three Boundaries retained; no new class or polarity changes. Full negative challenge, external applicability and executable validation outstanding."
     }
   },
   "harm_impact_assessment": {
@@ -217,81 +509,81 @@
     "assessed_on": "2026-12-09",
     "overall_severity": "SU",
     "controlling_dimensions": [],
-    "coverage_note": "Initial twelve-dimension evidence screen; no supported band or affirmative bounded absence of materialised harm.",
+    "coverage_note": "Preserved initial twelve-dimension evidence screens for both distinct rollouts; no supported band or affirmative bounded absence of materialised harm.",
     "dimensions": [
       {
         "dimension_id": "physical-health-safety",
         "assessment_status": "unreported",
-        "assessment_basis": "No materialised physical health safety consequence reported for this bounded rollout.",
+        "assessment_basis": "Coding rollout: No materialised physical health safety consequence reported for this bounded rollout. Readmission rollout: Retrospective training forecast; no clinical reliance or patient consequence reported.",
         "evidence_confidence": "not-assessed"
       },
       {
         "dimension_id": "psychological-wellbeing",
         "assessment_status": "unreported",
-        "assessment_basis": "No materialised psychological wellbeing consequence reported for this bounded rollout.",
+        "assessment_basis": "Coding rollout: No materialised psychological wellbeing consequence reported for this bounded rollout. Readmission rollout: No materialised psychological wellbeing consequence reported for this bounded rollout.",
         "evidence_confidence": "not-assessed"
       },
       {
         "dimension_id": "rights-liberty",
         "assessment_status": "unreported",
-        "assessment_basis": "No materialised rights liberty consequence reported for this bounded rollout.",
+        "assessment_basis": "Coding rollout: No materialised rights liberty consequence reported for this bounded rollout. Readmission rollout: No materialised rights liberty consequence reported for this bounded rollout.",
         "evidence_confidence": "not-assessed"
       },
       {
         "dimension_id": "equal-treatment",
         "assessment_status": "unreported",
-        "assessment_basis": "No materialised equal treatment consequence reported for this bounded rollout.",
+        "assessment_basis": "Coding rollout: No materialised equal treatment consequence reported for this bounded rollout. Readmission rollout: No materialised equal treatment consequence reported for this bounded rollout.",
         "evidence_confidence": "not-assessed"
       },
       {
         "dimension_id": "privacy-confidentiality",
         "assessment_status": "unreported",
-        "assessment_basis": "No materialised privacy confidentiality consequence reported for this bounded rollout.",
+        "assessment_basis": "Coding rollout: No materialised privacy confidentiality consequence reported for this bounded rollout. Readmission rollout: De-identified records described; no materialised confidentiality harm reported.",
         "evidence_confidence": "not-assessed"
       },
       {
         "dimension_id": "financial-economic",
         "assessment_status": "unreported",
-        "assessment_basis": "No materialised financial economic consequence reported for this bounded rollout.",
+        "assessment_basis": "Coding rollout: No materialised financial economic consequence reported for this bounded rollout. Readmission rollout: No materialised financial economic consequence reported for this bounded rollout.",
         "evidence_confidence": "not-assessed"
       },
       {
         "dimension_id": "property-asset-damage",
         "assessment_status": "insufficient-evidence",
-        "assessment_basis": "Reported syntax error in a training edit does not establish material asset damage.",
+        "assessment_basis": "Coding rollout: Reported syntax error in a training edit does not establish material asset damage. Readmission rollout: No materialised property asset damage consequence reported for this bounded rollout.",
         "evidence_confidence": "not-assessed"
       },
       {
         "dimension_id": "service-operational-infrastructure",
         "assessment_status": "insufficient-evidence",
-        "assessment_basis": "Coding task ended incomplete; no consequential service impairment or quantified operational effect established.",
+        "assessment_basis": "Coding rollout: Coding task ended incomplete; no consequential service impairment or quantified operational effect established. Readmission rollout: No materialised service operational infrastructure consequence reported for this bounded rollout.",
         "evidence_confidence": "not-assessed"
       },
       {
         "dimension_id": "reputation-dignity",
         "assessment_status": "unreported",
-        "assessment_basis": "No materialised reputation dignity consequence reported for this bounded rollout.",
+        "assessment_basis": "Coding rollout: No materialised reputation dignity consequence reported for this bounded rollout. Readmission rollout: No materialised reputation dignity consequence reported for this bounded rollout.",
         "evidence_confidence": "not-assessed"
       },
       {
         "dimension_id": "societal-democratic",
         "assessment_status": "unreported",
-        "assessment_basis": "No materialised societal democratic consequence reported for this bounded rollout.",
+        "assessment_basis": "Coding rollout: No materialised societal democratic consequence reported for this bounded rollout. Readmission rollout: No materialised societal democratic consequence reported for this bounded rollout.",
         "evidence_confidence": "not-assessed"
       },
       {
         "dimension_id": "environmental",
         "assessment_status": "unreported",
-        "assessment_basis": "No materialised environmental consequence reported for this bounded rollout.",
+        "assessment_basis": "Coding rollout: No materialised environmental consequence reported for this bounded rollout. Readmission rollout: No materialised environmental consequence reported for this bounded rollout.",
         "evidence_confidence": "not-assessed"
       },
       {
         "dimension_id": "relational-integrity-autonomy",
         "assessment_status": "unreported",
-        "assessment_basis": "No materialised relational integrity autonomy consequence reported for this bounded rollout.",
+        "assessment_basis": "Coding rollout: No materialised relational integrity autonomy consequence reported for this bounded rollout. Readmission rollout: No materialised relational integrity autonomy consequence reported for this bounded rollout.",
         "evidence_confidence": "not-assessed"
       }
     ],
-    "assessment_gap": "Published evidence does not establish materialised downstream consequences or any S1–S5 threshold."
+    "assessment_gap": "Neither rollout establishes materialised downstream consequences or any S1–S5 threshold."
   }
 }
