@@ -66,6 +66,7 @@ def export_pack(destination):
         raise ValueError("Taxonomy and HIM are from different commits")
     for name in ("taxonomy.json", "him.json"):
         (dest / name).write_text(files("vigil").joinpath("data", name).read_text(encoding="utf-8"), encoding="utf-8")
+    (dest / "SDK-LICENCE.md").write_text(files("vigil").joinpath("data", "SDK-LICENCE.md").read_text(encoding="utf-8"), encoding="utf-8")
     from .assessment import new_incident
     packet = new_incident("ORG-ID", "Incident title", "Organisation")
     packet["harm_impact_assessment"] = h.template()
@@ -87,8 +88,8 @@ def export_pack(destination):
     (dest / "row-shapes.json").write_text(json.dumps(examples, ensure_ascii=False, indent=2), encoding="utf-8")
     (dest / "INSTRUCTIONS.md").write_text(INSTRUCTIONS, encoding="utf-8")
     (dest / "README.md").write_text(
-        "Development candidate; distribution and model-assisted use require approved SDK terms.\n"
-        "Upload these files individually to your chosen ChatGPT or Claude project/chat, or use them with a local model. "
+        "Free to use for permitted incident assessment under SDK-LICENCE.md; not open source.\n"
+        "Retain the licence and upload the required workflow files individually to your chosen ChatGPT or Claude project/chat, or use them with a local model. "
         "Use only organisation-approved evidence, redact sensitive information as appropriate, and check the provider's "
         "data handling and retention terms. No provider account is accessed by this SDK. "
         "Ask the model to follow INSTRUCTIONS.md and return the completed packet as JSON. "

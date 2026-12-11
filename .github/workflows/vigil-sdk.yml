@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'sdk/python/**'
+      - 'LICENSE.md'
+      - 'RIGHTS.json'
       - 'vigil/**'
       - '.github/workflows/vigil-sdk.yml'
   workflow_dispatch:
@@ -25,3 +27,4 @@ jobs:
         env:
           VIGIL_LIVE_CHECKOUT: ${{ github.workspace }}
       - run: vigil-assess criteria FC-062
+      - run: python -c "from importlib.resources import files; assert 'VIGIL SDK Free-Use Licence v1.0' in files('vigil').joinpath('data/SDK-LICENCE.md').read_text(encoding='utf-8')"

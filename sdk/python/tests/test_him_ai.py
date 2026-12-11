@@ -112,7 +112,8 @@ class HarmAndAIWorkflowTests(unittest.TestCase):
     def test_ai_export_and_review_gate(self):
         with tempfile.TemporaryDirectory() as tmp:
             dest = export_pack(Path(tmp) / "pack")
-            self.assertEqual(len(list(dest.iterdir())), 6)
+            self.assertEqual(len(list(dest.iterdir())), 7)
+            self.assertIn("VIGIL SDK Free-Use Licence v1.0", (dest / "SDK-LICENCE.md").read_text())
             draft = json.loads((dest / "incident-template.json").read_text())
             self.assertEqual(draft["evidence"], [])
             self.assertFalse(draft["ai_assistance"]["human_reviewed"])

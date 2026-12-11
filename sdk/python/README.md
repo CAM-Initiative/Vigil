@@ -1,16 +1,13 @@
-# VIGIL Alignment SDK — 0.1.0 alpha candidate
+# VIGIL Alignment SDK — 0.1.0 alpha
 
-A proposed free, offline tool for companies and researchers to apply the VIGIL
+A free-to-use, offline tool for companies and researchers to apply the VIGIL
 Alignment Taxonomy to their own AI incidents and report observed outcomes.
 No CAM account, hosted API, database checkout or AI inference service is needed
 when installing a taxonomy-bearing wheel.
 
-**Release gate:** This is a development candidate. The existing proprietary
-licence remains in force until CAM expressly approves the proposed SDK-specific
-permission in [SDK-LICENCE-PROPOSAL.md](SDK-LICENCE-PROPOSAL.md).
-Do not publish the wheel or represent that permission as granted before approval.
+**Licence:** [VIGIL SDK Free-Use Licence v1.0](SDK-LICENCE.md). Free for personal, academic, government and commercial incident assessment and reporting, including internal integrations and authorised AI-assisted workflows. The SDK remains proprietary; redistribution, resale, derivative taxonomies and model training are not included. The separate [Observatory Proprietary Licence](../../LICENSE.md) governs the corpus and other uses.
 
-## Build and install for authorised development
+## Build and install from source
 
 Requires Python 3.10+ and Git to build; only Python is required to run the wheel.
 From the repository root at the intended committed release:
@@ -88,7 +85,7 @@ The report includes thresholds, controlling dimensions, pathway and limitations.
 
 Upload the exported files individually to an organisation-approved ChatGPT or
 Claude chat/project, or supply them to your own model workflow. The pack contains
-only pinned taxonomy, HIM, workflow instructions and empty templates, no company
+pinned taxonomy, HIM, workflow instructions, the licence and empty templates, no company
 evidence. Give the assistant approved evidence separately. Ask it to follow
 INSTRUCTIONS.md, ask for missing evidence and return the completed JSON draft.
 Review and correct the draft locally; record the model and human reviewer,
@@ -107,7 +104,7 @@ It cannot prove model reasoning quality, evidence authenticity or human review.
 
 The separate `from vigil import Vigil` client remains available for authorised
 research on a local Git checkout, subject to the existing VIGIL corpus licence.
-It is not required for company assessment, and the proposed SDK permission
+It is not required for company assessment, and the SDK free-use permission
 does not extend to corpus access or reuse.
 
 ## Tests and release
@@ -115,8 +112,7 @@ does not extend to corpus access or reuse.
     python -m unittest discover -s sdk/python/tests -v
 
 CI builds the taxonomy-bearing wheel, installs it, runs assessment and snapshot
-tests, and verifies the CLI. Distribution name is provisional; no PyPI upload
-is configured. No schema, index, canonical classification or website changes.
+tests, and verifies the CLI. The source is available under the free-use licence; no PyPI upload or public prebuilt wheel is configured. No schema, index, canonical classification or website changes.
 The package is not a full VIGIL adjudication engine; future enhancements may
 include a guided UI, native provider integration, reporting schema interoperability and
 optional consent-based submission to CAM.
