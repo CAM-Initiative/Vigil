@@ -100,7 +100,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir verified
-          jq -r '.assets[] | [.name, .url] | @tsv' dist/release-manifest.json | while IFS=\t' read -r name url; do
+          jq -r '.assets[] | [.name, .url] | @tsv' dist/release-manifest.json | while read -r name url; do
             curl --fail --silent --show-error --location --retry 5 --retry-all-errors --connect-timeout 20 --max-time 180 "$url" --output "verified/$name"
             cmp "dist/$name" "verified/$name"
           done
