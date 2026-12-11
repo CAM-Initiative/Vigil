@@ -1,5 +1,10 @@
 # VIGIL Maintainer Guide
 
+
+## Squash-only merges into main
+
+After explicit maintainer authorisation and successful required checks for the current head, merge approved pull requests into main using squash only. For GitHub connector calls explicitly set `merge_method: "squash"` and the expected head SHA; for CLI use `gh pr merge --squash --match-head-commit <sha>`. Agents, scheduled tasks, release workflows and maintainers must not select the default merge method, create a merge commit or use rebase-and-merge for PR publication. If squash is unavailable or fails, stop and report the blocker; do not fall back to another method. Verify the resulting main commit has exactly one parent. Configure the GitHub repository to allow squash merges only. This does not prohibit authorised reconciliation of current main into a working branch, bounded ingestion rebase procedures, or ordinary authorised generated-index commits. Do not rewrite published history to remove earlier merge commits.
+
 ## Pull-request creation requires explicit maintainer approval
 
 **Do not create or open any new GitHub pull request without the human maintainer's explicit prior approval for that PR.** Approval to continue a task, create a working branch, implement changes, commit in small batches, run CI, fix defects, or prepare a handoff **does not** imply permission to open a PR. Nor does approval to merge or review an existing PR authorise creating another PR.
