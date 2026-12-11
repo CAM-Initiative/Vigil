@@ -112,12 +112,26 @@ class HarmAndAIWorkflowTests(unittest.TestCase):
     def test_ai_export_and_review_gate(self):
         with tempfile.TemporaryDirectory() as tmp:
             dest = export_pack(Path(tmp) / "pack")
-            self.assertEqual(len(list(dest.iterdir())), 7)
+            self.assertEqual(len(list(dest.iterdir())), 9)
+            provenance = json.loads((dest / "methodology-provenance.json").read_text())
+            self.assertEqual(provenance["source_commit"], self.t.commit)
+            self.assertEqual(provenance["taxonomy_version"], self.t.version)
+            self.assertEqual(provenance["him_version"], self.h.method["version"])
+            self.assertTrue(provenance["source_documents"])
+            worksheet = json.loads((dest / "review-worksheet.json").read_text())
+            self.assertTrue(all(stage["status"] == "not-reviewed" for stage in worksheet["stages"]))
+            self.assertEqual(worksheet["external_requirements"]["status"], "not-implemented")
+            from importlib.resources import files
+            self.assertEqual((dest / "INSTRUCTIONS.md").read_bytes(), files("vigil").joinpath("data/INSTRUCTIONS.md").read_bytes())
             self.assertIn("VIGIL SDK Free-Use Licence v1.0", (dest / "SDK-LICENCE.md").read_text())
             draft = json.loads((dest / "incident-template.json").read_text())
             self.assertEqual(draft["evidence"], [])
             self.assertFalse(draft["ai_assistance"]["human_reviewed"])
-            self.assertEqual(len(draft["harm_impact_assessment"]["dimensions"]), 12)
+            self.assertIsNone(draft["harm_impact_assessment"])
+            self.assertEqual(draft["report_schema_version"], "2.0")
+            self.assertEqual(draft["review_packet"]["requested_status"], "partial")
+            self.assertTrue(all(x["status"] == "not-reviewed" for x in draft["review_packet"]["stages"]))
+            self.assertEqual(len(json.loads((dest / "row-shapes.json").read_text())["him_template"]["dimensions"]), 12)
         self.inc["ai_assistance"] = {"provider": "Example", "model": "Fixture", "human_reviewed": False,
                                      "human_reviewer": "Reviewer", "human_review_date": "2026-12-11",
                                      "review_notes": "Fixture review"}

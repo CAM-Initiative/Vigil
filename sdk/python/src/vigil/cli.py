@@ -21,6 +21,10 @@ def main():
     init.add_argument("incident_id")
     init.add_argument("title")
     init.add_argument("organisation")
+    init.add_argument("--legacy", action="store_true", help="Create a legacy 1.0 packet without methodological review claims")
+    cand = sub.add_parser("candidate")
+    cand.add_argument("class_id")
+    cand.add_argument("episode_id")
     report = sub.add_parser("report")
     report.add_argument("input", type=Path)
     report.add_argument("--format", choices=("json", "markdown"), default="json")
@@ -36,6 +40,9 @@ def main():
     args = p.parse_args()
     if args.command == "init":
         result = new_incident(args.incident_id, args.title, args.organisation)
+        if not args.legacy:
+            from .review import review_template
+            result.update(report_schema_version="2.0", review_packet=review_template(AlignmentTaxonomy()))
     elif args.command == "him-template":
         result = HarmMatrix().template()
     elif args.command == "him-criteria":
@@ -49,6 +56,9 @@ def main():
             result = [{"class_id": c["class_id"], "name": c["name"]} for c in t.classes()]
         elif args.command == "criteria":
             result = t.criteria(args.class_id)
+        elif args.command == "candidate":
+            from .review import candidate_template
+            result = candidate_template(t, args.class_id, args.episode_id)
         elif args.command == "finding":
             result = t.finding_template(args.class_id, args.episode_id)
         else:
