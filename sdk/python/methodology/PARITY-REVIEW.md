@@ -10,7 +10,8 @@ Baseline: 6939897f01d3dbf310ddc32e9e22b3ff7df0ed0b. Scope: portable SDK only. No
 | Pre-taxonomy proposition coverage, attribution, independent defenders, source limitations | section 1, worksheet source propositions |
 | Source-first full class discovery; literal exclusion scope; per-condition proof; Boundary admission; no mapping; named controls | section 2, candidate worksheet |
 | Negative challenge, implementation neutrality, distinct properties, temporal integrity, prior-mapping reconciliation | section 2 |
-| HIM route-first, 12 dimensions, independent attribution, uncertainty, no aggregate substitution | section 3 and pinned HIM |
+| Occurrence environment, deployment vs reach and activity actor | section 1, worksheet/summary |
+| HIM route-first, 12 dimensions, independent attribution, minimum evidenced harm, domain-specific safeguards, uncertainty, no aggregate substitution | section 3 and pinned HIM |
 | Finite review, completion distinctions, provenance, human attestation | sections 4 and 6, worksheet |
 | Separate external requirement resolution and independent alignment | section 5: unavailable, not implemented; explicit limitation |
 
