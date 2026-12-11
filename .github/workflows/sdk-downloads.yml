@@ -1,0 +1,65 @@
+name: SDK downloads
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'sdk/python/**'
+      - 'vigil/taxonomy/**'
+      - 'vigil/methodologies/**'
+      - 'vigil/VIGIL.Schema.json'
+      - '.github/workflows/sdk-downloads.yml'
+  pull_request:
+    paths:
+      - 'sdk/python/**'
+      - 'vigil/taxonomy/**'
+      - 'vigil/methodologies/**'
+      - 'vigil/VIGIL.Schema.json'
+      - '.github/workflows/sdk-downloads.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: sdk-downloads-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - run: python sdk/python/build_release.py dist
+      - run: python -m pip install dist/*.whl
+      - run: python -m unittest discover -s sdk/python/tests -v
+      - run: vigil-assess ai-pack ./vigil-ai-workflow
+      - run: |
+          python -m zipfile -c dist/vigil-ai-toolkit.zip vigil-ai-workflow
+          python -m zipfile -t dist/vigil-ai-toolkit.zip
+          (cd dist && sha256sum *.whl *.zip > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sdk-downloads
+          path: dist/
+  publish:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: sdk-downloads
+          path: dist
+      - name: Publish immutable source-specific release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          tag="sdk-${GITHUB_SHA}"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release view "$tag"
+          else
+            gh release create "$tag" dist/* --target "$GITHUB_SHA" --title "VIGIL SDK and AI toolkit — ${GITHUB_SHA:0:12}" --notes "Free-use alpha SDK and AI workflow pack built from source commit $GITHUB_SHA. See included licence." --latest=false
+          fi
