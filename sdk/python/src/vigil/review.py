@@ -1,5 +1,4 @@
 """Organisation-owned review packet v1.0; structural declarations, never semantic certification."""
-from copy import deepcopy
 from .assessment import _text, _references
 
 STAGES = ("preflight", "evidence", "factual_record", "taxonomy", "negative_challenge",
@@ -117,6 +116,8 @@ def validate_review(packet, report, taxonomy):
             raise ValueError("Invalid proposition disposition")
         if complete and x["disposition"] == "evidence-hold":
             raise ValueError("A held proposition needs resolution or explicit evidence-limited review")
+    if complete and not searches:
+        raise ValueError("Completed review requires a source access/search or request record")
     if complete and (not episodes or covered != episodes or not props):
         raise ValueError("Completed review needs evidence propositions for every bounded episode")
     candidates = {}
@@ -226,9 +227,13 @@ def validate_review(packet, report, taxonomy):
         coverage[ep] = x
         _text(x.get("basis"), "Episode disposition basis")
         _references(x.get("evidence_refs"), evidence, "Episode evidence")
+        _text(x.get("property_inventory"), "Episode governance property inventory")
+        _text(x.get("candidate_discovery_basis"), "Independent candidate discovery basis")
         state = x.get("disposition")
         if state not in {"mapped", "resolved-no-mapping", "unresolved", "taxonomy-gap", "not-reviewed", "blocked", "context-only"}:
             raise ValueError("Invalid episode disposition")
+        if state == "context-only" and (any(k[1] == ep for k in admitted) or any(k[1] == ep for k in candidates)):
+            raise ValueError("Context-only episode cannot carry assessed-system candidates")
         if state == "mapped" and not any(k[1] == ep for k in admitted):
             raise ValueError("Mapped episode has no admitted finding")
         if state == "resolved-no-mapping" and (any(k[1] == ep for k in admitted) or any(k[1] == ep and c["final_disposition"] != "resolved-no-mapping" for k,c in candidates.items())):
@@ -266,8 +271,21 @@ def validate_review(packet, report, taxonomy):
             seen.add(pid)
             _text(x.get("basis"), "Prior decision basis")
             _references(x.get("evidence_refs"), evidence, "Prior decision evidence")
-            if x["disposition"] == "retained" and _key(ids[pid]) not in findings:
+            previous = ids[pid]
+            if x["disposition"] == "retained" and _key(previous) not in findings:
                 raise ValueError("Retained prior finding absent from report")
+            if x["disposition"] in {"revised", "removed"}:
+                _text(x.get("change_scope_and_reason"), "Prior change scope and reason")
+                if x["disposition"] == "removed" and _key(previous) in findings:
+                    raise ValueError("Removed prior finding still admitted")
+                if x["disposition"] == "revised" and not any(k[0] == previous["class_id"] and k[1] == previous["episode_id"] for k in findings):
+                    raise ValueError("Revised prior finding must identify a current same-class episode finding; otherwise document removal")
+                if x["disposition"] == "removed":
+                    n = x.get("removal_challenge")
+                    if not isinstance(n, dict) or n.get("status") not in DONE:
+                        raise ValueError("Prior removal requires a separate negative challenge")
+                    for k in ("strongest_counterargument", "reconciliation", "decisive_missing_fact"):
+                        _text(n.get(k), "Prior removal " + k)
             if complete and x["disposition"] == "held":
                 raise ValueError("Held prior decision cannot claim completed review")
         if complete and seen != set(ids):
@@ -287,7 +305,11 @@ def validate_review(packet, report, taxonomy):
     if complete and route not in DONE:
         raise ValueError("Unperformed or blocked harm review cannot claim completion")
     limited |= route == "reviewed-evidence-limited"
+    if (report.get("harm_impact_assessment") or {}).get("overall_severity") == "SU":
+        limited = True
     external = q.get("external_requirements", {})
+    if packet.get("external_requirement_assessments"):
+        raise ValueError("External requirement assessments are outside this SDK contract")
     if external.get("status") != "not-implemented":
         raise ValueError("Independent external requirement adjudication is not implemented")
     _text(external.get("basis"), "External requirement limitation")

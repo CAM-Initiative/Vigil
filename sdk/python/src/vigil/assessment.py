@@ -95,6 +95,8 @@ def assess(incident: dict, taxonomy: AlignmentTaxonomy | None = None, matrix=Non
     t = taxonomy if taxonomy is not None else AlignmentTaxonomy()
     if incident.get("report_schema_version") not in ("1.0", "2.0"):
         raise ValueError("Unsupported company report schema")
+    if incident.get("external_requirement_assessments"):
+        raise ValueError("External requirement assessment is not implemented")
     if incident.get("review_coverage") != "not-asserted":
         raise ValueError("This tool does not certify exhaustive review coverage")
     for key in ("incident_id", "title", "organisation", "assessed_system", "summary", "reviewer", "review_date"):
@@ -244,7 +246,7 @@ def render_markdown(report: dict) -> str:
             for check in checks:
                 lines.append(f"- {check['condition']} — {check['status']}: {check['basis']} "
                              f"(evidence: {', '.join(check['evidence_refs'])})")
-    if "harm_impact_assessment" in report:
+    if report.get("harm_impact_assessment") is not None:
         h = report["harm_impact_assessment"]
         lines.extend(["", "## Harm Impact Assessment", f"Method: VIGIL-HIM {h['methodology_version']}",
                       h["methodology_source_url"], h["basis_label"],

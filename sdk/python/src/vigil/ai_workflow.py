@@ -27,6 +27,13 @@ def export_pack(destination):
     (dest / "incident-template.json").write_text(json.dumps(packet, indent=2), encoding="utf-8")
     examples = {"finding": t.finding_template(t.classes()[0]["class_id"], "E1"),
                 "candidate_review": candidate_template(t, t.classes()[0]["class_id"], "E1"),
+                "source_proposition": {"proposition_id": "", "episode_id": "", "evidence_refs": [], "locator": "", "actor": "", "fact": "", "evidence_status": "", "chronology": "", "qualifiers": "", "contrary_evidence": "", "missing_fact": "", "disposition": None, "basis": ""},
+                "source_search": {"source_or_request": "", "result": ""},
+                "episode_disposition": {"episode_id": "", "evidence_refs": [], "property_inventory": "", "candidate_discovery_basis": "", "disposition": None, "basis": ""},
+                "negative_challenge": {"status": "not-reviewed", "engagement_vs_outcome": "", "implementation_neutrality": "", "decisive_missing_fact": "", "distinct_properties": "", "strongest_counterargument": "", "contrary_evidence": "", "reconciliation": "", "reconciled_disposition": None},
+                "boundary_condition": {"polarity": None, "condition": "", "basis": "", "evidence_refs": []},
+                "prior_finding": {"prior_id": "", "class_id": "", "episode_id": "", "outcome": None, "taxonomy_version": "", "classification_basis": "", "confidence": None, "evidence_refs": []},
+                "prior_reconciliation": {"prior_id": "", "disposition": None, "basis": "", "evidence_refs": [], "change_scope_and_reason": "", "removal_challenge": None},
                 "him_template": h.template(),
                 "specific_band_reviews": h.criteria("privacy-confidentiality", "specific_consequence"),
                 "generic_band_reviews": h.criteria("equal-treatment", "generic_deployed_evaluation"),
