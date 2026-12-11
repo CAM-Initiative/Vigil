@@ -58,7 +58,9 @@ def main():
             raise ValueError("HIM version or inventory mismatch")
         (data / "him.json").write_text(json.dumps({"source_commit": commit, "methodology": method},
                                                  ensure_ascii=False, indent=2), encoding="utf-8")
-        shutil.copyfile(ROOT / "LICENSE.md", stage / "LICENSE.md")
+        licence = git("show", f"{commit}:sdk/python/SDK-LICENCE.md")
+        (stage / "SDK-LICENCE.md").write_text(licence, encoding="utf-8")
+        (data / "SDK-LICENCE.md").write_text(licence, encoding="utf-8")
         subprocess.run([sys.executable, "-m", "pip", "wheel", "--no-deps", "--wheel-dir", str(output), str(stage)], check=True)
 
 

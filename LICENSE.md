@@ -11,6 +11,10 @@ This licence applies to original VIGIL Observatory materials made available unde
 
 These terms reserve rights only to the extent those rights subsist under applicable law. They do not claim ownership of unprotectable ideas, facts or methods, and do not limit fair dealing, fair use or other non-waivable legal exceptions.
 
+## SDK-specific exception
+
+The [VIGIL SDK Free-Use Licence v1.0](sdk/python/SDK-LICENCE.md), effective 11 December 2026, grants a specific no-fee permission for official SDK materials and their embedded taxonomy and HIM within the stated incident assessment and reporting purpose, including bounded AI-assisted use. It controls solely within that express grant. The Observatory corpus and all other uses remain governed by this Proprietary Licence; no broader rights are granted.
+
 ## 2. Public access and permitted reference use
 
 VIGIL Observatory Materials are publicly accessible and inspectable. Without a separate licence, you may access and read them, link to them, cite and refer to them in research, policy, journalism, commentary and scholarship, and make limited quotations to the extent permitted by applicable law.
@@ -19,7 +23,7 @@ Citations and references must clearly attribute **CAM Initiative and VIGIL Obser
 
 ## 3. Rights reserved and uses requiring permission
 
-Except for the permissions and legal exceptions above, CAM Initiative grants no permission to copy or reproduce, redistribute or republish, adapt, translate, create derivative works, or use substantial VIGIL Observatory Materials in another publication, product, platform, API, service, framework or dataset.
+Except for the permissions and legal exceptions above and the express SDK-specific grant, CAM Initiative grants no permission to copy or reproduce, redistribute or republish, adapt, translate, create derivative works, or use substantial VIGIL Observatory Materials in another publication, product, platform, API, service, framework or dataset.
 
 Prior written permission is required for commercial or non-commercial substantive reuse, including derivative taxonomies, frameworks, classification systems or schemas; systematic extraction, scraping, mirroring or reconstruction of the corpus; incorporation into governance, risk, compliance, assurance, monitoring or intelligence products; white-labelling or sublicensing; and use of VIGIL Observatory Materials for machine-learning training, fine-tuning, evaluation, benchmarking, RAG or retrieval systems, synthetic-data generation, dataset construction, automated classification, or AI-system development or improvement.
 
@@ -43,6 +47,6 @@ In the absence of such written agreement, any third-party reliance on VIGIL Obse
 
 ## 7. Licence requests
 
-For permissions beyond public access, citation and reference, contact [research@cam-initiative.org](mailto:research@cam-initiative.org). VIGIL Observatory identity and attribution must be preserved.
+For permissions beyond public access, citation, reference and the express SDK-specific grant, contact [research@cam-initiative.org](mailto:research@cam-initiative.org). VIGIL Observatory identity and attribution must be preserved.
 
 © 2026 Phoenix Covenant Pty Ltd trading as CAM Initiative (ABN 14 692 195 529). All rights reserved.
