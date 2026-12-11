@@ -54,26 +54,7 @@ def main():
             if not re.fullmatch(r"[1-9][0-9]*", build_number):
                 raise ValueError("Invalid SDK build number")
             project = stage / "pyproject.toml"
-            content, count = re.subn(r'(?m)^version = "(\d+\.\d+\.\d+)"
-        data.mkdir(parents=True, exist_ok=True)
-        (data / "taxonomy.json").write_text(json.dumps({"standard": standard, "source_commit": commit,
-                                                      "families": families}, ensure_ascii=False, indent=2), encoding="utf-8")
-        schema = json.loads(git("show", f"{commit}:vigil/VIGIL.Schema.json"))
-        version = schema["record_classes"]["incident"]["harm_impact_methodology_current_version"]
-        method = json.loads(git("show", f"{commit}:vigil/methodologies/VIGIL.HarmImpactMatrix.v{version}.json"))
-        if method["version"] != version or len(method["dimensions"]) != 12:
-            raise ValueError("HIM version or inventory mismatch")
-        (data / "him.json").write_text(json.dumps({"source_commit": commit, "methodology": method},
-                                                 ensure_ascii=False, indent=2), encoding="utf-8")
-        licence = git("show", f"{commit}:sdk/python/SDK-LICENCE.md")
-        (stage / "SDK-LICENCE.md").write_text(licence, encoding="utf-8")
-        (data / "SDK-LICENCE.md").write_text(licence, encoding="utf-8")
-        subprocess.run([sys.executable, "-m", "pip", "wheel", "--no-deps", "--wheel-dir", str(output), str(stage)], check=True)
-
-
-if __name__ == "__main__":
-    main()
-,
+            content, count = re.subn(r'(?m)^version = "(\d+\.\d+\.\d+)"$',
                                      lambda m: f'version = "{m.group(1)}a{build_number}"',
                                      project.read_text(encoding="utf-8"))
             if count != 1:
