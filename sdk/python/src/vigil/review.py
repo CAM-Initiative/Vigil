@@ -298,9 +298,9 @@ def validate_review(packet, report, taxonomy):
     blockers = _notes(harm.get("route_blockers"), "Harm routing blockers")
     if route in {"blocked", "reviewed-evidence-limited"} and not blockers:
         raise ValueError("Name the harm evidence limitation")
-    if route in DONE and "harm_impact_assessment" not in report:
+    if route in DONE and report.get("harm_impact_assessment") is None:
         raise ValueError("Reviewed harm requires a validated HIM assessment")
-    if route in {"blocked", "not-reviewed"} and "harm_impact_assessment" in report:
+    if route in {"blocked", "not-reviewed"} and report.get("harm_impact_assessment") is not None:
         raise ValueError("Pending routing cannot report a derived harm severity")
     if complete and route not in DONE:
         raise ValueError("Unperformed or blocked harm review cannot claim completion")
