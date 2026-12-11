@@ -51,6 +51,13 @@ def main():
         data.mkdir(parents=True, exist_ok=True)
         (data / "taxonomy.json").write_text(json.dumps({"standard": standard, "source_commit": commit,
                                                       "families": families}, ensure_ascii=False, indent=2), encoding="utf-8")
+        schema = json.loads(git("show", f"{commit}:vigil/VIGIL.Schema.json"))
+        version = schema["record_classes"]["incident"]["harm_impact_methodology_current_version"]
+        method = json.loads(git("show", f"{commit}:vigil/methodologies/VIGIL.HarmImpactMatrix.v{version}.json"))
+        if method["version"] != version or len(method["dimensions"]) != 12:
+            raise ValueError("HIM version or inventory mismatch")
+        (data / "him.json").write_text(json.dumps({"source_commit": commit, "methodology": method},
+                                                 ensure_ascii=False, indent=2), encoding="utf-8")
         shutil.copyfile(ROOT / "LICENSE.md", stage / "LICENSE.md")
         subprocess.run([sys.executable, "-m", "pip", "wheel", "--no-deps", "--wheel-dir", str(output), str(stage)], check=True)
 
