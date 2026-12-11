@@ -87,7 +87,7 @@ def new_incident(incident_id: str, title: str, organisation: str) -> dict:
             "assessment_limitations": [], "review_coverage": "not-asserted"}
 
 
-def assess(incident: dict, taxonomy: AlignmentTaxonomy | None = None) -> dict:
+def assess(incident: dict, taxonomy: AlignmentTaxonomy | None = None, matrix=None) -> dict:
     """Validate a human/organisation supplied finding packet and produce a report.
 
     Structural checks only: no inference of truth, causation, completeness or compliance.
@@ -187,6 +187,19 @@ def assess(incident: dict, taxonomy: AlignmentTaxonomy | None = None) -> dict:
                   review_status="organisation-authored-structurally-checked",
                   outcome_counts={r: sum(f["outcome"] == r for f in findings)
                                   for r in ("failure-occurrence", "successful-invariant", "ambiguous-boundary")})
+    if incident.get("ai_assistance") is not None:
+        info = incident["ai_assistance"]
+        if not isinstance(info, dict) or info.get("human_reviewed") is not True:
+            raise ValueError("AI draft requires explicit human review before report")
+        for key in ("provider", "model", "human_reviewer", "human_review_date", "review_notes"):
+            _text(info.get(key), f"AI provenance {key}")
+        result["review_status"] = "ai-assisted-human-review-attested-by-organisation"
+    if incident.get("harm_impact_assessment") is not None:
+        from .him import HarmMatrix
+        h = matrix if matrix is not None else HarmMatrix()
+        if h.commit != t.commit:
+            raise ValueError("Taxonomy and HIM source commits differ")
+        result["harm_impact_assessment"] = h.evaluate(incident["harm_impact_assessment"], evidence)
     return result
 
 
@@ -224,6 +237,32 @@ def render_markdown(report: dict) -> str:
             for check in checks:
                 lines.append(f"- {check['condition']} — {check['status']}: {check['basis']} "
                              f"(evidence: {', '.join(check['evidence_refs'])})")
+    if "harm_impact_assessment" in report:
+        h = report["harm_impact_assessment"]
+        lines.extend(["", "## Harm Impact Assessment", f"Method: VIGIL-HIM {h['methodology_version']}",
+                      h["methodology_source_url"], h["basis_label"],
+                      f"Overall severity: {h['overall_severity']}",
+                      f"Controlling dimensions: {', '.join(h['controlling_dimensions']) or 'None'}",
+                      f"Route rationale: {h['aggregate_harm_screening']['rationale']}",
+                      f"Coverage: {h['coverage_note']}", h["validation_limit"]])
+        if h.get("assessment_gap"):
+            lines.append(f"Assessment gap: {h['assessment_gap']}")
+        for row in h["dimensions"]:
+            lines.extend(["", f"### {row['dimension_id']} — {row.get('severity', row['assessment_status'])}",
+                          row["assessment_basis"], f"Evidence: {', '.join(row['evidence_refs'])}"])
+            for check in row["band_reviews"]:
+                lines.append(f"- {check['threshold_id']}: {check['status']} — {check['basis']} "
+                             f"(evidence: {', '.join(check['evidence_refs'])})")
+            for obs in row["observed_values"]:
+                lines.append(f"- Observation: {json.dumps(obs, ensure_ascii=False)}")
+            if row.get("aggregate_evidence"):
+                lines.append(f"Aggregate basis (eligible denominator, not victims): {json.dumps(row['aggregate_evidence'], ensure_ascii=False)}")
+    if report.get("ai_assistance"):
+        info = report["ai_assistance"]
+        lines.extend(["", "## AI assistance and human review",
+                      f"Provider/model: {info['provider']} / {info['model']}",
+                      f"Human review attested by: {info['human_reviewer']} on {info['human_review_date']}",
+                      info["review_notes"]])
     lines.extend(["", "## Limitations", "Review coverage is not asserted."])
     lines.extend(f"- {x}" for x in report["assessment_limitations"])
     return "\n".join(lines)+"\n"
