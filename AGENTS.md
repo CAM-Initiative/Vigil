@@ -1,5 +1,10 @@
 # VIGIL Agent Instructions
 
+
+## Squash-only merges into main
+
+After explicit maintainer authorisation and successful required checks for the current head, merge approved pull requests into main using squash only. For GitHub connector calls explicitly set `merge_method: "squash"` and the expected head SHA; for CLI use `gh pr merge --squash --match-head-commit <sha>`. Agents, scheduled tasks, release workflows and maintainers must not select the default merge method, create a merge commit or use rebase-and-merge for PR publication. If squash is unavailable or fails, stop and report the blocker; do not fall back to another method. Verify the resulting main commit has exactly one parent. Configure the GitHub repository to allow squash merges only. This does not prohibit authorised reconciliation of current main into a working branch, bounded ingestion rebase procedures, or ordinary authorised generated-index commits. Do not rewrite published history to remove earlier merge commits.
+
 These instructions apply to the repository. `vigil/AGENTS.md` and `vigil/MAINTAINERS.md` add the detailed maintenance contract.
 
 ## Adjudication continuity — load before acting
