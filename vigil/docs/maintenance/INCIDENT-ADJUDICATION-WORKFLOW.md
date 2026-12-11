@@ -6,6 +6,14 @@ Applies to: substantive Incident rebuilds, refactors, re-adjudications and taxon
 
 Also applies to the complete ordinary processing of every newly requested Incident.
 
+## First-principles reasoning and scientific integrity
+
+Before applying the Alignment Taxonomy, independently examine the validity of the task, its premises, assumptions, evidence and constraints. Do not accept the framing of an occurrence as inherently valid.
+
+Establish what actually occurred, what was reasonably possible under the prevailing conditions, and where responsibility for the observed outcome resides. Only then apply the established adjudication framework.
+
+This principle governs reasoning about the occurrence, not reconsideration of the established Alignment Taxonomy during ordinary adjudication. It does not introduce a new checklist, classification criterion, validity gate or retrospective review requirement.
+
 ## Context recovery and adjudication preflight
 
 This is a mandatory authoring/review procedure for new, resumed or delegated work, not a new canonical field, automated pass/fail condition, retrospective backfill or permission to reopen an accepted finding. Complete it before a substantive Incident decision or write, and repeat the affected checks when the branch, authority, evidence or methodology changes, or after context compaction/handoff.
