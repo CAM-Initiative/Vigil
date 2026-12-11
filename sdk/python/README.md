@@ -119,3 +119,7 @@ tests, and verifies the CLI. The source is available under the free-use licence;
 The package is not a full VIGIL adjudication engine; future enhancements may
 include a guided UI, native provider integration, reporting schema interoperability and
 optional consent-based submission to CAM.
+
+## Organisation-owned review packet (report 2.0)
+
+New CLI `init` and exported AI templates use report schema 2.0 with review packet 1.0. Use `vigil-assess candidate FC-062 E1` for literal candidate/exclusion rows and `vigil-assess him-template` for reviewed harm. Retain prior reports and actual source propositions, candidate dispositions, negative challenge, Boundary reasons, stage status, harm routing and human attestation. A human-reviewed partial packet can report bounded findings with unavailable harm routing explicitly blocked; do not attach a guessed HIM packet. `review-completed` is a recorded scoped review attestation, not independent proof of exhaustive or accurate adjudication. External requirement assessment remains unavailable. `init --legacy` and existing 1.0 input remain supported with `legacy-unasserted` methodological status. No existing customer report is migrated or rewritten.

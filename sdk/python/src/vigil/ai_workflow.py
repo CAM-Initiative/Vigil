@@ -18,11 +18,16 @@ def export_pack(destination):
     (dest / "SDK-LICENCE.md").write_text(files("vigil").joinpath("data", "SDK-LICENCE.md").read_text(encoding="utf-8"), encoding="utf-8")
     from .assessment import new_incident
     packet = new_incident("ORG-ID", "Incident title", "Organisation")
-    packet["harm_impact_assessment"] = h.template()
+    from .review import review_template, candidate_template
+    packet["report_schema_version"] = "2.0"
+    packet["review_packet"] = review_template(t)
+    packet["harm_impact_assessment"] = None
     packet["ai_assistance"] = {"provider": "", "model": "", "human_reviewed": False,
                                "human_reviewer": "", "human_review_date": "", "review_notes": ""}
     (dest / "incident-template.json").write_text(json.dumps(packet, indent=2), encoding="utf-8")
     examples = {"finding": t.finding_template(t.classes()[0]["class_id"], "E1"),
+                "candidate_review": candidate_template(t, t.classes()[0]["class_id"], "E1"),
+                "him_template": h.template(),
                 "specific_band_reviews": h.criteria("privacy-confidentiality", "specific_consequence"),
                 "generic_band_reviews": h.criteria("equal-treatment", "generic_deployed_evaluation"),
                 "aggregate_evidence": {"tested_deployed_model_and_version": "", "tested_product_surface": "",
@@ -40,10 +45,10 @@ def export_pack(destination):
         "Retain the licence and upload the required workflow files individually to your chosen ChatGPT or Claude project/chat, or use them with a local model. "
         "Use only organisation-approved evidence, redact sensitive information as appropriate, and check the provider's "
         "data handling and retention terms. No provider account is accessed by this SDK. "
-        "Load the full pinned INSTRUCTIONS.md, methodology-provenance.json, taxonomy, HIM, templates and review worksheet. Follow the complete source-first adjudication procedure and provide the local worksheet separately from the draft JSON. "
+        "Load the full pinned INSTRUCTIONS.md, methodology-provenance.json, taxonomy, HIM, templates and review worksheet. Follow the complete source-first adjudication procedure and record the working worksheet separately and populate the report 2.0 review_packet with the actual review declarations. "
         "Review it yourself, correct any errors, set ai_assistance.human_reviewed to true and identify the human reviewer "
         "and review date/notes, then run vigil-assess ai-report draft.json. "
-        "Do not ask the AI to attest review. Model output remains fallible. The worksheet is procedural working material, not validated by the current SDK. Independent external requirements are not implemented. "
+        "Do not ask the AI to attest review. Model output remains fallible. The worksheet is procedural working material; the review_packet is structurally validated. A partial report remains explicitly partial. Independent external requirements are not implemented. "
         "For automation, pass these same files to your own authorised inference workflow, then call validate_ai_report. "
         "Chat subscriptions do not imply API access. No model/API fees are included.\n",
         encoding="utf-8")
@@ -57,7 +62,7 @@ def validate_ai_report(packet, taxonomy=None, matrix=None):
         raise ValueError("AI draft requires explicit human review before final report")
     for key in ("provider", "model", "human_reviewer", "human_review_date", "review_notes"):
         _text(info.get(key), f"AI provenance {key}")
-    if not packet.get("harm_impact_assessment"):
+    if packet.get("report_schema_version") == "1.0" and not packet.get("harm_impact_assessment"):
         raise ValueError("AI report requires completed HIM assessment")
     report = assess(packet, taxonomy, matrix)
     report["review_status"] = "ai-assisted-human-review-attested-by-organisation"

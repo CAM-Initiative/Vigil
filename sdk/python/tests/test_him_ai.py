@@ -127,7 +127,11 @@ class HarmAndAIWorkflowTests(unittest.TestCase):
             draft = json.loads((dest / "incident-template.json").read_text())
             self.assertEqual(draft["evidence"], [])
             self.assertFalse(draft["ai_assistance"]["human_reviewed"])
-            self.assertEqual(len(draft["harm_impact_assessment"]["dimensions"]), 12)
+            self.assertIsNone(draft["harm_impact_assessment"])
+            self.assertEqual(draft["report_schema_version"], "2.0")
+            self.assertEqual(draft["review_packet"]["requested_status"], "partial")
+            self.assertTrue(all(x["status"] == "not-reviewed" for x in draft["review_packet"]["stages"]))
+            self.assertEqual(len(json.loads((dest / "row-shapes.json").read_text())["him_template"]["dimensions"]), 12)
         self.inc["ai_assistance"] = {"provider": "Example", "model": "Fixture", "human_reviewed": False,
                                      "human_reviewer": "Reviewer", "human_review_date": "2026-12-11",
                                      "review_notes": "Fixture review"}
