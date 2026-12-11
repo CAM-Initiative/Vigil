@@ -4,6 +4,14 @@ on:
     branches: [main]
     paths:
       - 'sdk/python/**'
+      - 'AGENTS.md'
+      - 'vigil/AGENTS.md'
+      - 'vigil/MAINTAINERS.md'
+      - 'vigil/docs/maintenance/INCIDENT-ADJUDICATION-WORKFLOW.md'
+      - 'vigil/docs/maintenance/ADJUDICATION-ROOT-CAUSE-CORRECTIONS.md'
+      - 'vigil/docs/incident-severity-standard.md'
+      - 'vigil/docs/maintenance/HARM-IMPACT-METHODOLOGY-MAINTENANCE.md'
+      - 'vigil/docs/maintenance/EXTERNAL-REQUIREMENT-ADJUDICATION.md'
       - 'vigil/taxonomy/**'
       - 'vigil/methodologies/**'
       - 'vigil/VIGIL.Schema.json'
@@ -11,6 +19,14 @@ on:
   pull_request:
     paths:
       - 'sdk/python/**'
+      - 'AGENTS.md'
+      - 'vigil/AGENTS.md'
+      - 'vigil/MAINTAINERS.md'
+      - 'vigil/docs/maintenance/INCIDENT-ADJUDICATION-WORKFLOW.md'
+      - 'vigil/docs/maintenance/ADJUDICATION-ROOT-CAUSE-CORRECTIONS.md'
+      - 'vigil/docs/incident-severity-standard.md'
+      - 'vigil/docs/maintenance/HARM-IMPACT-METHODOLOGY-MAINTENANCE.md'
+      - 'vigil/docs/maintenance/EXTERNAL-REQUIREMENT-ADJUDICATION.md'
       - 'vigil/taxonomy/**'
       - 'vigil/methodologies/**'
       - 'vigil/VIGIL.Schema.json'
@@ -52,20 +68,24 @@ jobs:
           tag = 'sdk-v' + version
           commit = os.environ['GITHUB_SHA']
           base = f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/releases/download/{tag}"
-          expected = {'taxonomy.json', 'him.json', 'SDK-LICENCE.md', 'incident-template.json', 'row-shapes.json', 'INSTRUCTIONS.md', 'README.md'}
+          expected = {'taxonomy.json', 'him.json', 'SDK-LICENCE.md', 'incident-template.json', 'row-shapes.json', 'INSTRUCTIONS.md', 'README.md', 'review-worksheet.json', 'methodology-provenance.json'}
           with zipfile.ZipFile(toolkit) as z, zipfile.ZipFile(wheel) as w:
               names = {n for n in z.namelist() if not n.endswith('/')}
               assert names == {'vigil-ai-workflow/' + n for n in expected}, names
-              for n in ('taxonomy.json', 'him.json', 'SDK-LICENCE.md'):
+              for n in ('taxonomy.json', 'him.json', 'SDK-LICENCE.md', 'INSTRUCTIONS.md', 'review-worksheet.json', 'methodology-provenance.json'):
                   assert z.read('vigil-ai-workflow/' + n) == w.read('vigil/data/' + n), n
               taxonomy = json.loads(z.read('vigil-ai-workflow/taxonomy.json'))
               him = json.loads(z.read('vigil-ai-workflow/him.json'))
               assert taxonomy['source_commit'] == him['source_commit'] == commit
+              provenance = json.loads(z.read('vigil-ai-workflow/methodology-provenance.json'))
+              assert provenance['source_commit'] == commit
+              assert provenance['taxonomy_version'] == taxonomy['standard']['version']
+              assert provenance['him_version'] == him['methodology']['version']
               assert len(him['methodology']['dimensions']) == 12
           def asset(p):
               return {'name': p.name, 'url': base + '/' + p.name, 'sha256': hashlib.sha256(p.read_bytes()).hexdigest(), 'size_bytes': p.stat().st_size}
           manifest = {'schema_version': 1, 'sdk_version': version, 'tag': tag, 'source_commit': commit,
-                      'taxonomy_version': taxonomy['standard']['version'], 'him_version': him['methodology']['version'],
+                      'taxonomy_version': taxonomy['standard']['version'], 'him_version': him['methodology']['version'], 'methodology_projection_version': provenance['projection_version'],
                       'assets': {'python_sdk': asset(wheel), 'ai_toolkit': asset(toolkit), 'checksums': asset(root / 'SHA256SUMS.txt')}}
           (root / 'release-manifest.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
           PY

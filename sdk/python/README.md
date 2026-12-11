@@ -86,8 +86,7 @@ The report includes thresholds, controlling dimensions, pathway and limitations.
 Upload the exported files individually to an organisation-approved ChatGPT or
 Claude chat/project, or supply them to your own model workflow. The pack contains
 pinned taxonomy, HIM, workflow instructions, the licence and empty templates, no company
-evidence. Give the assistant approved evidence separately. Ask it to follow
-INSTRUCTIONS.md, ask for missing evidence and return the completed JSON draft.
+evidence. Give the assistant approved evidence separately. Load every pinned input including INSTRUCTIONS.md, methodology-provenance.json and review-worksheet.json. Follow the complete source-first procedure, challenge negative decisions, preserve prior findings, record precise gaps and return the draft JSON and separate local working worksheet. The worksheet is not a machine-validated completeness claim. Independent external requirement adjudication is not implemented in this release.
 Review and correct the draft locally; record the model and human reviewer,
 date, notes and explicit human review attestation before importing.
 
@@ -106,6 +105,10 @@ The separate `from vigil import Vigil` client remains available for authorised
 research on a local Git checkout, subject to the existing VIGIL corpus licence.
 It is not required for company assessment, and the SDK free-use permission
 does not extend to corpus access or reuse.
+
+## Methodology fidelity and release
+
+The portable instructions are a reviewed projection of the canonical VIGIL agent instructions, incident workflow, correction procedure and HIM guidance. `methodology/source-lock.json` pins the governing source blobs; the build stops if they change until the projection is reconciled. The wheel and AI toolkit carry the same instructions, worksheet and source provenance. No incident corpus or internal review files are exported. The assessment schema and structural validation remain unchanged; methodological equivalence requires independent substantive comparison, not a passing build. See [methodology parity and approval brief](methodology/PARITY-REVIEW.md).
 
 ## Tests and release
 

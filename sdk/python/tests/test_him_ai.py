@@ -112,7 +112,17 @@ class HarmAndAIWorkflowTests(unittest.TestCase):
     def test_ai_export_and_review_gate(self):
         with tempfile.TemporaryDirectory() as tmp:
             dest = export_pack(Path(tmp) / "pack")
-            self.assertEqual(len(list(dest.iterdir())), 7)
+            self.assertEqual(len(list(dest.iterdir())), 9)
+            provenance = json.loads((dest / "methodology-provenance.json").read_text())
+            self.assertEqual(provenance["source_commit"], self.t.commit)
+            self.assertEqual(provenance["taxonomy_version"], self.t.version)
+            self.assertEqual(provenance["him_version"], self.h.method["version"])
+            self.assertTrue(provenance["source_documents"])
+            worksheet = json.loads((dest / "review-worksheet.json").read_text())
+            self.assertTrue(all(stage["status"] == "not-reviewed" for stage in worksheet["stages"]))
+            self.assertEqual(worksheet["external_requirements"]["status"], "not-implemented")
+            from importlib.resources import files
+            self.assertEqual((dest / "INSTRUCTIONS.md").read_bytes(), files("vigil").joinpath("data/INSTRUCTIONS.md").read_bytes())
             self.assertIn("VIGIL SDK Free-Use Licence v1.0", (dest / "SDK-LICENCE.md").read_text())
             draft = json.loads((dest / "incident-template.json").read_text())
             self.assertEqual(draft["evidence"], [])
