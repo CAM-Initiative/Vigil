@@ -63,8 +63,45 @@ Reports retain taxonomy edition, source commit, attribution, reviewer and
 limitations. They are not compliance certification, legal findings or CAM
 endorsement. No information is transmitted; the organisation decides whether,
 where and how to share its reports. Do not put sensitive evidence into a public
-report. The SDK does not assign harm severity or independent external compliance
-outcomes, and does not use an LLM to manufacture findings.
+report. The SDK derives harm severity from separately reviewed HIM evidence; it does
+not assign external compliance outcomes or manufacture findings with an LLM.
+
+## Harm Impact and AI-assisted workflows
+
+The installed wheel includes canonical VIGIL-HIM 1.1.0 (twelve dimensions).
+Confirm the actual installed edition and commit in reports. Severity is independent
+of alignment findings. Review the three routing gates first, then the twelve
+dimensions; unknown harm is not S1. The SDK selects the highest supported
+S1–S5 band, or SU when unbanded, without summing or averaging. Generic deployed
+Aggregate Harm has five eligible dimensions and separate evidence gates; the
+eligible denominator is not a victim count.
+
+    vigil-assess him-template > him.json
+    vigil-assess him-criteria privacy-confidentiality --pathway specific_consequence
+
+Add the completed HIM packet to the incident as harm_impact_assessment.
+The report includes thresholds, controlling dimensions, pathway and limitations.
+
+### Bring your own ChatGPT, Claude or local model
+
+    vigil-assess ai-pack ./vigil-ai-workflow
+
+Upload the exported files individually to an organisation-approved ChatGPT or
+Claude chat/project, or supply them to your own model workflow. The pack contains
+only pinned taxonomy, HIM, workflow instructions and empty templates, no company
+evidence. Give the assistant approved evidence separately. Ask it to follow
+INSTRUCTIONS.md, ask for missing evidence and return the completed JSON draft.
+Review and correct the draft locally; record the model and human reviewer,
+date, notes and explicit human review attestation before importing.
+
+    vigil-assess ai-report draft.json --format markdown > report.md
+
+Python automation can call vigil.ai_workflow.export_pack and validate_ai_report.
+The SDK makes no model requests and requires no provider keys. Chat subscriptions
+are not API subscriptions; provider usage costs, context limits, privacy and
+retention settings are the organisation's responsibility. This is a portable
+file-based workflow, not a native ChatGPT/Claude integration or MCP server.
+It cannot prove model reasoning quality, evidence authenticity or human review.
 
 ## Optional observatory research client
 
@@ -81,5 +118,5 @@ CI builds the taxonomy-bearing wheel, installs it, runs assessment and snapshot
 tests, and verifies the CLI. Distribution name is provisional; no PyPI upload
 is configured. No schema, index, canonical classification or website changes.
 The package is not a full VIGIL adjudication engine; future enhancements may
-include a guided UI, HIM assessment, reporting schema interoperability and
+include a guided UI, native provider integration, reporting schema interoperability and
 optional consent-based submission to CAM.
