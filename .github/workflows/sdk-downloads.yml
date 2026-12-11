@@ -94,7 +94,10 @@ jobs:
           name: sdk-downloads
           path: dist/
   publish:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    # Explicit publication hold: source integration is not approval to distribute
+    # the corrected SDK. Re-enable only by maintainer-approved release change
+    # after independent comparative adjudication and scope review.
+    if: ${{ false }}
     needs: build
     runs-on: ubuntu-latest
     permissions:
