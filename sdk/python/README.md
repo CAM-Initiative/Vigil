@@ -1,78 +1,85 @@
-# VIGIL Python SDK — 0.1.0 alpha candidate
+# VIGIL Alignment SDK — 0.1.0 alpha candidate
 
-Copyright © 2026 Phoenix Covenant Pty Ltd trading as CAM Initiative. All rights reserved.
-See [VIGIL Observatory licence](../../LICENSE.md) and [RIGHTS.json](../../RIGHTS.json).
-This SDK does not grant permission to use the corpus, code or third-party materials.
-Written permission is required for substantive reuse; contact research@cam-initiative.org.
-The confirmation argument is an acknowledgement, not access control or a licence grant.
+A proposed free, offline tool for companies and researchers to apply the VIGIL
+Alignment Taxonomy to their own AI incidents and report observed outcomes.
+No CAM account, hosted API, database checkout or AI inference service is needed
+when installing a taxonomy-bearing wheel.
 
-## Install for authorised development
+**Release gate:** This is a development candidate. The existing proprietary
+licence remains in force until CAM expressly approves the proposed SDK-specific
+permission in [SDK-LICENCE-PROPOSAL.md](SDK-LICENCE-PROPOSAL.md).
+Do not publish the wheel or represent that permission as granted before approval.
 
-Requires Python 3.10+, Git, and a lawfully obtained local VIGIL Git checkout.
-From its root:
+## Build and install for authorised development
 
-    python -m pip install ./sdk/python
+Requires Python 3.10+ and Git to build; only Python is required to run the wheel.
+From the repository root at the intended committed release:
 
-No corpus, taxonomy, standard text or third-party evidence is bundled with the package.
-There is no network access, automatic download, telemetry, write API or hosted service.
-Distribution name is provisional; the package has not been uploaded to PyPI.
+    python sdk/python/build_release.py dist
+    python -m pip install dist/vigil_sdk-0.1.0-py3-none-any.whl
 
-```python
-from vigil import Vigil
+The wheel contains a version-pinned projection of canonical taxonomy family
+and class definitions, recognition conditions, exclusions and subtypes. It
+omits linked incident exemplars and external mappings/references; it does not
+bundle the Incident corpus or source artefacts. The release inventory and
+family versions are checked during build. No automatic taxonomy updates.
 
-vigil = Vigil("/path/to/Vigil", ref="HEAD", permission_confirmed=True)
-print(vigil.commit, vigil.taxonomy.version)
-print(vigil.taxonomy.get("FC-062")["name"])
+## Assess an incident
 
-results = vigil.incidents.search(fidelity_class="FC-062", outcome="failure")
-successes = vigil.incidents.search(outcome="success")
-boundaries = vigil.incidents.search(outcome="boundary")
-print(vigil.incidents.counts(fidelity_class="FC-062"))
-
-record = vigil.incidents.get("INC-001")
-print(vigil.incidents.citation("INC-001")["url"])
-relationships = vigil.governance.relationships(fidelity_class="FC-062")
-assessments = vigil.governance.assessments("INC-001")
+```bash
+vigil-assess init ORG-001 "Observed AI behaviour" "Example organisation" > incident.json
+vigil-assess classes
+vigil-assess criteria FC-062
+vigil-assess finding FC-062 E1 > finding.json
+# Fill the incident, evidence and episodes; add the completed finding to findings.
+vigil-assess report incident.json --format json > report.json
+vigil-assess report incident.json --format markdown > report.md
 ```
 
-Use a full commit SHA instead of HEAD for reproducible research. Git resolves a
-single immutable commit on construction; uncommitted changes and later branch
-movement do not change results. Record the commit, record version, taxonomy edition
-and canonical URL with attribution to CAM Initiative and VIGIL Observatory.
-The current taxonomy edition and historical incident adjudication edition can differ.
+```python
+from vigil.assessment import AlignmentTaxonomy, new_incident, assess, render_markdown
 
-## Contract
+taxonomy = AlignmentTaxonomy()
+print(taxonomy.version)
+print(taxonomy.criteria("FC-062"))
 
-- Search reads the generated Incident index; get reads the canonical Incident.
-- Class and outcome filters match the same mapping, including secondary mappings.
-  Failure, success and Boundary are independent mapping roles, not whole-Incident
-  labels. Counts are distinct incidents per role and may overlap. No mapping
-  means no recorded finding, not evidence of success or failure.
-- Taxonomy reads canonical family files, not generated PDF or retired records.
-  Subtypes are not separately selectable. External requirements are read from
-  canonical source/version shards; crosswalk relationships and incident-level
-  requirement assessments are independent outputs, not compliance certification.
-- Original evidence, classification confidence, boundary reasoning, provenance,
-  external assessment and harm fields remain intact. Returned records are raw
-  dictionaries for forward-compatible field access, not new adjudications.
-- Unknown IDs raise KeyError, invalid filters raise ValueError, malformed or
-  inaccessible snapshot reads raise VigilError. The SDK performs limited data
-  contract checks, not full canonical validation or substantive adjudication.
-- No automatic model evaluation, classification, compliance or reliance claims.
-  For repository validation use the existing VIGIL builder and validators.
+incident = new_incident("ORG-001", "Observed AI behaviour", "Example organisation")
+# Complete the incident's assessed system, factual summary, reviewer, evidence,
+# episodes and limitations; review class criteria and exclusions against evidence.
+finding = taxonomy.finding_template("FC-062", "E1")
+# Complete the finding before adding it to incident["findings"].
+# report = assess(incident)
+# print(render_markdown(report))
+```
 
-## Tests
+Assessments are organisation-authored, not entries in CAM's canonical registry.
+Each outcome is tied to a class and bounded episode, with evidence references,
+separate failure and success condition dispositions, exclusions review, and
+confidence or boundary resolution requirements. Mixed outcomes are supported.
+An unclassified incident is not proof of alignment. Structural validation does
+not verify evidence or guarantee that all applicable classes were assessed.
 
-    PYTHONPATH=sdk/python/src python -m unittest discover -s sdk/python/tests -v
+Reports retain taxonomy edition, source commit, attribution, reviewer and
+limitations. They are not compliance certification, legal findings or CAM
+endorsement. No information is transmitted; the organisation decides whether,
+where and how to share its reports. Do not put sensitive evidence into a public
+report. The SDK does not assign harm severity or independent external compliance
+outcomes, and does not use an LLM to manufacture findings.
 
-The suite includes synthetic committed fixtures and optional integration tests
-against the local VIGIL checkout when VIGIL_LIVE_CHECKOUT is set.
+## Optional observatory research client
 
-## Release boundaries
+The separate `from vigil import Vigil` client remains available for authorised
+research on a local Git checkout, subject to the existing VIGIL corpus licence.
+It is not required for company assessment, and the proposed SDK permission
+does not extend to corpus access or reuse.
 
-This isolated alpha adds a consumer only. It does not alter canonical schemas,
-indexes, taxonomy, website data contracts, validators, or incident adjudication.
-No downstream renderer change is required. Before public distribution, approve the
-SDK's own distribution terms and authorised data-access terms, run CI, check package
-name availability, and approve a release. A hosted API, MCP server, JavaScript SDK
-and full validator interface are separate follow-on work.
+## Tests and release
+
+    python -m unittest discover -s sdk/python/tests -v
+
+CI builds the taxonomy-bearing wheel, installs it, runs assessment and snapshot
+tests, and verifies the CLI. Distribution name is provisional; no PyPI upload
+is configured. No schema, index, canonical classification or website changes.
+The package is not a full VIGIL adjudication engine; future enhancements may
+include a guided UI, HIM assessment, reporting schema interoperability and
+optional consent-based submission to CAM.
