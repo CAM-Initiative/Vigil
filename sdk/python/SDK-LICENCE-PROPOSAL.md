@@ -21,8 +21,13 @@ SDK, rebrand it, create derivative taxonomies, package it into a competing
 commercial product, train or fine-tune models on it, or reuse the incident
 corpus or third-party source materials. Use of the official SDK in an
 organisation's internal software and workflows for the stated purpose would
-be permitted. The exact boundary for embedding in external products and
-AI-assisted assessment warrants a separate maintainer decision.
+be permitted. The proposed permission also covers the official VIGIL-HIM methodology and
+providing the official workflow pack to an organisation's own authorised AI
+assistant (including ChatGPT, Claude, API or local inference) solely to assist
+with its own incident assessment and reporting. This does not authorise
+provider training, fine-tuning, unrelated retrieval services or republication.
+Users must ensure their provider terms and data controls permit this bounded
+use. Embedding in unrelated external products remains outside the proposal.
 
 No new reliance rights or warranty are granted. Third-party rights and
 applicable statutory exceptions remain unaffected. This proposal is intended
