@@ -15,6 +15,13 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r integrations/mcp/requirements.txt
+      - run: python -m pip install python-docx
       - run: python -m unittest discover -s integrations/mcp -v
+      - run: python integrations/mcp/build_external_projection.py --ref HEAD --output /tmp/vigil-external-private.json
+      - run: python sdk/python/build_release.py /tmp/vigil-sdk
+      - run: python -m pip install /tmp/vigil-sdk/*.whl
+      - run: vigil-assess ai-pack /tmp/vigil-methodology
+      - run: python -m unittest discover -s sdk/python/tests -v
+      - run: python integrations/mcp/package_plugin.py --endpoint https://test.invalid/mcp --website https://test.invalid --privacy https://test.invalid/privacy --terms https://test.invalid/terms --methodology-pack /tmp/vigil-methodology --output /tmp/vigil-preview.zip
       - run: python integrations/mcp/smoke_mcp.py
       - run: docker build -f integrations/mcp/Dockerfile -t vigil-mcp-preview .

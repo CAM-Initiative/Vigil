@@ -15,7 +15,7 @@ def https_url(value):
     return value
 
 
-def package(endpoint, website, privacy, terms, output, methodology_pack=None):
+def package(endpoint, website, privacy, terms, output, methodology_pack=None, external_projection=None, external_distribution_approved=False):
     manifest = {
         "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
         "name": "vigil-observatory", "version": "0.2.0",
@@ -57,15 +57,24 @@ def package(endpoint, website, privacy, terms, output, methodology_pack=None):
         pack_files = {name: (pack / name).read_bytes() for name in pack_names}
     else:
         pack_files = {}
+    external_bytes = None
+    if external_projection is not None:
+        if not external_distribution_approved or methodology_pack is None:
+            raise ValueError("External projection requires explicit distribution approval and methodology pack")
+        external_bytes = Path(external_projection).read_bytes()
+        if json.loads(external_bytes)["source_commit"] != commit:
+            raise ValueError("External projection and methodology commits differ")
     with ZipFile(output, "w", compression=ZIP_DEFLATED) as z:
         z.writestr("plugin.json", json.dumps(manifest, indent=2))
         z.writestr("mcp.json", json.dumps(connection, indent=2))
         z.writestr("skills/vigil-research/SKILL.md", skill)
         z.writestr("skills/vigil-research/README.md", Path(__file__).with_name("README.md").read_text(encoding="utf-8"))
-        for name in ("REPORTING-CONTRACT.md", "portable_completion.py"):
+        for name in ("REPORTING-CONTRACT.md", "portable_completion.py", "portable_external.py", "render_word_report.py"):
             z.writestr("skills/vigil-research/" + name, Path(__file__).with_name(name).read_bytes())
         for name, data in pack_files.items():
             z.writestr("skills/vigil-research/methodology/" + name, data)
+        if external_bytes is not None:
+            z.writestr("skills/vigil-research/methodology/external-projection.json", external_bytes)
 
 
 if __name__ == "__main__":
@@ -74,7 +83,9 @@ if __name__ == "__main__":
         p.add_argument("--" + name, required=True, type=https_url)
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--methodology-pack", type=Path, required=True, help="Approved pinned SDK ai-pack directory")
+    p.add_argument("--external-projection", type=Path)
+    p.add_argument("--external-distribution-approved", action="store_true")
     a = p.parse_args()
     if urlsplit(a.endpoint).path.rstrip("/") != "/mcp":
         p.error("Endpoint must use /mcp")
-    package(a.endpoint, a.website, a.privacy, a.terms, a.output, a.methodology_pack)
+    package(a.endpoint, a.website, a.privacy, a.terms, a.output, a.methodology_pack, a.external_projection, a.external_distribution_approved)

@@ -117,3 +117,7 @@ The Observatory proprietary licence and separate SDK free-use licence remain
 unchanged. No corpus redistribution, bulk extraction or licence expansion is
 granted by this integration. Production deployment, licensing, privacy/terms,
 endpoint security and independent-client end-to-end tests remain release gates.
+
+## Independent local development tools
+
+From an authorised release checkout, build/install the SDK wheel using sdk/python/build_release.py, then run `vigil-assess ai-pack /path/to/private-methodology`. Build the private external projection using `python integrations/mcp/build_external_projection.py --ref HEAD --output /path/to/private-external.json`. Review source distribution rights before packaging it; `--external-projection` requires explicit `--external-distribution-approved` and matching commits. These flags do not establish legal permission. The projection contains exact reviewed canonical analytical propositions and eligible crosswalks, no Incident records. Run `python integrations/mcp/portable_external.py report.json external.json --resolve` for candidates, then without --resolve for structural candidate coverage. Run `python integrations/mcp/render_word_report.py report.json report.docx` with python-docx available. These are local client-side tools, not remote evidence processing. The SDK final import still requires human attestation; the local closure helper is not a substitute for full SDK validation.
