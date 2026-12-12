@@ -46,9 +46,9 @@ class Catalogue:
             case_id = row["id"]
             if (not isinstance(case_id, str) or not ID.fullmatch(case_id)
                     or case_id in self.rows or row.get("record_type") != "incident"
-                    or row.get("record_state") != "active"
+                    or row.get("record_state") not in {"active", "monitoring"}
                     or not isinstance(row.get("title"), str)):
-                raise ValueError("Invalid or non-active Incident index entry")
+                raise ValueError("Invalid or non-public Incident index entry")
             self.rows[case_id] = row
 
     @staticmethod
@@ -101,6 +101,7 @@ class Catalogue:
             "publisher": "CAM Initiative — VIGIL Observatory",
             "occurred_from": row.get("occurred_from"),
             "platform_or_vendor": row.get("platform_or_vendor"),
+            "record_state": row.get("record_state"),
             "record_version": row.get("record_version"),
             "record_last_updated": row.get("record_last_updated"),
             "classification_status": row.get("classification_status"),
