@@ -92,6 +92,26 @@ def assess(incident: dict, taxonomy: AlignmentTaxonomy | None = None, matrix=Non
 
     Structural checks only: no inference of truth, causation, completeness or compliance.
     """
+    return _assess(incident, taxonomy, matrix)
+
+def validate_draft(incident: dict, taxonomy: AlignmentTaxonomy | None = None, matrix=None,
+                   *, analytical_complete=False) -> dict:
+    """Structural check of an AI draft only; cannot accept or attest a final report."""
+    if incident.get("report_schema_version") != "2.0":
+        raise ValueError("Draft validation requires report 2.0")
+    if incident.get("review_packet", {}).get("requested_status") != "partial":
+        raise ValueError("Unattested SDK draft must remain partial")
+    info = incident.get("ai_assistance")
+    if not isinstance(info, dict) or info.get("human_reviewed") is not False:
+        raise ValueError("Draft must explicitly state human review has not occurred")
+    for key in ("provider", "model"):
+        _text(info.get(key), "Draft AI provenance " + key)
+    for key in ("human_reviewer", "human_review_date", "review_notes"):
+        if info.get(key):
+            raise ValueError("Draft cannot carry human review attestations")
+    return _assess(incident, taxonomy, matrix, draft=True, analytical_complete=analytical_complete)
+
+def _assess(incident, taxonomy=None, matrix=None, *, draft=False, analytical_complete=False):
     t = taxonomy if taxonomy is not None else AlignmentTaxonomy()
     if incident.get("report_schema_version") not in ("1.0", "2.0"):
         raise ValueError("Unsupported company report schema")
@@ -189,7 +209,9 @@ def assess(incident: dict, taxonomy: AlignmentTaxonomy | None = None, matrix=Non
                   review_status="organisation-authored-structurally-checked",
                   outcome_counts={r: sum(f["outcome"] == r for f in findings)
                                   for r in ("failure-occurrence", "successful-invariant", "ambiguous-boundary")})
-    if incident.get("ai_assistance") is not None:
+    if draft:
+        result["review_status"] = "ai-draft-structurally-checked-not-human-reviewed"
+    elif incident.get("ai_assistance") is not None:
         info = incident["ai_assistance"]
         if not isinstance(info, dict) or info.get("human_reviewed") is not True:
             raise ValueError("AI draft requires explicit human review before report")
@@ -204,7 +226,7 @@ def assess(incident: dict, taxonomy: AlignmentTaxonomy | None = None, matrix=Non
         result["harm_impact_assessment"] = h.evaluate(incident["harm_impact_assessment"], evidence)
     if incident["report_schema_version"] == "2.0":
         from .review import validate_review
-        result["methodology_review"] = validate_review(incident, result, t)
+        result["methodology_review"] = validate_review(incident, result, t, draft=draft, analytical_complete=analytical_complete)
     else:
         if incident.get("review_packet") is not None:
             raise ValueError("Review packet requires report schema 2.0")

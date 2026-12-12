@@ -1,6 +1,6 @@
 import copy
 import unittest
-from vigil.assessment import AlignmentTaxonomy, new_incident, assess, render_markdown
+from vigil.assessment import AlignmentTaxonomy, new_incident, assess, render_markdown, validate_draft
 from vigil.him import HarmMatrix
 from vigil.review import review_template, candidate_template
 from vigil.ai_workflow import validate_ai_report
@@ -146,3 +146,22 @@ class PortableReviewTests(unittest.TestCase):
     def test_all_published_exclusion_scopes_supported(self):
         for c in self.t.classes():
             candidate_template(self.t, c["class_id"], "E1")
+
+
+    def test_draft_validation_does_not_attest_human_review(self):
+        self.complete()
+        self.q["requested_status"] = "partial"
+        self.q["human_review"] = {"status": "not-reviewed", "reviewer": "", "date": "", "notes": ""}
+        self.q["stages"][-1].update(status="not-reviewed", basis="")
+        self.i["ai_assistance"] = {"provider": "Fixture", "model": "Fixture", "human_reviewed": False,
+                                  "human_reviewer": "", "human_review_date": "", "review_notes": ""}
+        result = validate_draft(self.i, self.t, self.h, analytical_complete=True)
+        self.assertEqual(result["review_status"], "ai-draft-structurally-checked-not-human-reviewed")
+        self.assertEqual(result["methodology_review"]["status"], "draft-review-completed-evidence-limited")
+        with self.assertRaises(ValueError):
+            assess(self.i, self.t, self.h)
+        with self.assertRaises(ValueError):
+            validate_ai_report(self.i, self.t, self.h)
+        self.q["stages"][3].update(status="not-reviewed", basis="")
+        with self.assertRaises(ValueError):
+            validate_draft(self.i, self.t, self.h, analytical_complete=True)

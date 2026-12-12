@@ -25,7 +25,7 @@ def package(endpoint, website, privacy, terms, output, methodology_pack=None, ex
         "extensions": {"com.openai": {"interface": {
             "displayName": "VIGIL Observatory",
             "shortDescription": "Investigate and adjudicate AI incidents",
-            "longDescription": "Apply VIGIL methodology to internal or public incidents, produce organisation-owned JSON and Word drafts through authorised host storage tools, or support authorised CAM Observatory maintenance using its existing repository workflow. Search public Case Files. The Observatory service does not receive private evidence or publish drafts. Not compliance certification.",
+            "longDescription": "Investigate and adjudicate internal or public AI incidents using VIGIL methodology, produce organisation-owned JSON and Word drafts through authorised host storage tools, or support authorised CAM Observatory maintenance using its existing repository workflow. Search public Case Files. The Observatory service does not receive private evidence or publish drafts. Not compliance certification.",
             "developerName": "CAM Initiative", "capabilities": ["Read"],
             "websiteURL": website, "privacyPolicyURL": privacy, "termsOfServiceURL": terms,
             "defaultPrompt": ["Find a recent AI incident and run the complete VIGIL adjudication workflow.",
@@ -69,7 +69,7 @@ def package(endpoint, website, privacy, terms, output, methodology_pack=None, ex
         z.writestr("mcp.json", json.dumps(connection, indent=2))
         z.writestr("skills/vigil-research/SKILL.md", skill)
         z.writestr("skills/vigil-research/README.md", Path(__file__).with_name("README.md").read_text(encoding="utf-8"))
-        for name in ("REPORTING-CONTRACT.md", "portable_completion.py", "portable_external.py", "render_word_report.py"):
+        for name in ("REPORTING-CONTRACT.md", "portable_completion.py", "portable_external.py", "render_word_report.py", "validate_independent.py"):
             z.writestr("skills/vigil-research/" + name, Path(__file__).with_name(name).read_bytes())
         for name, data in pack_files.items():
             z.writestr("skills/vigil-research/methodology/" + name, data)

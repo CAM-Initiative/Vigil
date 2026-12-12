@@ -22,6 +22,7 @@ class PackageTests(unittest.TestCase):
                     "skills/vigil-research/portable_completion.py",
                     "skills/vigil-research/portable_external.py",
                     "skills/vigil-research/render_word_report.py",
+                    "skills/vigil-research/validate_independent.py",
                 })
                 manifest = json.loads(archive.read("plugin.json"))
                 interface = manifest["extensions"]["com.openai"]["interface"]
