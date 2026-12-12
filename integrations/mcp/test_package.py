@@ -18,6 +18,8 @@ class PackageTests(unittest.TestCase):
                 self.assertEqual(set(archive.namelist()), {
                     "plugin.json", "mcp.json", "skills/vigil-research/SKILL.md",
                     "skills/vigil-research/README.md",
+                    "skills/vigil-research/REPORTING-CONTRACT.md",
+                    "skills/vigil-research/portable_completion.py",
                 })
                 manifest = json.loads(archive.read("plugin.json"))
                 interface = manifest["extensions"]["com.openai"]["interface"]
@@ -33,7 +35,37 @@ class PackageTests(unittest.TestCase):
                 self.assertIn("read", skill)
                 self.assertIn("families[].file", guide)
                 self.assertIn("resolve_clause_external_requirements.py", guide)
+                self.assertIn("Observatory maintenance", skill)
+                self.assertIn("independent investigation", skill)
+                contract = archive.read("skills/vigil-research/REPORTING-CONTRACT.md").decode()
+                self.assertIn(".docx", contract)
+                self.assertIn("Pending or in-progress", contract)
 
+    def test_methodology_pack_allowlist_and_pin(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            pack = root / "pack"
+            pack.mkdir()
+            for name in ("INSTRUCTIONS.md", "review-worksheet.json", "SDK-LICENCE.md",
+                         "incident-template.json", "row-shapes.json", "README.md"):
+                (pack / name).write_text("fixture")
+            for name, value in {
+                "taxonomy.json": {"source_commit": "a", "standard": {"version": "t"}},
+                "him.json": {"source_commit": "a", "methodology": {"version": "h"}},
+                "methodology-provenance.json": {"source_commit": "a", "taxonomy_version": "t", "him_version": "h"},
+            }.items():
+                (pack / name).write_text(json.dumps(value))
+            (pack / "private-evidence.txt").write_text("must not package")
+            out = root / "preview.zip"
+            args = ("https://test.invalid/mcp", "https://test.invalid",
+                    "https://test.invalid/privacy", "https://test.invalid/terms", out, pack)
+            package(*args)
+            with ZipFile(out) as z:
+                self.assertIn("skills/vigil-research/methodology/taxonomy.json", z.namelist())
+                self.assertFalse(any("private-evidence" in n for n in z.namelist()))
+            (pack / "him.json").write_text(json.dumps({"source_commit": "b"}))
+            with self.assertRaises(ValueError):
+                package(*args)
 
 if __name__ == "__main__":
     unittest.main()

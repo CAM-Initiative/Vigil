@@ -15,21 +15,21 @@ def https_url(value):
     return value
 
 
-def package(endpoint, website, privacy, terms, output):
+def package(endpoint, website, privacy, terms, output, methodology_pack=None):
     manifest = {
         "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-        "name": "vigil-observatory", "version": "0.1.0",
+        "name": "vigil-observatory", "version": "0.2.0",
         "description": "Investigate and adjudicate AI incidents with VIGIL methodology; save drafts to authorised user locations and cite public Case Files.",
         "author": {"name": "CAM Initiative", "email": "research@cam-initiative.org", "url": website},
         "homepage": website, "repository": "https://github.com/CAM-Initiative/Vigil",
         "extensions": {"com.openai": {"interface": {
             "displayName": "VIGIL Observatory",
             "shortDescription": "Investigate and adjudicate AI incidents",
-            "longDescription": "Apply canonical VIGIL methodology to new incidents using the host agent, save review outputs through authorised host storage tools, and search public Case Files. The Observatory service does not receive private evidence or publish drafts. Not compliance certification.",
+            "longDescription": "Apply VIGIL methodology to internal or public incidents, produce organisation-owned JSON and Word drafts through authorised host storage tools, or support authorised CAM Observatory maintenance using its existing repository workflow. Search public Case Files. The Observatory service does not receive private evidence or publish drafts. Not compliance certification.",
             "developerName": "CAM Initiative", "capabilities": ["Read"],
             "websiteURL": website, "privacyPolicyURL": privacy, "termsOfServiceURL": terms,
             "defaultPrompt": ["Find a recent AI incident and run the complete VIGIL adjudication workflow.",
-                              "Adjudicate my incident and save the draft to my authorised workspace.",
+                              "Investigate my internal AI incident using authorised files and produce Word and JSON reports.",
                               "Find VIGIL Case Files about AI agent oversight.",
                               "Find documented Aligned outcomes for AI agent recovery."]
         }}}
@@ -40,11 +40,32 @@ def package(endpoint, website, privacy, terms, output):
             "extensions": {"com.openai": {"auth": {"type": "none"}}}}}
     }
     skill = Path(__file__).with_name("SKILL.md").read_text(encoding="utf-8")
+    pack_names = ("taxonomy.json", "him.json", "INSTRUCTIONS.md", "review-worksheet.json",
+                  "methodology-provenance.json", "SDK-LICENCE.md", "incident-template.json",
+                  "row-shapes.json", "README.md")
+    if methodology_pack is not None:
+        pack = Path(methodology_pack)
+        # Explicit allowlist, never copy organisation evidence or arbitrary files.
+        provenance = json.loads((pack / "methodology-provenance.json").read_text(encoding="utf-8"))
+        taxonomy = json.loads((pack / "taxonomy.json").read_text(encoding="utf-8"))
+        him = json.loads((pack / "him.json").read_text(encoding="utf-8"))
+        commit = provenance.get("source_commit")
+        if not commit or taxonomy.get("source_commit") != commit or him.get("source_commit") != commit:
+            raise ValueError("Methodology pack has missing or mixed source commits")
+        if taxonomy["standard"]["version"] != provenance["taxonomy_version"] or him["methodology"]["version"] != provenance["him_version"]:
+            raise ValueError("Methodology pack has mixed editions")
+        pack_files = {name: (pack / name).read_bytes() for name in pack_names}
+    else:
+        pack_files = {}
     with ZipFile(output, "w", compression=ZIP_DEFLATED) as z:
         z.writestr("plugin.json", json.dumps(manifest, indent=2))
         z.writestr("mcp.json", json.dumps(connection, indent=2))
         z.writestr("skills/vigil-research/SKILL.md", skill)
         z.writestr("skills/vigil-research/README.md", Path(__file__).with_name("README.md").read_text(encoding="utf-8"))
+        for name in ("REPORTING-CONTRACT.md", "portable_completion.py"):
+            z.writestr("skills/vigil-research/" + name, Path(__file__).with_name(name).read_bytes())
+        for name, data in pack_files.items():
+            z.writestr("skills/vigil-research/methodology/" + name, data)
 
 
 if __name__ == "__main__":
@@ -52,7 +73,8 @@ if __name__ == "__main__":
     for name in ("endpoint", "website", "privacy", "terms"):
         p.add_argument("--" + name, required=True, type=https_url)
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument("--methodology-pack", type=Path, required=True, help="Approved pinned SDK ai-pack directory")
     a = p.parse_args()
     if urlsplit(a.endpoint).path.rstrip("/") != "/mcp":
         p.error("Endpoint must use /mcp")
-    package(a.endpoint, a.website, a.privacy, a.terms, a.output)
+    package(a.endpoint, a.website, a.privacy, a.terms, a.output, a.methodology_pack)

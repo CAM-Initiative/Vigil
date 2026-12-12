@@ -9,13 +9,17 @@ runtime guidance. This design does not require CAM to receive private evidence o
 have write permission to the user's workspace. It does not automatically publish
 to or mutate CAM's corpus.
 
+## Two operational pathways
+
+The same substantive methodology serves both independent investigations and authorised CAM Observatory maintenance. See [REPORTING-CONTRACT.md](REPORTING-CONTRACT.md) for routing, evidence scope, Word/JSON outputs, completion semantics and validation. Independent investigation defaults to the organisation-owned SDK report 2.0 draft and separate external assessment extension, not the canonical CAM schema. Search authorised internal sources for internal incidents and public sources for public incidents; combine only within the user's approved evidence scope. CAM maintenance continues to use the existing canonical workflow, GitHub, registry and maintainer gates. A branch nominated solely to test or retrieve methodology does not grant publication permission.
+
 ## Invoke from a fresh chat or repository
 
 For a development test, ask: "Use CAM-Initiative/Vigil, branch
 agent/vigil-chatgpt-plugin, read integrations/mcp/SKILL.md and run the complete
 incident adjudication workflow on a recent public incident. Use an available
 private temporary workspace unless I nominate another authorised destination.
-Return the draft, audit and actual blockers without publishing to VIGIL."
+Return the organisation-owned JSON and Word report (or explicitly partial draft and checkpoint), audit and actual blockers without publishing to VIGIL."
 
 With the installed plugin, a natural-language request is sufficient. With the
 GitHub connector or an authorised checkout, load the same skill and follow its
@@ -26,7 +30,7 @@ changed mode. If escalation or telemetry is unavailable, continue every canonica
 verify checkpoint and final output by read-back. No nominated destination is
 required to start when temporary storage or bounded conversation state is available.
 
-### Canonical discovery and version pinning
+### Canonical discovery and version pinning — Observatory or repository fallback
 
 Resolve the selected ref to a commit and read all sources at that commit. A
 deployed client defaults to current main, a branch test to the specified branch.
@@ -54,10 +58,7 @@ Inspect their invocation/inputs before executing; do not claim that a corpus-onl
 validation run validated a separate draft. If no executable runtime or dependency
 is available, retain the actual blocker and return the clearly labelled draft.
 
-The standalone SDK (`sdk/python/README.md`) provides a version-pinned portable
-organisation-owned report and AI workflow pack, not the complete canonical
-external requirement review or a canonical Incident validator. Do not silently
-substitute that report for a full adjudication.
+The standalone SDK (`sdk/python/README.md`) supplies the independent draft contract and pinned AI workflow pack. Its existing external pass is unavailable; the plugin extension keeps external assessment separate and requires the reviewed exact propositions and crosswalk. No canonical corpus validation is required in independent mode. See REPORTING-CONTRACT.md.
 
 ### Output and acceptance
 
@@ -104,8 +105,7 @@ The separate host storage tools are responsible for permissioned writes.
 
 Once the endpoint and public policy URLs are verified, run
 `python integrations/mcp/package_plugin.py --help` and supply the actual URLs.
-The ZIP contains the manifest, MCP configuration and research skill/guide.
-No corpus, credentials or SDK payload is packaged. Test the endpoint as a
+The ZIP contains the manifest, MCP configuration, research skill/guide, reporting contract and the approved version-pinned SDK AI workflow pack. Supply a pack exported by the SDK from the nominated release commit; the pack contains no incident corpus or private evidence. The external projection requires separate distribution approval and is not silently included in the SDK pack. A package without an approved external projection is a development preview with an explicit external-capability limitation, not an end-to-end release. Test the endpoint as a
 custom MCP server in ChatGPT before submitting. See
 https://developers.openai.com/plugins/deploy/submission for developer identity,
 domain verification, review and publication requirements. The manifest's Read

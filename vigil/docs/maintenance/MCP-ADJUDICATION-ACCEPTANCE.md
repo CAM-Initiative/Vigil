@@ -41,3 +41,7 @@ Transport/package tests are necessary, but do not exercise actual hosted-client
 reasoning, external workspace permissions or substantive adjudication. Record
 those acceptance tests separately; do not convert checklist rows into passing
 results merely because the code is present.
+
+## Operational pathway and deliverable acceptance
+
+Apply integrations/mcp/REPORTING-CONTRACT.md. Test independently: (1) organisation-owned internal incident with authorised internal evidence search and no public transmission; (2) public discovery into private portable JSON/Word outputs; (3) mixed evidence with segregated query scope; (4) authorised Observatory ingestion/re-adjudication on nominated GitHub branch with existing canonical schema, validator, allocation and maintainer controls intact; (5) no-publication repository test; (6) completed analytical draft awaiting real human approval; (7) deliberately interrupted or incomplete stage producing partial checkpoint rather than completed report. Verify actual JSON and Word content/consistency, not file presence alone. Test packaged pinned methodology and external resolver/extension separately; unavailable approved external projection is a release blocker, not a passed assessment. Do not substitute portable validation for canonical or vice versa. No change to canonical methodology or blocking corpus validators is authorised by this integration contract.
