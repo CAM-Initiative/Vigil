@@ -19,16 +19,18 @@ def package(endpoint, website, privacy, terms, output):
     manifest = {
         "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
         "name": "vigil-observatory", "version": "0.1.0",
-        "description": "Find and cite public AI alignment Case Files from VIGIL Observatory.",
+        "description": "Investigate and adjudicate AI incidents with VIGIL methodology; save drafts to authorised user locations and cite public Case Files.",
         "author": {"name": "CAM Initiative", "email": "research@cam-initiative.org", "url": website},
         "homepage": website, "repository": "https://github.com/CAM-Initiative/Vigil",
         "extensions": {"com.openai": {"interface": {
             "displayName": "VIGIL Observatory",
-            "shortDescription": "Find documented AI alignment outcomes",
-            "longDescription": "Search public Case Files and retrieve recorded Fidelity Class outcomes. VIGIL describes bounded occurrences, not compliance certification.",
+            "shortDescription": "Investigate and adjudicate AI incidents",
+            "longDescription": "Apply canonical VIGIL methodology to new incidents using the host agent, save review outputs through authorised host storage tools, and search public Case Files. The Observatory service does not receive private evidence or publish drafts. Not compliance certification.",
             "developerName": "CAM Initiative", "capabilities": ["Read"],
             "websiteURL": website, "privacyPolicyURL": privacy, "termsOfServiceURL": terms,
-            "defaultPrompt": ["Find VIGIL Case Files about AI agent oversight.",
+            "defaultPrompt": ["Find a recent AI incident and run the complete VIGIL adjudication workflow.",
+                              "Adjudicate my incident and save the draft to my authorised workspace.",
+                              "Find VIGIL Case Files about AI agent oversight.",
                               "Find documented Aligned outcomes for AI agent recovery."]
         }}}
     }
@@ -42,6 +44,7 @@ def package(endpoint, website, privacy, terms, output):
         z.writestr("plugin.json", json.dumps(manifest, indent=2))
         z.writestr("mcp.json", json.dumps(connection, indent=2))
         z.writestr("skills/vigil-research/SKILL.md", skill)
+        z.writestr("skills/vigil-research/README.md", Path(__file__).with_name("README.md").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

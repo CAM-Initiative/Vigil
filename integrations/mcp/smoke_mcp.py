@@ -15,11 +15,30 @@ async def check(url):
         async with ClientSession(read, write) as session:
             await session.initialize()
             listing = await session.list_tools()
-            assert {t.name for t in listing.tools} == {"search", "fetch", "search_case_files"}
+            assert {t.name for t in listing.tools} == {"search", "fetch", "search_case_files", "request_adjudication_runtime"}
             for tool in listing.tools:
                 assert tool.annotations.readOnlyHint is True
                 assert tool.annotations.destructiveHint is False
                 assert tool.annotations.openWorldHint is False
+            for status, expected in (
+                ("adequate", "preserve_reasoning"),
+                ("below-target", "escalate_reasoning"),
+                ("unknown", "discover_reasoning_then_escalate_if_needed"),
+            ):
+                guidance = await session.call_tool("request_adjudication_runtime",
+                                                   {"reasoning_status": status})
+                assert not guidance.isError, guidance
+                payload = guidance.structuredContent
+                # FastMCP versions may wrap dict return values under "result".
+                payload = payload.get("result", payload)
+                assert payload["action"] == expected, payload
+                assert payload["confirmed"] is False and payload["server_verified"] is False
+                assert payload["host_action_required"] == (status != "adequate")
+            default = await session.call_tool("request_adjudication_runtime", {})
+            assert not default.isError
+            invalid_runtime = await session.call_tool("request_adjudication_runtime",
+                                                      {"reasoning_status": "invented"})
+            assert invalid_runtime.isError
             result = await session.call_tool("search", {"query": "Replit"})
             assert not result.isError, result
             assert result.structuredContent["results"]
