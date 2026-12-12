@@ -1,0 +1,11 @@
+# MCP adjudication redesign — acceptance requirements
+
+Status: implementation requirements; not evidence of implemented controls.
+
+The primary capability is client-side incident adjudication, not historical corpus search. Load the current canonical AGENTS.md, vigil/AGENTS.md, MAINTAINERS.md and INCIDENT-ADJUDICATION-WORKFLOW.md, taxonomy, HIM, schema and applicable external requirements. Do not substitute a condensed prompt or fork the methodology. Pin and record versions.
+
+Require High or higher reasoning effort where the client exposes that setting; Instant is not an acceptable adjudication mode. Request ample reasoning/context budget, potentially across multiple passes. MCP cannot universally select or attest client reasoning mode or token allocation. If unavailable or unverifiable, disclose that limitation; request user selection where supported and do not certify the execution profile. Token consumption alone is not evidence of quality.
+
+Use resumable client-held review state: evidence chronology and provenance, full taxonomy screening with criterion-level dispositions, both successful invariants and failures, independent Boundary evaluation, separate negative-decision challenge, independent HIM route-first assessment and external requirements review, schema validation and human review. Follow the canonical workflow for exact ordering and requirements. Distinguish evidence-limited decisions from unperformed work. Do not mark incomplete work complete. Keep private workplace evidence and review state client-side by default; remote calls must not transmit confidential evidence without explicit authority. No automatic publication or corpus mutation.
+
+Acceptance: blind independent-client tests against adjudicated cases, including mixed outcomes, plausible rejected classes, boundaries, harm independence, incomplete context and interrupted/resumed runs. Compare criterion-level reasoning and evidence, not merely final labels. Test a single user request with multiple tool calls; report client limitations rather than skip steps. Structural validation is necessary but not semantic certification. No release until methodology parity and these tests are reviewed. New schema fields or blocking controls require Gate 1 approval under canonical instructions.
