@@ -81,18 +81,24 @@ def request_adjudication_runtime(
         "action": action,
         "reported_reasoning_status": reasoning_status,
         "minimum_effort": "high",
+        "runtime_is_completion_gate": False,
+        "continue_full_workflow_if_unavailable": True,
+        "manual_effort_advice": "If output is unusually concise relative to the required review and automatic escalation is unavailable, suggest manually increasing reasoning effort for a further pass.",
         "extended_thinking": True,
         "budget_policy": "generous_supported_budget_with_resumable_passes",
         "host_action_required": reasoning_status != "adequate",
+        "host_action_scope": "attempt_supported_escalation_or_auto_routing_only",
         "confirmed": False,
         "server_verified": False,
         "instructions": (
             "Preserve High or higher or a documented adequate equivalent if supported by "
-            "host information. Otherwise discover supported controls and request escalation "
-            "only if needed. If unavailable, request operator selection when necessary; "
-            "record any remaining uncertainty and do not certify full adjudication. "
-            "This tool cannot change or independently verify host settings. The host agent "
-            "may continue independent evidence discovery and workspace setup. Use only "
+            "host information. Otherwise discover supported controls or automatic routing and actively request escalation "
+            "where supported. If unavailable or unverified, record the runtime limitation and continue every canonical stage; "
+            "do not require operator selection or treat unknown reasoning as a completion gate. "
+            "Check actual criterion coverage and validation; if output is unusually concise relative to the required review, "
+            "attempt to complete missing work and suggest manual effort increase if automatic escalation is unavailable. "
+            "Brevity alone is not evidence of reasoning level or incomplete review. "
+            "This tool cannot change or independently verify host settings. Use only "
             "authorised host workspace tools for writing; never send private evidence here."
         ),
     }

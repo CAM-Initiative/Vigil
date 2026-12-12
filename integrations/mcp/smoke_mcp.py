@@ -34,6 +34,10 @@ async def check(url):
                 assert payload["action"] == expected, payload
                 assert payload["confirmed"] is False and payload["server_verified"] is False
                 assert payload["host_action_required"] == (status != "adequate")
+                assert payload["host_action_scope"] == "attempt_supported_escalation_or_auto_routing_only"
+                assert payload["runtime_is_completion_gate"] is False
+                assert payload["continue_full_workflow_if_unavailable"] is True
+                assert "manually increasing reasoning effort" in payload["manual_effort_advice"]
             default = await session.call_tool("request_adjudication_runtime", {})
             assert not default.isError
             invalid_runtime = await session.call_tool("request_adjudication_runtime",

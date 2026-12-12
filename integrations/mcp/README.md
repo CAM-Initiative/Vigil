@@ -21,8 +21,8 @@ With the installed plugin, a natural-language request is sufficient. With the
 GitHub connector or an authorised checkout, load the same skill and follow its
 repository fallback. Do not require an installed Observatory tool to run the
 repository-based procedure. Preserve adequate host reasoning if already selected;
-otherwise request supported escalation. A tool response is not proof the host
-changed mode. Use the host's own filesystem/connector tools for approved writes;
+otherwise actively request supported escalation or automatic routing. A tool response is not proof the host
+changed mode. If escalation or telemetry is unavailable, continue every canonical stage without a runtime gate; judge completeness on the audit and validation. If output is unusually concise relative to the required review and automatic escalation is unavailable, suggest manually increasing effort for a further pass. Use the host's own filesystem/connector tools for approved writes;
 verify checkpoint and final output by read-back. No nominated destination is
 required to start when temporary storage or bounded conversation state is available.
 
