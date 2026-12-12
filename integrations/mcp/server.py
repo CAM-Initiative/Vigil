@@ -8,9 +8,10 @@ from mcp.types import ToolAnnotations
 
 from catalogue import Catalogue, NOTICE
 
-ROOT = Path(__file__).resolve().parents[2]
-catalogue = Catalogue(Path(os.environ.get(
-    "VIGIL_INDEX", ROOT / "vigil" / "VIGIL.Incidents.Index.json")))
+index_path = os.environ.get("VIGIL_INDEX")
+if index_path is None:
+    index_path = str(Path(__file__).resolve().parents[2] / "vigil" / "VIGIL.Incidents.Index.json")
+catalogue = Catalogue(Path(index_path))
 mcp = FastMCP(
     "VIGIL Observatory",
     instructions=NOTICE + " Search is lexical and not exhaustive. "
