@@ -1,7 +1,9 @@
 """VIGIL Observatory MCP server. No write tools or outbound requests."""
 import os
 from pathlib import Path
-from typing import Literal
+from typing import Any, Literal
+
+from pydantic import BaseModel
 
 from mcp.server.fastmcp import FastMCP
 from mcp.types import ToolAnnotations
@@ -27,25 +29,40 @@ READ_ONLY = ToolAnnotations(readOnlyHint=True, destructiveHint=False,
                             idempotentHint=True, openWorldHint=False)
 
 
-@mcp.tool(annotations=READ_ONLY)
-def search(query: str) -> dict:
+class CaseReference(BaseModel):
+    id: str
+    title: str
+    url: str
+
+
+class SearchResults(BaseModel):
+    results: list[CaseReference]
+
+
+class CaseDetails(CaseReference):
+    text: str
+    metadata: dict[str, Any]
+
+
+@mcp.tool(annotations=READ_ONLY, structured_output=True)
+def search(query: str) -> SearchResults:
     """Find public VIGIL Case File references by words or canonical identifier."""
-    return {"results": catalogue.search(query)}
+    return SearchResults(results=catalogue.search(query))
 
 
-@mcp.tool(annotations=READ_ONLY)
-def fetch(id: str) -> dict:
+@mcp.tool(annotations=READ_ONLY, structured_output=True)
+def fetch(id: str) -> CaseDetails:
     """Retrieve bounded citation metadata and recorded Fidelity Class outcomes."""
-    return catalogue.fetch(id)
+    return CaseDetails(**catalogue.fetch(id))
 
 
-@mcp.tool(annotations=READ_ONLY)
+@mcp.tool(annotations=READ_ONLY, structured_output=True)
 def search_case_files(query: str,
                       result: Literal["Aligned", "Not aligned", "Boundary"] | None = None,
-                      class_id: str | None = None, limit: int = 5) -> dict:
+                      class_id: str | None = None, limit: int = 5) -> SearchResults:
     """Find Case Files with optional occurrence-level outcome and Fidelity Class filters.
     Both filters, when supplied, must match the same mapping. Results are not exhaustive."""
-    return {"results": catalogue.search(query, result=result, class_id=class_id, limit=limit)}
+    return SearchResults(results=catalogue.search(query, result=result, class_id=class_id, limit=limit))
 
 
 if __name__ == "__main__":
