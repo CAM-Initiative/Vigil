@@ -64,3 +64,13 @@ Independent: verify pack version/source agreement and literal criteria/threshold
 ```
 
 The empty objects above are shape illustrations, not completed report data. Stage entries contain stage, status, basis, audit_refs, remaining_action. Use the SDK supplied incident-template.json and row-shapes.json for the incident payload. Use render_word_report.py with python-docx where supported or the host's document-authoring tools. The renderer consumes the same report envelope and labels absent derived HIM validation rather than guessing a severity. See portable_completion.py for the local closure check; it checks declared stage state, not truth or exhaustive candidate discovery.
+
+### References
+
+End the Word report with a dedicated References section even when there is an
+earlier source inventory. Cite stable evidence IDs in the chronology and findings.
+Include each source once by ID with available author, publisher, title, publication
+date or version, visible clickable public URL and access date. Use protected
+locators for internal evidence. Keep methodology provenance separate. Derive
+the portable envelope's top-level references from incident.evidence using
+word.references(incident). Preserve the base SDK input and omit unknown metadata.

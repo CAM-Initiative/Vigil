@@ -24,5 +24,7 @@ class WordTests(unittest.TestCase):
             text = "\n".join(p.text for p in Document(dest).paragraphs)
             self.assertIn("Analytical status: partial", text)
             self.assertIn("ORG-1", text)
+            self.assertIn("References", text)
+            self.assertIn("No evidence sources recorded.", text)
             self.assertIn("obtain trace", text)
             self.assertIn("Derived severity not validated", text)

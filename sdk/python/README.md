@@ -127,3 +127,23 @@ New CLI `init` and exported AI templates use report schema 2.0 with review packe
 ### Pre-attestation structural checks
 
 `vigil.assessment.validate_draft` checks an unreviewed report 2.0 draft with explicit AI provenance and no human attestation. Its optional analytical_complete flag checks the completed analytical stage declarations independently of the human review stage. The draft remains SDK-partial, labelled not human-reviewed, and cannot pass existing final-report import until a real reviewer corrects and attests it. This does not implement external requirements in the SDK; the plugin's separate local extension owns that validation. No canonical schema or taxonomy change.
+
+### Word reports and references
+
+Install the optional Word dependency with `python -m pip install python-docx`
+or the wheel's `word` extra. The SDK and independent plugin use one offline
+Word template. Run either command with the original input packet.
+
+    vigil-assess report incident.json --format docx --output investigation.docx
+    vigil-assess ai-report reviewed.json --format docx --output investigation.docx
+
+The second command keeps the human attestation checks. To render a pre-review
+draft in Python, pass the result of `validate_draft(packet)` to
+`vigil.word.render_word(result, "draft.docx")`. The standalone SDK cannot
+validate plugin external assessments. Use the plugin renderer for its envelope.
+
+The References section in Word and Markdown and the derived JSON `references`
+list all use the original evidence IDs. Supply `id` and `description` plus
+available `author`, `publisher`, `title`, `published`, `version`, `accessed`,
+and public `url` or approved internal `locator`. URLs appear in print and
+as clickable links. Keep credentials and signed links out of reports.

@@ -152,3 +152,13 @@ Canonical VIGIL separately resolves candidate external requirements through revi
 ## 6. Completion and scope
 
 This portable projection preserves reasoning controls, not CAM repository administration, incident allocation, publication, correspondence or private review files. No source/case verdict is included as a mandatory answer. If a governing procedure, input or required source cannot be recovered, stop the affected decision and disclose the blocker. No compulsory reporting to CAM. Review worksheet is organisation-owned working material; do not publish sensitive evidence without authorisation.
+
+### Report references
+
+Use the evidence shape in row-shapes.json. Preserve stable IDs across citations,
+the evidence inventory and a separate final References section in Word and
+Markdown. Include known author or publisher, title, publication date or version,
+public URL and access date. For private sources use a protected locator. Never
+invent metadata or include credentials. Cite the pinned methodology separately.
+The SDK derives JSON references from evidence at export. Keep the original
+incident input schema unchanged.

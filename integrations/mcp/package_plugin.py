@@ -85,6 +85,8 @@ def package(endpoint, website, privacy, terms, output, methodology_pack=None, ex
         z.writestr("skills/vigil-research/README.md", Path(__file__).with_name("README.md").read_text(encoding="utf-8"))
         for name in ("REPORTING-CONTRACT.md", "portable_completion.py", "portable_external.py", "render_word_report.py", "validate_independent.py"):
             z.writestr("skills/vigil-research/" + name, Path(__file__).with_name(name).read_bytes())
+        template = Path(__file__).resolve().parents[2] / "sdk/python/src/vigil/word.py"
+        z.writestr("skills/vigil-research/word.py", template.read_bytes())
         for name, data in pack_files.items():
             z.writestr("skills/vigil-research/methodology/" + name, data)
         if external_bytes is not None:

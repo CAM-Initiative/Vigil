@@ -203,7 +203,8 @@ def _assess(incident, taxonomy=None, matrix=None, *, draft=False, analytical_com
                 for r in ("failure-occurrence", "successful-invariant")):
             raise ValueError("Use separately bounded episodes/components for Boundary and decisive findings")
     result = json.loads(json.dumps(incident))
-    result.update(findings=findings, taxonomy_version=t.version, taxonomy_source_commit=t.commit,
+    from .word import references
+    result.update(references=references(incident), findings=findings, taxonomy_version=t.version, taxonomy_source_commit=t.commit,
                   taxonomy_source_url=f"{REPOSITORY}/tree/{t.commit}/vigil/taxonomy",
                   attribution=ATTRIBUTION, limitation=LIMITATION,
                   review_status="organisation-authored-structurally-checked",
@@ -306,4 +307,10 @@ def render_markdown(report: dict) -> str:
         lines.extend(["", "### Detailed review record (JSON)", "```json", json.dumps(q, ensure_ascii=False, indent=2), "```"])
     lines.extend(["", "## Limitations", "Exhaustive review coverage is not certified."])
     lines.extend(f"- {x}" for x in report["assessment_limitations"])
+    from .word import references, citation
+    lines.extend(["", "## References"])
+    for row in references(report):
+        lines.append("- " + citation(row) + (" — " + row["url"] if row.get("url") else ""))
+    if not report["evidence"]:
+        lines.append("No evidence sources recorded.")
     return "\n".join(lines)+"\n"
