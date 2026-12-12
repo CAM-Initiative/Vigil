@@ -56,8 +56,9 @@ def validate_external(report, projection):
         for field in ("class_ids", "relationship_ids"):
             if sorted(row[field]) != target[field]:
                 raise ValueError("Incorrect external derivation")
-        if row["source_version"] != target["requirement"]["source_version"]:
-            raise ValueError("External requirement version mismatch")
+        for field in ("source_version", "external_source_id", "clause_or_control", "normative_force"):
+            if row[field] != target["requirement"][field]:
+                raise ValueError("External requirement metadata mismatch: " + field)
         if row["disposition"] not in {"aligned", "not-aligned", "boundary", "excluded"}:
             raise ValueError("Unknown external disposition")
         for field in ("relevance_basis", "assessment_basis"):

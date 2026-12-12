@@ -58,6 +58,8 @@ def render(report, destination):
         d.add_heading(f"{r['class_id']} — {r['outcome']}", 2)
         d.add_paragraph(f"Episode: {r['episode_id']} | Evidence: {', '.join(r['evidence_refs'])}")
         d.add_paragraph(r["classification_basis"])
+        if r.get("material_engagement"):
+            d.add_paragraph("Material engagement: " + r["material_engagement"])
         if r.get("confidence"):
             d.add_paragraph("Confidence: " + r["confidence"])
         if r.get("decisive_blocker"):
@@ -67,6 +69,16 @@ def render(report, destination):
         for polarity, checks in r.get("criteria", {}).items():
             d.add_paragraph(polarity.title() + " recognition", style="Heading 3")
             lines([f"{c['condition']} — {c['status']}: {c['basis']} (evidence: {', '.join(c['evidence_refs'])})" for c in checks])
+    section("Material candidate decisions and negative challenges")
+    for r in q.get("candidate_reviews", []):
+        if r.get("final_disposition") == "mapped":
+            continue
+        d.add_heading(f"{r['class_id']} | {r['episode_id']} — {r.get('final_disposition') or 'pending'}", 2)
+        d.add_paragraph(r.get("engagement_basis", "Engagement not adjudicated"))
+        n = r.get("negative_challenge") or {}
+        for key in ("decisive_missing_fact", "strongest_counterargument", "reconciliation"):
+            if n.get(key):
+                d.add_paragraph(key.replace("_", " ").capitalize() + ": " + n[key])
     section("Harm Impact")
     h = report.get("derived_him")
     if not h:
@@ -77,12 +89,18 @@ def render(report, destination):
         if report.get("derived_him"):
             d.add_paragraph("Overall severity: " + str(h["overall_severity"]))
         d.add_paragraph(h.get("coverage_note", ""))
+        screen = h.get("aggregate_harm_screening") or {}
+        if screen.get("rationale"):
+            d.add_paragraph("Route rationale: " + screen["rationale"])
+        if h.get("assessment_gap"):
+            d.add_paragraph("Assessment gap: " + h["assessment_gap"])
         for r in h.get("dimensions", []):
             d.add_paragraph(f"{r['dimension_id']}: {r.get('severity') or r.get('assessment_status')} — {r.get('assessment_basis', '')}", style="List Bullet")
     section("External governance requirements", "Status: " + x["status"])
     for r in x["candidates"]:
         if r["disposition"] != "excluded":
-            d.add_heading(f"{r['requirement_id']} — {r['disposition']}", 2)
+            d.add_heading(f"{r['external_source_id']} {r['clause_or_control']} — {r['disposition']}", 2)
+            d.add_paragraph(f"{r['requirement_id']} | Normative force: {r['normative_force']}")
             d.add_paragraph(f"Episode: {r['episode_id']} | Source version: {r['source_version']} | Evidence: {', '.join(r['evidence_refs'])}")
             d.add_paragraph(r["relevance_basis"])
             d.add_paragraph(r["assessment_basis"])
@@ -101,7 +119,7 @@ def render(report, destination):
     section("Human review and sign-off")
     d.add_paragraph("Human review: " + e["human_review_status"])
     d.add_paragraph("Organisation-owned assessment. Not independent verification, legal advice, compliance certification or CAM endorsement.")
-    d.add_paragraph("Detailed candidate, exclusion, source-proposition and prior-decision audit: companion JSON report.")
+    d.add_paragraph("Detailed criterion, source-proposition and prior-decision audit is retained in the authorised investigation workspace; the structured JSON is supplied when requested.")
     d.save(destination)
     # Verify the actual OOXML can be reopened.
     check = Document(destination)

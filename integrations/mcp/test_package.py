@@ -66,6 +66,13 @@ class PackageTests(unittest.TestCase):
             with ZipFile(out) as z:
                 self.assertIn("skills/vigil-research/methodology/taxonomy.json", z.namelist())
                 self.assertFalse(any("private-evidence" in n for n in z.namelist()))
+            external = root / "external.json"
+            external.write_text(json.dumps({"source_commit": "a"}))
+            with self.assertRaises(ValueError):
+                package(*args, external_projection=external)
+            package(*args, external_projection=external, external_distribution_approved=True)
+            with ZipFile(out) as z:
+                self.assertIn("skills/vigil-research/methodology/external-projection.json", z.namelist())
             (pack / "him.json").write_text(json.dumps({"source_commit": "b"}))
             with self.assertRaises(ValueError):
                 package(*args)

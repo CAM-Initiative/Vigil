@@ -6,13 +6,13 @@ class ExternalTests(unittest.TestCase):
         self.proj = {"source_commit": "pin", "relationships": [
             {"class_id": "FC", "requirement_id": "R", "relationship_id": "L", "review_status": "supported", "strength": "direct"},
             {"class_id": "FC", "requirement_id": "X", "relationship_id": "LX", "review_status": "pending", "strength": "direct"}],
-            "requirements": [{"requirement_id": "R", "source_version": "v"}]}
+            "requirements": [{"requirement_id": "R", "source_version": "v", "external_source_id": "SRC", "clause_or_control": "1", "normative_force": "voluntary"}]}
         self.report = {"incident": {"review_packet": {"source_commit": "pin"},
             "findings": [{"class_id": "FC", "episode_id": "E1", "outcome": "failure-occurrence"}],
             "evidence": [{"id": "S"}]}, "execution": {"source_commit": "pin"},
             "external_review": {"source_commit": "pin", "status": "completed", "candidates": [
                 {"episode_id": "E1", "requirement_id": "R", "class_ids": ["FC"], "relationship_ids": ["L"],
-                 "source_version": "v", "disposition": "aligned", "relevance_basis": "Fixture",
+                 "source_version": "v", "external_source_id": "SRC", "clause_or_control": "1", "normative_force": "voluntary", "disposition": "aligned", "relevance_basis": "Fixture",
                  "assessment_basis": "Independently reviewed", "evidence_refs": ["S"]}], "limitations": []}}
     def test_resolve_and_independent_polarity(self):
         self.assertEqual(len(resolve(self.report["incident"], self.proj)), 1)

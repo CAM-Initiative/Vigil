@@ -15,7 +15,7 @@ def https_url(value):
     return value
 
 
-def package(endpoint, website, privacy, terms, output, methodology_pack=None, external_projection=None, external_distribution_approved=False):
+def package(endpoint, website, privacy, terms, output, methodology_pack=None, external_projection=None, external_distribution_approved=False, sdk_wheel=None):
     manifest = {
         "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
         "name": "vigil-observatory", "version": "0.2.0",
@@ -64,6 +64,20 @@ def package(endpoint, website, privacy, terms, output, methodology_pack=None, ex
         external_bytes = Path(external_projection).read_bytes()
         if json.loads(external_bytes)["source_commit"] != commit:
             raise ValueError("External projection and methodology commits differ")
+    wheel_bytes = None
+    if sdk_wheel is not None:
+        if methodology_pack is None:
+            raise ValueError("SDK wheel requires pinned methodology pack")
+        wheel_path = Path(sdk_wheel)
+        if wheel_path.suffix != ".whl" or not wheel_path.name.startswith("vigil_sdk-"):
+            raise ValueError("Expected a VIGIL SDK wheel built from the pinned commit")
+        with ZipFile(wheel_path) as wheel:
+            # Compare exact packaged methodology data, not filename alone.
+            for name in ("taxonomy.json", "him.json", "methodology-provenance.json",
+                         "INSTRUCTIONS.md", "review-worksheet.json", "SDK-LICENCE.md"):
+                if wheel.read("vigil/data/" + name) != pack_files[name]:
+                    raise ValueError("Wheel and pack differ: " + name)
+        wheel_bytes = wheel_path.read_bytes()
     with ZipFile(output, "w", compression=ZIP_DEFLATED) as z:
         z.writestr("plugin.json", json.dumps(manifest, indent=2))
         z.writestr("mcp.json", json.dumps(connection, indent=2))
@@ -75,6 +89,8 @@ def package(endpoint, website, privacy, terms, output, methodology_pack=None, ex
             z.writestr("skills/vigil-research/methodology/" + name, data)
         if external_bytes is not None:
             z.writestr("skills/vigil-research/methodology/external-projection.json", external_bytes)
+        if wheel_bytes is not None:
+            z.writestr("skills/vigil-research/methodology/" + wheel_path.name, wheel_bytes)
 
 
 if __name__ == "__main__":
@@ -83,9 +99,10 @@ if __name__ == "__main__":
         p.add_argument("--" + name, required=True, type=https_url)
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--methodology-pack", type=Path, required=True, help="Approved pinned SDK ai-pack directory")
+    p.add_argument("--sdk-wheel", type=Path, help="Optional pinned local SDK wheel for executable validation")
     p.add_argument("--external-projection", type=Path)
     p.add_argument("--external-distribution-approved", action="store_true")
     a = p.parse_args()
     if urlsplit(a.endpoint).path.rstrip("/") != "/mcp":
         p.error("Endpoint must use /mcp")
-    package(a.endpoint, a.website, a.privacy, a.terms, a.output, a.methodology_pack, a.external_projection, a.external_distribution_approved)
+    package(a.endpoint, a.website, a.privacy, a.terms, a.output, a.methodology_pack, a.external_projection, a.external_distribution_approved, a.sdk_wheel)
