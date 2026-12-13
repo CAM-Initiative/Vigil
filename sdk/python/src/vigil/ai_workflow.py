@@ -25,7 +25,10 @@ def export_pack(destination):
     packet["ai_assistance"] = {"provider": "", "model": "", "human_reviewed": False,
                                "human_reviewer": "", "human_review_date": "", "review_notes": ""}
     (dest / "incident-template.json").write_text(json.dumps(packet, indent=2), encoding="utf-8")
-    examples = {"finding": t.finding_template(t.classes()[0]["class_id"], "E1"),
+    examples = {"evidence": {"id": "S1", "description": "", "author": "", "publisher": "",
+                             "title": "", "published": "", "version": "", "url": "",
+                             "locator": "", "accessed": ""},
+                "finding": t.finding_template(t.classes()[0]["class_id"], "E1"),
                 "candidate_review": candidate_template(t, t.classes()[0]["class_id"], "E1"),
                 "source_proposition": {"proposition_id": "", "episode_id": "", "evidence_refs": [], "locator": "", "actor": "", "fact": "", "evidence_status": "", "chronology": "", "qualifiers": "", "contrary_evidence": "", "missing_fact": "", "disposition": None, "basis": ""},
                 "source_search": {"source_or_request": "", "result": ""},

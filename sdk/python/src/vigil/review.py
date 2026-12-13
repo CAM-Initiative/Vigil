@@ -60,7 +60,7 @@ def _notes(value, label):
 def _key(row):
     return (row["class_id"], row["episode_id"], row["outcome"])
 
-def validate_review(packet, report, taxonomy):
+def validate_review(packet, report, taxonomy, *, draft=False, analytical_complete=False):
     """Validate recorded review declarations, not whether the reasoning is substantively correct."""
     q = packet.get("review_packet")
     if not isinstance(q, dict) or q.get("review_packet_version") != "1.0":
@@ -70,7 +70,9 @@ def validate_review(packet, report, taxonomy):
     requested = q.get("requested_status")
     if requested not in ("partial", "review-completed"):
         raise ValueError("Unknown review status")
-    complete = requested == "review-completed"
+    if draft and requested != "partial":
+        raise ValueError("Draft cannot assert SDK final review completion")
+    complete = analytical_complete if draft else requested == "review-completed"
     evidence = {x["id"] for x in packet["evidence"]}
     episodes = {x["id"] for x in packet["episodes"]}
     findings = {_key(x): x for x in report["findings"]}
@@ -94,7 +96,7 @@ def validate_review(packet, report, taxonomy):
             _text(x.get("basis"), "Stage basis")
         if status in {"blocked", "reviewed-evidence-limited"} and not blockers:
             raise ValueError("Name the specific evidence limitation or blocker")
-        if complete and status not in DONE:
+        if complete and status not in DONE and not (draft and x["stage"] == "human_review"):
             raise ValueError("Unperformed or blocked stage cannot claim completed review")
         limited |= status == "reviewed-evidence-limited"
     searches = _rows(q.get("source_searches"), "Source search record")
@@ -315,15 +317,24 @@ def validate_review(packet, report, taxonomy):
     _text(external.get("basis"), "External requirement limitation")
     work = _notes(q.get("outstanding_work"), "Outstanding work")
     human = q.get("human_review", {})
-    if human.get("status") != "reviewed":
-        raise ValueError("Report requires actual human review; retain unreviewed draft separately")
-    for k in ("reviewer", "date", "notes"):
-        _text(human.get(k), "Human review " + k)
-    if human["reviewer"] != packet["reviewer"] or human["date"] != packet["review_date"]:
-        raise ValueError("Human review identity and date must match report")
-    if packet.get("ai_assistance") and (human["reviewer"] != packet["ai_assistance"]["human_reviewer"] or human["date"] != packet["ai_assistance"]["human_review_date"]):
-        raise ValueError("AI and review packet human attestations disagree")
+    if draft:
+        if human.get("status") != "not-reviewed" or any(human.get(k) for k in ("reviewer", "date", "notes")):
+            raise ValueError("Unattested draft must not contain human review claims")
+        if stages[-1]["status"] != "not-reviewed":
+            raise ValueError("Draft human review stage must be not-reviewed")
+    else:
+        if human.get("status") != "reviewed":
+            raise ValueError("Report requires actual human review; retain unreviewed draft separately")
+        for k in ("reviewer", "date", "notes"):
+            _text(human.get(k), "Human review " + k)
+        if human["reviewer"] != packet["reviewer"] or human["date"] != packet["review_date"]:
+            raise ValueError("Human review identity and date must match report")
+        if packet.get("ai_assistance") and (human["reviewer"] != packet["ai_assistance"]["human_reviewer"] or human["date"] != packet["ai_assistance"]["human_review_date"]):
+            raise ValueError("AI and review packet human attestations disagree")
     if complete and work:
         raise ValueError("Outstanding review work cannot claim completion")
-    return {"status": ("review-completed-evidence-limited" if limited else "review-completed") if complete else "partial",
+    status = ("review-completed-evidence-limited" if limited else "review-completed") if complete else "partial"
+    if draft:
+        status = "draft-" + status
+    return {"status": status,
             "external_requirements": "not-implemented", "limitation": LIMIT}
