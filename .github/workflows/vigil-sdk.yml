@@ -1,0 +1,38 @@
+name: VIGIL SDK
+on:
+  pull_request:
+    paths:
+      - 'sdk/python/**'
+      - 'LICENSE.md'
+      - 'RIGHTS.json'
+      - 'vigil/**'
+      - '.github/workflows/vigil-sdk.yml'
+  push:
+    branches: ['work/sdk-methodology-fidelity']
+    paths:
+      - 'sdk/python/**'
+      - '.github/workflows/vigil-sdk.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  python-sdk:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.10', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python sdk/python/build_release.py dist
+      - run: python -m pip install dist/vigil_sdk-*.whl
+      - run: python -m unittest discover -s sdk/python/tests -v
+        env:
+          VIGIL_LIVE_CHECKOUT: ${{ github.workspace }}
+      - run: vigil-assess criteria FC-062
+      - run: vigil-assess init TEST-001 "CLI smoke" "Fixture organisation" > /tmp/vigil-review.json
+      - run: vigil-assess candidate FC-062 E1 > /tmp/vigil-candidate.json
+      - run: python -c "import json; assert json.load(open('/tmp/vigil-review.json'))['report_schema_version'] == '2.0'; assert json.load(open('/tmp/vigil-candidate.json'))['exclusions']"
+      - run: python -c "from importlib.resources import files; assert 'VIGIL SDK Free-Use Licence v1.0' in files('vigil').joinpath('data/SDK-LICENCE.md').read_text(encoding='utf-8')"

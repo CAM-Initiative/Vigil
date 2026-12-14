@@ -153,6 +153,14 @@ When testing validator behaviour, prefer an isolated fixture or direct rule muta
 Dataset-specific snapshot tests are appropriate only where the underlying value is explicitly immutable (for example, stable allocated IDs). Avoid duplicating the same invariant through hard-coded counts, version strings and incident-specific assertions.
 
 
+### Test lifecycle and closure
+
+Before introducing an executable check, identify its purpose and lifecycle in the change record: durable architectural invariant, reusable regression fixture, or bounded migration/adjudication acceptance check. For a durable check, identify the stable contract it protects and prefer synthetic or version-pinned fixtures rather than locking the mutable live corpus. For a bounded check, identify its owner, work package and retirement condition; keep it outside permanent CI discovery and preserve the dated result in the existing review history. Historical research assertions are evidence of the decision at that time, not executable constraints on a later authorised re-adjudication.
+
+At work-package closeout, review temporary checks, scripts and workflows for retirement; verify the permanent suite still protects the intended invariant and that no other subsystem depends on removed machinery. Do not remove a genuine regression check to obtain green CI. Do not convert a temporary test into a permanent control or change the accepted record set without the existing maintainer Gate 1 approval. Retain Git history and review evidence; do not rewrite canonical research to satisfy a stale snapshot.
+
+For every Incident task, including resumed work, complete **Context recovery and adjudication preflight** in the Incident workflow before any substantive decision or edit. Passing CI does not establish that the applicable taxonomy, HIM method or earlier authorised dispositions were actually read and applied.
+
 ## Incident rebuild and re-adjudication gate
 
 Substantive Incident rebuilds, refactors and taxonomy re-adjudications MUST follow `vigil/docs/maintenance/INCIDENT-ADJUDICATION-WORKFLOW.md`.

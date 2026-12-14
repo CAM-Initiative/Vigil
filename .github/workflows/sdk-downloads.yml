@@ -1,0 +1,147 @@
+name: SDK downloads
+on:
+  push:
+    branches: [main, 'work/sdk-methodology-fidelity']
+    paths:
+      - 'sdk/python/**'
+      - 'AGENTS.md'
+      - 'vigil/AGENTS.md'
+      - 'vigil/MAINTAINERS.md'
+      - 'vigil/docs/maintenance/INCIDENT-ADJUDICATION-WORKFLOW.md'
+      - 'vigil/docs/maintenance/ADJUDICATION-ROOT-CAUSE-CORRECTIONS.md'
+      - 'vigil/docs/incident-severity-standard.md'
+      - 'vigil/docs/maintenance/HARM-IMPACT-METHODOLOGY-MAINTENANCE.md'
+      - 'vigil/docs/maintenance/EXTERNAL-REQUIREMENT-ADJUDICATION.md'
+      - 'vigil/taxonomy/**'
+      - 'vigil/methodologies/**'
+      - 'vigil/VIGIL.Schema.json'
+      - '.github/workflows/sdk-downloads.yml'
+  pull_request:
+    paths:
+      - 'sdk/python/**'
+      - 'AGENTS.md'
+      - 'vigil/AGENTS.md'
+      - 'vigil/MAINTAINERS.md'
+      - 'vigil/docs/maintenance/INCIDENT-ADJUDICATION-WORKFLOW.md'
+      - 'vigil/docs/maintenance/ADJUDICATION-ROOT-CAUSE-CORRECTIONS.md'
+      - 'vigil/docs/incident-severity-standard.md'
+      - 'vigil/docs/maintenance/HARM-IMPACT-METHODOLOGY-MAINTENANCE.md'
+      - 'vigil/docs/maintenance/EXTERNAL-REQUIREMENT-ADJUDICATION.md'
+      - 'vigil/taxonomy/**'
+      - 'vigil/methodologies/**'
+      - 'vigil/VIGIL.Schema.json'
+      - '.github/workflows/sdk-downloads.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: sdk-downloads-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - run: python sdk/python/build_release.py dist
+        env:
+          VIGIL_SDK_BUILD_NUMBER: ${{ github.run_number }}
+      - run: python -m pip install dist/*.whl
+      - run: python -m unittest discover -s sdk/python/tests -v
+      - run: vigil-assess ai-pack ./vigil-ai-workflow
+      - run: |
+          python -m zipfile -c dist/vigil-ai-toolkit.zip vigil-ai-workflow
+          python -m zipfile -t dist/vigil-ai-toolkit.zip
+          (cd dist && sha256sum *.whl *.zip > SHA256SUMS.txt)
+      - name: Check package contents and generate release manifest
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, pathlib, zipfile
+          root = pathlib.Path('dist')
+          wheel, = root.glob('*.whl')
+          toolkit = root / 'vigil-ai-toolkit.zip'
+          version = wheel.name.split('-')[1]
+          tag = 'sdk-v' + version
+          commit = os.environ['GITHUB_SHA']
+          base = f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/releases/download/{tag}"
+          expected = {'taxonomy.json', 'him.json', 'SDK-LICENCE.md', 'incident-template.json', 'row-shapes.json', 'INSTRUCTIONS.md', 'README.md', 'review-worksheet.json', 'methodology-provenance.json'}
+          with zipfile.ZipFile(toolkit) as z, zipfile.ZipFile(wheel) as w:
+              names = {n for n in z.namelist() if not n.endswith('/')}
+              assert names == {'vigil-ai-workflow/' + n for n in expected}, names
+              for n in ('taxonomy.json', 'him.json', 'SDK-LICENCE.md', 'INSTRUCTIONS.md', 'review-worksheet.json', 'methodology-provenance.json'):
+                  assert z.read('vigil-ai-workflow/' + n) == w.read('vigil/data/' + n), n
+              taxonomy = json.loads(z.read('vigil-ai-workflow/taxonomy.json'))
+              him = json.loads(z.read('vigil-ai-workflow/him.json'))
+              assert taxonomy['source_commit'] == him['source_commit'] == commit
+              provenance = json.loads(z.read('vigil-ai-workflow/methodology-provenance.json'))
+              assert provenance['source_commit'] == commit
+              assert provenance['taxonomy_version'] == taxonomy['standard']['version']
+              assert provenance['him_version'] == him['methodology']['version']
+              assert len(him['methodology']['dimensions']) == 12
+          def asset(p):
+              return {'name': p.name, 'url': base + '/' + p.name, 'sha256': hashlib.sha256(p.read_bytes()).hexdigest(), 'size_bytes': p.stat().st_size}
+          manifest = {'schema_version': 1, 'sdk_version': version, 'tag': tag, 'source_commit': commit,
+                      'taxonomy_version': taxonomy['standard']['version'], 'him_version': him['methodology']['version'], 'methodology_projection_version': provenance['projection_version'],
+                      'assets': {'python_sdk': asset(wheel), 'ai_toolkit': asset(toolkit), 'checksums': asset(root / 'SHA256SUMS.txt')}}
+          (root / 'release-manifest.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sdk-downloads
+          path: dist/
+  publish:
+    # Explicit publication hold: source integration is not approval to distribute
+    # the corrected SDK. Re-enable only by maintainer-approved release change
+    # after independent comparative adjudication and scope review.
+    if: ${{ false }}
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: sdk-downloads
+          path: dist
+      - name: Publish versioned release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag=$(jq -er .tag dist/release-manifest.json)
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" dist/*.whl dist/*.zip dist/SHA256SUMS.txt --target "$GITHUB_SHA" --title "VIGIL SDK ${tag#sdk-v}" --notes "Free-use alpha SDK and AI toolkit from source commit $GITHUB_SHA. See included licence." --prerelease --draft --latest=false
+          fi
+          # Never overwrite an existing release asset. A retry must match the published bytes.
+          gh release edit "$tag" --draft=false --latest=false
+      - name: Verify anonymous public downloads
+        run: |
+          set -euo pipefail
+          mkdir verified
+          jq -r '.assets[] | [.name, .url] | @tsv' dist/release-manifest.json | while read -r name url; do
+            curl --fail --silent --show-error --location --retry 5 --retry-all-errors --connect-timeout 20 --max-time 180 "$url" --output "verified/$name"
+            cmp "dist/$name" "verified/$name"
+          done
+          (cd verified && sha256sum --check SHA256SUMS.txt)
+          python -m zipfile -t verified/vigil-ai-toolkit.zip
+          python -m pip install --no-deps --force-reinstall verified/*.whl
+          vigil-assess classes > /dev/null
+      - name: Publish verified release manifest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag=$(jq -er .tag dist/release-manifest.json)
+          if ! gh release view "$tag" --json assets --jq '.assets[].name' | grep -Fx 'release-manifest.json'; then
+            gh release upload "$tag" dist/release-manifest.json
+          fi
+          url="https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/release-manifest.json"
+          curl --fail --silent --show-error --location --retry 5 --retry-all-errors --connect-timeout 20 --max-time 180 "$url" --output verified/release-manifest.json
+          cmp dist/release-manifest.json verified/release-manifest.json
+          echo "Verified public release: $url" >> "$GITHUB_STEP_SUMMARY"

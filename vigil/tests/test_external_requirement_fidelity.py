@@ -39,6 +39,34 @@ class ExternalRequirementFidelityTests(unittest.TestCase):
         self.assertEqual(len(warnings), len(complete - assured))
         self.assertTrue(all(warning.startswith("effective downgrade:") for warning in warnings))
 
+    def test_assured_sources_have_resolved_metadata_for_current_requirements(self):
+        req_root = module.SCOPE_PATH.parent
+        requirements = module.load(req_root / "requirements.json")["requirements"]
+        metadata = module.load(req_root / "metadata-review.json")["entries"]
+        by_id = {entry["requirement_id"]: entry for entry in metadata}
+        assured = {
+            module.source_key(entry)
+            for entry in module.load(module.FIDELITY_PATH)["entries"]
+            if entry["fidelity_status"] == "assured"
+        }
+        for record in requirements:
+            if module.source_key(record) in assured:
+                review = by_id[record["requirement_id"]]
+                self.assertNotIn("review-required", review["field_status"].values())
+
+    def test_retired_ieee7009_identities_do_not_reappear(self):
+        req_root = module.SCOPE_PATH.parent
+        retirement = module.load(req_root / "retirements" / "IEEE-7009-2024.json")
+        requirements = module.load(req_root / "requirements.json")["requirements"]
+        ids = {record["requirement_id"] for record in requirements}
+        ledger = module.load(req_root / "metadata-review.json")["entries"]
+        retired = {entry["requirement_id"] for entry in retirement["retired_requirements"]}
+        self.assertFalse(retired & ids)
+        self.assertFalse(retired & {entry["requirement_id"] for entry in ledger})
+        for entry in retirement["retired_requirements"]:
+            self.assertTrue(entry["successor_requirement_ids"])
+            self.assertTrue(set(entry["successor_requirement_ids"]) <= ids | retired)
+
     def test_nonassured_historical_completion_is_not_effective_completion(self):
         fidelity = copy.deepcopy(module.load(module.FIDELITY_PATH))
         scope = module.load(module.SCOPE_PATH)

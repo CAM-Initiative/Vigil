@@ -1,6 +1,19 @@
 # VIGIL Agent Instructions
 
+
+## Squash-only merges into main
+
+After explicit maintainer authorisation and successful required checks for the current head, merge approved pull requests into main using squash only. For GitHub connector calls explicitly set `merge_method: "squash"` and the expected head SHA; for CLI use `gh pr merge --squash --match-head-commit <sha>`. Agents, scheduled tasks, release workflows and maintainers must not select the default merge method, create a merge commit or use rebase-and-merge for PR publication. If squash is unavailable or fails, stop and report the blocker; do not fall back to another method. Verify the resulting main commit has exactly one parent. Configure the GitHub repository to allow squash merges only. This does not prohibit authorised reconciliation of current main into a working branch, bounded ingestion rebase procedures, or ordinary authorised generated-index commits. Do not rewrite published history to remove earlier merge commits.
+
 These instructions apply to the repository. `vigil/AGENTS.md` and `vigil/MAINTAINERS.md` add the detailed maintenance contract.
+
+## Adjudication continuity — load before acting
+
+A new thread, resumed/compacted conversation, agent handoff or changed repository baseline must recover the applicable repository context before any substantive Incident decision or edit. Follow **Context recovery and adjudication preflight** in `vigil/docs/maintenance/INCIDENT-ADJUDICATION-WORKFLOW.md`. Read the live branch/record, governing instructions, applicable canonical taxonomy and HIM methodology, and prior decision evidence; a chat summary, recollection or passing CI is not a substitute. If required context is missing or contradictory, preserve the current decision and stop the affected edit rather than guessing.
+
+Keep **Fidelity Class role and confidence, Harm Impact pathway/severity, and independent external requirement alignment** separate. Material impairment in a HIM threshold is not by itself a taxonomy role or recognition condition; no harm score, absent harm or unresolved harm can by itself assign or downgrade a Fidelity Class. For new or substantively reopened HIM assessments, perform the mandatory Aggregate Harm route-first screen using the current governing methodology. Do not reopen HIM merely because a taxonomy mapping is under review.
+
+Interpret maintainer corrections at their stated scope (Incident, class, role, episode, dimension or field); never propagate a narrow correction into other accepted decisions without independent evidence and authority. Preserve the full prior decision and explain any proposed change against the actual evidence and applicable versioned criteria. If scope is materially ambiguous, continue read-only work but hold the affected write.
 
 VIGIL is an Incident-centred public evidence and diagnosis corpus. INC is the sole active public record class. FM, OBS, RESEARCH, PROP, PATCH and LEARN are retired and must not be restored, published, resolved or reintroduced as runtime dependencies. The taxonomy, external-governance datasets and CAM assessment remain separate retained subsystems.
 
