@@ -3,8 +3,8 @@
 Public knowledge catalogue of external governance sources and their bounded relevance to AI governance. The summaries describe source subject matter; they do not provide legal advice or establish that a source applies to any particular system or organisation.
 
 - Source versions: 114
-- Review-due source versions: 78
-- Registry updated through: 2026-11-06T03:23:57Z
+- Review-due source versions: 76
+- Registry updated through: 2026-12-14
 
 ## SDOS Runtime Governance Framework — Control Catalog and Reference Document
 
@@ -186,11 +186,11 @@ The consolidated 27 July 2026 text of Regulation (EU) 2024/1689 brings the Europ
 - **AI-governance relevance:** accountability, ai-literacy, assurance, conformity, documentation, human-oversight, impact-assessment, incident-governance, monitoring, risk-management, safety, transparency, worker-affected-person-rights
 - **Applicable lifecycle stages:** governance, design, development, testing-evaluation, conformity-assessment, placing-on-market, deployment, operation-use, monitoring, incident-response, change-management, supply-chain
 - **Relevance scope:** Directly AI-specific binding European Union law. The summary is informational, not legal advice; applicability depends on system classification, actor role, territory, timing and any sector-specific regime.
-- **Last substantive review:** 2026-08-24
-- **Next substantive review:** 2026-11-22
-- **Substantive reviewer:** OpenAI / ChatGPT / GPT-5.6 Sol
+- **Last substantive review:** 2026-12-14
+- **Next substantive review:** 2027-03-14
+- **Substantive reviewer:** OpenAI / Codex / GPT-6
 - **Review method:** direct-public-primary-review · partial-review
-- **Review freshness:** review due
+- **Review freshness:** current
 - **Official source:** https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02024R1689-20260727
 
 ## Regulation (EU) 2024/2847 — Cyber Resilience Act
@@ -1521,19 +1521,19 @@ MITRE ATLAS is an adversarial-AI knowledge base organised around tactics, techni
 
 ## Artificial Intelligence Risk Management Framework (AI RMF 1.0)
 
-The NIST Artificial Intelligence Risk Management Framework 1.0 is a voluntary framework for managing risks to individuals, organisations and society arising from AI systems. Its Govern, Map, Measure and Manage functions organise outcomes for establishing accountability, understanding context, assessing trustworthy-AI characteristics and treating risk throughout the lifecycle. The framework is widely relevant to AI governance because it connects organisational decision-making with technical and socio-technical evaluation without prescribing a single implementation. It is not a law, certification or checklist, and use of the framework does not by itself establish that risks are acceptable or that legal duties have been met.
+The NIST Artificial Intelligence Risk Management Framework 1.0 is a voluntary framework for managing risks to people, organisations and society. Its Govern, Map, Measure and Manage functions connect accountability, context, evaluation and risk treatment throughout the AI lifecycle. They address user feedback and appeals, human oversight, residual risks and recovery. Organisations can adapt these outcomes to the system, its users and the consequences of its use. The companion Playbook suggests ways to pursue them. The framework sets no legal duty or certification requirement.
 
 - **Issuer:** National Institute of Standards and Technology
 - **Version:** `1.0`
 - **Lifecycle state:** `final`
-- **AI-governance relevance:** accountability, assurance, documentation, human-oversight, impact-assessment, lifecycle-governance, monitoring, risk-management, testing-evaluation, transparency
+- **AI-governance relevance:** accountability, assurance, documentation, human-oversight, impact-assessment, incident-governance, lifecycle-governance, monitoring, risk-management, safety, testing-evaluation, transparency, worker-affected-person-rights
 - **Applicable lifecycle stages:** governance, design, data-acquisition, development, training, testing-evaluation, deployment, operation-use, monitoring, incident-response, change-management, retirement, supply-chain, cross-lifecycle
 - **Relevance scope:** Directly AI-specific United States government guidance for voluntary risk management across the AI lifecycle; it does not create binding legal duties or certify outcomes.
-- **Last substantive review:** 2026-08-24
-- **Next substantive review:** 2026-11-22
-- **Substantive reviewer:** OpenAI / ChatGPT / GPT-5.6 Sol
+- **Last substantive review:** 2026-12-14
+- **Next substantive review:** 2027-03-14
+- **Substantive reviewer:** OpenAI / Codex / GPT-6
 - **Review method:** direct-public-primary-review · bounded-complete-review
-- **Review freshness:** review due
+- **Review freshness:** current
 - **Official source:** https://doi.org/10.6028/NIST.AI.100-1
 
 ## Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations
@@ -1631,9 +1631,9 @@ The NIST Cybersecurity Framework 2.0 provides voluntary guidance for managing cy
 - **AI-governance relevance:** accountability, incident-governance, inventory, monitoring, risk-management, robustness, security, supply-chain
 - **Applicable lifecycle stages:** governance, design, development, deployment, operation-use, monitoring, incident-response, change-management, supply-chain, cross-lifecycle
 - **Relevance scope:** A generally applicable NIST cybersecurity framework with material relevance to AI systems and infrastructure; it is voluntary and outcome-oriented.
-- **Last substantive review:** 2026-10-31
-- **Next substantive review:** 2027-01-29
-- **Substantive reviewer:** OpenAI / Codex / gpt-6.1-sol
+- **Last substantive review:** 2026-12-14
+- **Next substantive review:** 2027-03-14
+- **Substantive reviewer:** OpenAI / Codex / GPT-6
 - **Review method:** direct-public-primary-review · partial-review
 - **Review freshness:** current
 - **Official source:** https://doi.org/10.6028/NIST.CSWP.29
@@ -1708,17 +1708,17 @@ NIST Special Publication 800-218A is an AI-focused community profile of the Secu
 
 ## Security and Privacy Controls for Information Systems and Organizations
 
-NIST SP 800-53 provides a catalogue of security and privacy controls for information systems and organisations. Revision 5, Release 5.2.0 supports risk-based control selection and tailoring. Its controls address access enforcement, authenticator management and protection of information. Nongovernmental use is voluntary. Independent policy, contract or law can determine applicable duties.
+NIST SP 800-53 provides a catalogue of security and privacy controls for information systems and organisations. Revision 5, Release 5.2.0 covers access enforcement, authenticator management and protection of information. The catalogue also addresses audit records, incident handling, recovery and the handling of complaints about security and privacy practices. Organisations select and tailor controls for their systems and risks. They define parameters such as the retention period for audit records and the time allowed for recovery. Non-governmental use is voluntary. Independent law, policy or contract can impose specific duties.
 
 - **Issuer:** National Institute of Standards and Technology
 - **Version:** `5.2.0`
 - **Lifecycle state:** `final`
-- **AI-governance relevance:** security, data-governance, risk-management
-- **Applicable lifecycle stages:** design, deployment, operation-use, change-management, retirement
-- **Relevance scope:** Information and authenticator protection in AI-mediated services and dependent infrastructure. No automatic organisational adoption or legal applicability is asserted.
-- **Last substantive review:** 2026-10-27
-- **Next substantive review:** 2027-01-25
-- **Substantive reviewer:** OpenAI / Codex / GPT-6 (per session system identity)
+- **AI-governance relevance:** security, data-governance, risk-management, accountability, incident-governance, privacy, traceability, assurance, monitoring, robustness, documentation, testing-evaluation, transparency
+- **Applicable lifecycle stages:** design, deployment, operation-use, change-management, retirement, governance, monitoring, incident-response, testing-evaluation, cross-lifecycle
+- **Relevance scope:** AI-mediated services and dependent infrastructure where access controls, information protection, audit evidence, security and privacy complaints or incident recovery are material.
+- **Last substantive review:** 2026-12-14
+- **Next substantive review:** 2027-03-14
+- **Substantive reviewer:** OpenAI / Codex / GPT-6
 - **Review method:** direct-public-primary-review · partial-review
 - **Review freshness:** current
 - **Official source:** https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
