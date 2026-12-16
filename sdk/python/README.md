@@ -86,8 +86,7 @@ The report includes thresholds, controlling dimensions, pathway and limitations.
 Upload the exported files individually to an organisation-approved ChatGPT or
 Claude chat/project, or supply them to your own model workflow. The pack contains
 pinned taxonomy, HIM, workflow instructions, the licence and empty templates, no company
-evidence. Give the assistant approved evidence separately. Ask it to follow
-INSTRUCTIONS.md, ask for missing evidence and return the completed JSON draft.
+evidence. Give the assistant approved evidence separately. Load every pinned input including INSTRUCTIONS.md, methodology-provenance.json and review-worksheet.json. Follow the complete source-first procedure, challenge negative decisions, preserve prior findings, record precise gaps and return the draft JSON and separate local working worksheet. The worksheet is not a machine-validated completeness claim. Independent external requirement adjudication is not implemented in this release.
 Review and correct the draft locally; record the model and human reviewer,
 date, notes and explicit human review attestation before importing.
 
@@ -107,6 +106,10 @@ research on a local Git checkout, subject to the existing VIGIL corpus licence.
 It is not required for company assessment, and the SDK free-use permission
 does not extend to corpus access or reuse.
 
+## Methodology fidelity and release
+
+The portable instructions are a reviewed projection of the canonical VIGIL agent instructions, incident workflow, correction procedure and HIM guidance. `methodology/source-lock.json` pins the governing source blobs; the build stops if they change until the projection is reconciled. The wheel and AI toolkit carry the same instructions, worksheet and source provenance. No incident corpus or internal review files are exported. The assessment schema and structural validation remain unchanged; methodological equivalence requires independent substantive comparison, not a passing build. See [methodology parity and approval brief](methodology/PARITY-REVIEW.md).
+
 ## Tests and release
 
     python -m unittest discover -s sdk/python/tests -v
@@ -116,3 +119,7 @@ tests, and verifies the CLI. The source is available under the free-use licence;
 The package is not a full VIGIL adjudication engine; future enhancements may
 include a guided UI, native provider integration, reporting schema interoperability and
 optional consent-based submission to CAM.
+
+## Organisation-owned review packet (report 2.0)
+
+New CLI `init` and exported AI templates use report schema 2.0 with review packet 1.0. Use `vigil-assess candidate FC-062 E1` for literal candidate/exclusion rows and `vigil-assess him-template` for reviewed harm. Retain prior reports and actual source propositions, candidate dispositions, negative challenge, Boundary reasons, stage status, harm routing and human attestation. A human-reviewed partial packet can report bounded findings with unavailable harm routing explicitly blocked; do not attach a guessed HIM packet. `review-completed` is a recorded scoped review attestation, not independent proof of exhaustive or accurate adjudication. External requirement assessment remains unavailable. `init --legacy` and existing 1.0 input remain supported with `legacy-unasserted` methodological status. No existing customer report is migrated or rewritten.

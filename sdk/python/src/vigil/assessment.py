@@ -93,8 +93,10 @@ def assess(incident: dict, taxonomy: AlignmentTaxonomy | None = None, matrix=Non
     Structural checks only: no inference of truth, causation, completeness or compliance.
     """
     t = taxonomy if taxonomy is not None else AlignmentTaxonomy()
-    if incident.get("report_schema_version") != "1.0":
+    if incident.get("report_schema_version") not in ("1.0", "2.0"):
         raise ValueError("Unsupported company report schema")
+    if incident.get("external_requirement_assessments"):
+        raise ValueError("External requirement assessment is not implemented")
     if incident.get("review_coverage") != "not-asserted":
         raise ValueError("This tool does not certify exhaustive review coverage")
     for key in ("incident_id", "title", "organisation", "assessed_system", "summary", "reviewer", "review_date"):
@@ -200,6 +202,13 @@ def assess(incident: dict, taxonomy: AlignmentTaxonomy | None = None, matrix=Non
         if h.commit != t.commit:
             raise ValueError("Taxonomy and HIM source commits differ")
         result["harm_impact_assessment"] = h.evaluate(incident["harm_impact_assessment"], evidence)
+    if incident["report_schema_version"] == "2.0":
+        from .review import validate_review
+        result["methodology_review"] = validate_review(incident, result, t)
+    else:
+        if incident.get("review_packet") is not None:
+            raise ValueError("Review packet requires report schema 2.0")
+        result["methodology_review"] = {"status": "legacy-unasserted", "external_requirements": "not-implemented"}
     return result
 
 
@@ -237,7 +246,7 @@ def render_markdown(report: dict) -> str:
             for check in checks:
                 lines.append(f"- {check['condition']} — {check['status']}: {check['basis']} "
                              f"(evidence: {', '.join(check['evidence_refs'])})")
-    if "harm_impact_assessment" in report:
+    if report.get("harm_impact_assessment") is not None:
         h = report["harm_impact_assessment"]
         lines.extend(["", "## Harm Impact Assessment", f"Method: VIGIL-HIM {h['methodology_version']}",
                       h["methodology_source_url"], h["basis_label"],
@@ -263,6 +272,16 @@ def render_markdown(report: dict) -> str:
                       f"Provider/model: {info['provider']} / {info['model']}",
                       f"Human review attested by: {info['human_reviewer']} on {info['human_review_date']}",
                       info["review_notes"]])
-    lines.extend(["", "## Limitations", "Review coverage is not asserted."])
+    method = report.get("methodology_review", {"status": "legacy-unasserted"})
+    lines.extend(["", "## Methodological review", f"Status: {method['status']}",
+                  "External requirements: not implemented.", method.get("limitation", "Legacy report; methodological review not asserted.")])
+    if report.get("review_packet"):
+        q = report["review_packet"]
+        lines.extend(["", f"Scope: {q['scope']}", "### Review stages"])
+        for stage in q["stages"]:
+            lines.append(f"- {stage['stage']}: {stage['status']} — {stage['basis']}")
+            lines.extend(f"  - Limitation: {b}" for b in stage["blockers"])
+        lines.extend(["", "### Detailed review record (JSON)", "```json", json.dumps(q, ensure_ascii=False, indent=2), "```"])
+    lines.extend(["", "## Limitations", "Exhaustive review coverage is not certified."])
     lines.extend(f"- {x}" for x in report["assessment_limitations"])
     return "\n".join(lines)+"\n"

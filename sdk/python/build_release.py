@@ -18,6 +18,12 @@ def git(*args):
 
 def main():
     commit = git("rev-parse", "HEAD").strip()
+    # A reviewed portable projection must be reconciled with any changed governing source.
+    lock = json.loads(git("show", f"{commit}:sdk/python/methodology/source-lock.json"))
+    for source in lock["source_documents"]:
+        actual = git("rev-parse", f"{commit}:{source['path']}").strip()
+        if actual != source["git_blob_sha"]:
+            raise ValueError(f"SDK methodology projection requires review: {source['path']}")
     index = json.loads(git("show", f"{commit}:vigil/taxonomy/VIGIL.FailureTaxonomy.Index.json"))
     standard = index["standard"]
     paths = git("ls-tree", "-r", "--name-only", commit, "--", "vigil/taxonomy/families/").splitlines()
@@ -71,6 +77,10 @@ def main():
             raise ValueError("HIM version or inventory mismatch")
         (data / "him.json").write_text(json.dumps({"source_commit": commit, "methodology": method},
                                                  ensure_ascii=False, indent=2), encoding="utf-8")
+        for name in ("INSTRUCTIONS.md", "review-worksheet.json"):
+            (data / name).write_text(git("show", f"{commit}:sdk/python/methodology/{name}"), encoding="utf-8")
+        provenance = dict(lock, source_commit=commit, taxonomy_version=standard["version"], him_version=version)
+        (data / "methodology-provenance.json").write_text(json.dumps(provenance, indent=2) + "\n", encoding="utf-8")
         licence = git("show", f"{commit}:sdk/python/SDK-LICENCE.md")
         (stage / "SDK-LICENCE.md").write_text(licence, encoding="utf-8")
         (data / "SDK-LICENCE.md").write_text(licence, encoding="utf-8")
