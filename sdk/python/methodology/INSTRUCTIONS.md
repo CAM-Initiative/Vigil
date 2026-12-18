@@ -152,3 +152,42 @@ Canonical VIGIL separately resolves candidate external requirements through revi
 ## 6. Completion and scope
 
 This portable projection preserves reasoning controls, not CAM repository administration, incident allocation, publication, correspondence or private review files. No source/case verdict is included as a mandatory answer. If a governing procedure, input or required source cannot be recovered, stop the affected decision and disclose the blocker. No compulsory reporting to CAM. Review worksheet is organisation-owned working material; do not publish sensitive evidence without authorisation.
+
+### Report references
+
+Use the evidence shape in row-shapes.json. Preserve stable IDs across citations,
+the evidence inventory and a separate final References section in Word and
+Markdown. Include known author or publisher, title, publication date or version,
+public URL and access date. For private sources use a protected locator. Never
+invent metadata or include credentials. Cite the pinned methodology separately.
+The SDK derives JSON references from evidence at export. Keep the original
+incident input schema unchanged.
+
+### Word investigation report template
+When the organisation requests a Word report, produce an actual standalone .docx
+using the host's authorised document tools or the SDK Word renderer. Use the
+same evidence, incident ID, source versions, findings and status as the JSON.
+Use a professional document structure, not a dump of working notes:
+
+1. Title, incident identifier, organisation, date, reviewer, source versions,
+   analytical status and separate human-review status.
+2. Executive summary; system, scope and attribution; evidence and limitations.
+3. Factual chronology, with stable source IDs against each material proposition.
+4. Alignment Taxonomy adjudication: episode, class, outcome, evidence, literal
+   recognition and exclusions, confidence or Boundary resolution; material
+   negative candidate decisions and challenges.
+5. Harm Impact: routing rationale, dimension evidence, limitations and validated
+   severity (or explicit unavailable status). External requirements: explicitly
+   not implemented in standalone SDK; do not invent compliance conclusions.
+6. Integrated interpretation; proposed corrective actions and verification
+   distinguished from observed remediation; coverage, outstanding work and
+   validation; human review and sign-off.
+7. References (final dedicated section): one entry per evidence ID, using all
+   available bibliographic fields, visible clickable approved public URLs and
+   access dates or protected internal locators. Cite pinned methodology
+   separately. Never fabricate missing citation metadata or expose secrets.
+
+Do not treat a pending stage as complete or invent human attestation. Verify the
+actual document can be opened and that its findings, status and references agree
+with the JSON. If Word creation is unavailable, report that limitation rather
+than mislabel another format as a Word file.

@@ -27,7 +27,7 @@ def main():
     cand.add_argument("episode_id")
     report = sub.add_parser("report")
     report.add_argument("input", type=Path)
-    report.add_argument("--format", choices=("json", "markdown"), default="json")
+    report.add_argument("--format", choices=("json", "markdown", "docx"), default="json")
     sub.add_parser("him-template")
     hc = sub.add_parser("him-criteria")
     hc.add_argument("dimension_id")
@@ -36,7 +36,9 @@ def main():
     pack.add_argument("destination", type=Path)
     ai = sub.add_parser("ai-report")
     ai.add_argument("input", type=Path)
-    ai.add_argument("--format", choices=("json", "markdown"), default="json")
+    ai.add_argument("--format", choices=("json", "markdown", "docx"), default="json")
+    for command in (report, ai):
+        command.add_argument("--output", type=Path, help="Destination for Word output")
     args = p.parse_args()
     if args.command == "init":
         result = new_incident(args.incident_id, args.title, args.organisation)
@@ -64,6 +66,19 @@ def main():
         else:
             packet = json.loads(args.input.read_text(encoding="utf-8"))
             result = validate_ai_report(packet, t) if args.command == "ai-report" else assess(packet, t)
+            if args.format == "docx":
+                if not args.output or args.output.suffix.lower() != ".docx" or args.input.resolve() == args.output.resolve():
+                    p.error("Use --output report.docx with a separate output path")
+                from .word import render_word
+                try:
+                    render_word(result, args.output)
+                except ModuleNotFoundError as exc:
+                    if exc.name != "docx":
+                        raise
+                    p.error("Word output requires python-docx. Install vigil-sdk[word].")
+                return
+            if args.output:
+                p.error("--output requires --format docx")
             if args.format == "markdown":
                 print(render_markdown(result), end="")
                 return
