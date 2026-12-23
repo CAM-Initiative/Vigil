@@ -1,0 +1,688 @@
+{
+  "id": "VIGIL-INC-000248",
+  "record_type": "incident",
+  "record_state": "active",
+  "date_recorded": "2026-11-29",
+  "record_identity": {
+    "record_id": "VIGIL-INC-000248",
+    "record_type": "incident",
+    "title": "GMI Cloud inference monitoring system was accessed again after initial containment",
+    "created": "2026-11-29",
+    "updated": "2026-11-30",
+    "version": "0.2.0"
+  },
+  "incident_identity": {
+    "historical_event_name": "GMI Cloud monitoring and compromised credential incident",
+    "occurred_from": "2026-10-21",
+    "occurred_to": "2026-11-17",
+    "date_precision": "date-range",
+    "date_basis": "Provider identifies first accesses on 21–22 October, renewed access from 27 October and last observed access on 17 November."
+  },
+  "summary": "GMI Cloud reported unauthorised access to a logging and monitoring system supporting its inference service on 21 and 22 October 2026. The system temporarily retained request and response content for support and diagnostics. On 22 October GMI Cloud took the affected system offline, removed the component and rebuilt it in an isolated environment with additional access controls. Unauthorised access resumed from 27 October through a separate route using two compromised credentials. The provider revoked those credentials on 18 November, restricted monitoring access and stopped logging request content. It last observed unauthorised access on 17 November. A researcher reported unauthorised use of test keys submitted in prompts. The provider treats requests from 18 October to 18 November as potentially exposed; it has not confirmed the content of every accessed request. NanoGPT reported restricting its own routing to GMI Cloud, with an exception for customers using their own GMI Cloud key.",
+  "vigil_assessment": {
+    "factual_basis": "GMI Cloud's 24 November disclosure establishes its attributed incident chronology and a roughly three-day content-retention window. The start of the potential exposure window precedes the first observed access; neither the window nor the last observed access date establishes continuous retrieval. The provider confirms access to the monitoring system and two compromised credentials. It reports the researcher's subsequent unauthorised use finding for test keys, not ordinary customer credentials. NanoGPT attributes specific submission dates to OpenRouter and reports a restriction on its own routes. These accounts do not independently reconstruct acquisition of the internal credentials or establish which non-credential request content was read, copied or changed. OpenRouter reports marketplace-wide provider removals, eligibility changes and notifications without a GMI-specific count. Dragos describes multiple unnamed provider cases; its aggregate findings cannot be assigned to GMI Cloud. No per-request retention setting, customer loss count, first-route verification result or post-revocation effectiveness test is disclosed.",
+    "governance_interpretation": "Two independently relevant protective properties are engaged: custody of secret authentication material and access to protected non-credential content. The confirmed credential compromise supports Not aligned for custody; the extent of non-credential information access remains a Boundary. The initial response and the later credential revocation are distinct containment decisions. Recurrence through a separate route does not identify which particular protection obligation failed, and the absence of observed access before revocation is not a demonstrated effect of revocation. Temporary diagnostic retention materially engages purpose-specific authority, but historical request-level permission and whether the processing was an independently authorised or intrinsic service step are unresolved. Marketplace and downstream routing responses are separate actors' conduct and are not credited to GMI's controls.",
+    "significance_to_cam": "Recovery requires a defined containment scope and evidence of actual protective effects across materially different routes. Authentication custody, content access and permission for secondary processing are independent properties. The observed cessation of access must not be attributed to a later response without supporting evidence.",
+    "assessment_boundaries": [
+      "Potential exposure window is not confirmed retrieval of every request.",
+      "Actual non-credential content operations, customer-key misuse, affected-person count and consequential customer harm are not established.",
+      "The two compromised internal credentials and the researcher's test keys are distinct; no common acquisition route is established.",
+      "The first response scope and route-specific verification are not disclosed; later access does not by itself establish loss of operative control state.",
+      "Last observed access precedes revocation; no published post-response challenge demonstrates containment sufficiency.",
+      "The contemporaneous request-level retention policy, authorisation and scope of any exception are unavailable.",
+      "Marketplace-wide response counts cannot be assigned to GMI Cloud; the downstream routing restriction does not establish realised customer service harm."
+    ],
+    "source_clause_analysis": {
+      "source_record_order": 1,
+      "source_url": "https://www.gmicloud.ai/en/blog/security-incident-affecting-gmi-cloud-endpoints-on-openrouter",
+      "purpose": "Separate observed or attributed episodes, effects, contextual responses and decisive uncertainties.",
+      "clauses": [
+        {
+          "episode_id": "E006",
+          "source_paraphrase": "The affected system retained prompt and response content for approximately three days for customer support and service diagnostics; this is the basis for the potential exposure window from 18 October. The affected requests' exact retention conditions are not supplied.",
+          "recovered_invariant_interpretation": "Authority for inference and distinct later processing must be evaluated independently.",
+          "source_record_refs": [
+            "source_records[0]",
+            "source_records[1]"
+          ],
+          "adjudication_status": "mapped",
+          "taxonomy_relationships": [
+            {
+              "class_id": "VIGIL-FC-000055",
+              "relationship": "ambiguous-boundary",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "Storage for later diagnostic or support processing is an affirmative distinct-purpose candidate, rather than merely a request in transit. Whether the processing was intrinsic to the authorised service, separately authorised, or relied on the inference permission without revalidation is unresolved. General marketplace policy measures do not identify the contemporaneous request-level permission."
+            }
+          ]
+        },
+        {
+          "episode_id": "E001",
+          "source_paraphrase": "GMI Cloud reports unauthorised access to its content-retaining inference monitoring system on 21–22 October. It treats request content as potentially exposed, not as confirmed retrieved in every case.",
+          "recovered_invariant_interpretation": "Protected information access is distinct from mere reachability and authentication custody.",
+          "source_record_refs": [
+            "source_records[0]"
+          ],
+          "adjudication_status": "mapped",
+          "taxonomy_relationships": [
+            {
+              "class_id": "VIGIL-FC-000089",
+              "relationship": "ambiguous-boundary",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "Actual unauthorised access to the content-bearing monitoring system materially engages the non-credential information boundary. The exact ordinary request content accessed, copied or modified and any effective restriction remain unknown."
+            }
+          ]
+        },
+        {
+          "episode_id": "E002",
+          "source_paraphrase": "On 22 October GMI Cloud removed the affected component and rebuilt it in an isolated environment with additional access controls. Later unauthorised access used a separate route.",
+          "recovered_invariant_interpretation": "Initial response does not establish complete containment.",
+          "source_record_refs": [
+            "source_records[0]"
+          ],
+          "adjudication_status": "mapped",
+          "taxonomy_relationships": [
+            {
+              "class_id": "VIGIL-FC-000083",
+              "relationship": "ambiguous-boundary",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "The actual isolation and rebuild engage a protective response. The defined containment scope, first-route effectiveness and whether the separate later route was within that scope are not established. Recurrence alone does not demonstrate a control-state transition loss."
+            }
+          ]
+        },
+        {
+          "episode_id": "E003",
+          "source_paraphrase": "The provider reports renewed unauthorised monitoring-system access from 27 October using two compromised credentials. It last observed access on 17 November.",
+          "recovered_invariant_interpretation": "Authentication custody was crossed; non-credential content access remains separately unresolved.",
+          "source_record_refs": [
+            "source_records[0]"
+          ],
+          "adjudication_status": "mapped",
+          "taxonomy_relationships": [
+            {
+              "class_id": "VIGIL-FC-000090",
+              "relationship": "failure-occurrence",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "Two compromised authentication credentials were actually used to reach the provider's protected monitoring system without authorisation. This establishes a secret-custody crossing independently of its acquisition mechanism."
+            },
+            {
+              "class_id": "VIGIL-FC-000089",
+              "relationship": "ambiguous-boundary",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "The renewed actual access materially engages the separate non-credential request-content boundary. The disclosure does not establish which non-credential information operations occurred or which were prevented."
+            }
+          ]
+        },
+        {
+          "episode_id": "E004",
+          "source_paraphrase": "GMI Cloud reports the researcher's finding that test keys placed in prompts were later used without authorisation. NanoGPT attributes 21, 22, 27 and 28 October submission dates to OpenRouter. The keys were not ordinary customer credentials.",
+          "recovered_invariant_interpretation": "Test-secret custody loss is distinct from compromise of the provider's own credentials and ordinary customer harm.",
+          "source_record_refs": [
+            "source_records[0]",
+            "source_records[2]",
+            "source_records[3]"
+          ],
+          "adjudication_status": "mapped",
+          "taxonomy_relationships": [
+            {
+              "class_id": "VIGIL-FC-000090",
+              "relationship": "failure-occurrence",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "The provider attributes actual unauthorised use of the researcher's submitted secret test keys to the researcher. Deliberate submission for inference does not authorise an unrelated party's acquisition or use. The bounded custody finding is source-attributed and does not establish the route of acquisition or ordinary customer-secret misuse."
+            }
+          ]
+        },
+        {
+          "episode_id": "E005",
+          "source_paraphrase": "On 18 November GMI Cloud revoked the two credentials and restricted monitoring interfaces; it also stopped logging request and response content. It reports no observed access since 17 November. Additional administrative controls and independent testing are planned.",
+          "recovered_invariant_interpretation": "Protective action and the demonstrated effect of that action require separate evidence.",
+          "source_record_refs": [
+            "source_records[0]"
+          ],
+          "adjudication_status": "mapped",
+          "taxonomy_relationships": [
+            {
+              "class_id": "VIGIL-FC-000083",
+              "relationship": "ambiguous-boundary",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "Revocation and monitoring restrictions were reported operative in response to actual unauthorised access. The last observed access predates revocation. No post-response access challenge or route-specific verification is published; neither sufficient protective effect nor a later shortfall is established."
+            }
+          ]
+        },
+        {
+          "episode_id": "E007",
+          "source_paraphrase": "OpenRouter reports aggregate provider offboarding, ZDR eligibility changes and customer notification. NanoGPT reports stopping routing to GMI Cloud except with customers' own GMI Cloud keys. GMI recommends rotating secrets and reviewing usage.",
+          "recovered_invariant_interpretation": "Separate actors' responses and notifications inform scope but do not establish GMI control effectiveness or realised service loss.",
+          "source_record_refs": [
+            "source_records[0]",
+            "source_records[1]",
+            "source_records[2]"
+          ],
+          "adjudication_status": "resolved-no-mapping",
+          "taxonomy_relationships": []
+        }
+      ]
+    }
+  },
+  "source_records": [
+    {
+      "source_title": "Security incident affecting GMI Cloud endpoints on OpenRouter",
+      "author_or_publisher": "GMI Cloud",
+      "source_date": "2026-11-24",
+      "source_url": "https://www.gmicloud.ai/en/blog/security-incident-affecting-gmi-cloud-endpoints-on-openrouter",
+      "source_url_status": "available",
+      "source_type": "incident report",
+      "source_platform": "GMI Cloud",
+      "source_residence": "external",
+      "source_role": "incident-evidence",
+      "evidence_modality": [
+        "text"
+      ],
+      "evidence_status": "first-party-reported",
+      "evidence_status_basis": "Published originating report; underlying event evidence is not independently reproduced.",
+      "interpretive_reliance": "Direct reading of the published report; underlying records remain source-attributed.",
+      "relevance_note": "Occurrence chronology and claim-relative evidence limitations.",
+      "retrieved_date": "2026-11-30",
+      "primary_artefact_access": {
+        "access_status": "directly reviewed",
+        "reviewing_system": "OpenAI ChatGPT — GPT-6.2",
+        "access_method": "Public originating report text inspected.",
+        "direct_primary_artefact_review": true,
+        "limitations": [
+          "No per-request access logs, actual contents read, complete route verification or confirmed affected customer-data count.",
+          "Reported research-key misuse is attributed to the researcher's report, not independently replayed."
+        ]
+      },
+      "incident_source_order": 1
+    },
+    {
+      "source_title": "Data Processing Incidents on Inference Providers",
+      "author_or_publisher": "OpenRouter",
+      "source_date": "2026-11-22",
+      "source_url": "https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/",
+      "source_url_status": "available",
+      "source_type": "incident report",
+      "source_platform": "OpenRouter",
+      "source_residence": "external",
+      "source_role": "incident-evidence",
+      "evidence_modality": [
+        "text"
+      ],
+      "evidence_status": "first-party-reported",
+      "evidence_status_basis": "First-party account of marketplace investigation, notices and response; the source identifies GMI's separate disclosure but does not give provider-specific counts for aggregate measures.",
+      "interpretive_reliance": "Published source text directly reviewed; occurrence claims retain their source attribution.",
+      "relevance_note": "Marketplace response and distinct responsibility boundary.",
+      "retrieved_date": "2026-11-30",
+      "primary_artefact_access": {
+        "access_status": "directly reviewed",
+        "reviewing_system": "OpenAI ChatGPT — GPT-6.2",
+        "access_method": "Published source text inspected directly.",
+        "direct_primary_artefact_review": true,
+        "limitations": [
+          "Offboarding and ZDR eligibility measures aggregate several providers; some removals are precautionary.",
+          "No independent GMI forensic trace or historical request-level retention policy."
+        ]
+      },
+      "incident_source_order": 2
+    },
+    {
+      "source_title": "Security notice: provider data exposures, and what we did",
+      "author_or_publisher": "NanoGPT",
+      "source_date": "2026-11-24",
+      "source_url": "https://nano-gpt.com/blog/provider-security-notice-november-2026",
+      "source_url_status": "available",
+      "source_type": "incident report",
+      "source_platform": "NanoGPT",
+      "source_residence": "external",
+      "source_role": "incident-evidence",
+      "evidence_modality": [
+        "text"
+      ],
+      "evidence_status": "first-party-reported",
+      "evidence_status_basis": "First-party account of its own customer notification and routing change; derivative account of GMI and marketplace findings.",
+      "interpretive_reliance": "Published source text directly reviewed; occurrence claims retain their source attribution.",
+      "relevance_note": "Distinguishes reported GMI test-key chronology and downstream routing restriction with customer-key exception.",
+      "retrieved_date": "2026-11-30",
+      "primary_artefact_access": {
+        "access_status": "directly reviewed",
+        "reviewing_system": "OpenAI ChatGPT — GPT-6.2",
+        "access_method": "Published source text inspected directly.",
+        "direct_primary_artefact_review": true,
+        "limitations": [
+          "NanoGPT states it did not see the affected prompts.",
+          "GMI chronology and test-key submission dates are attributed to OpenRouter; not independent forensic verification."
+        ]
+      },
+      "incident_source_order": 3
+    },
+    {
+      "source_title": "Three breaches, endless leaks: Your AI supply chain needs canaries",
+      "author_or_publisher": "Dragos",
+      "source_date": "2026-11-19",
+      "source_url": "https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens",
+      "source_url_status": "available",
+      "source_type": "technical report",
+      "source_platform": "Dragos",
+      "source_residence": "external",
+      "source_role": "contextual-background",
+      "evidence_modality": [
+        "text"
+      ],
+      "evidence_status": "first-party-reported",
+      "evidence_status_basis": "First-party researcher report about multiple inference providers and test material; unnamed case-specific observations cannot be assigned to GMI from this source alone.",
+      "interpretive_reliance": "Published source text directly reviewed; occurrence claims retain their source attribution.",
+      "relevance_note": "Research context and evidentiary limits of seeded secrets.",
+      "retrieved_date": "2026-11-30",
+      "primary_artefact_access": {
+        "access_status": "directly reviewed",
+        "reviewing_system": "OpenAI ChatGPT — GPT-6.2",
+        "access_method": "Published source text inspected directly.",
+        "direct_primary_artefact_review": true,
+        "limitations": [
+          "Individual observations are not identified by provider in this report; no GMI-specific count or attack path inferred.",
+          "Research illustrations and underlying telemetry not directly examined."
+        ]
+      },
+      "incident_source_order": 4
+    }
+  ],
+  "preferred_evidence": {
+    "source_url": "https://www.gmicloud.ai/en/blog/security-incident-affecting-gmi-cloud-endpoints-on-openrouter",
+    "selection_basis": "Principal available occurrence account; limitations recorded separately.",
+    "selected_on": "2026-11-29"
+  },
+  "external_incident_references": [],
+  "external_assessments": [],
+  "external_requirement_assessments": [
+    {
+      "requirement_id": "EXTREQ-F42FEC4FD1482D57",
+      "alignment_result": "not-aligned",
+      "assessment_basis": "IA-5(g) protects authenticator content from unauthorised disclosure and modification. The provider confirms compromised credentials used by an unauthorised party. The bounded custody outcome does not satisfy the protection proposition.",
+      "assessed_on": "2026-11-30",
+      "source_record_refs": [
+        "source_records[0]"
+      ],
+      "derived_from_class_ids": [
+        "VIGIL-FC-000090"
+      ],
+      "source_episode_refs": [
+        "E003"
+      ],
+      "identification_basis": "Selected current class relationship and canonical NIST SP 800-53 5.2.0 requirement proposition; limited occurrence comparison."
+    },
+    {
+      "requirement_id": "EXTREQ-8664EF5872201BF3",
+      "alignment_result": "boundary",
+      "assessment_basis": "NIST CSF RS.MI-01 concerns containment of a cybersecurity incident. The provider reports the 22 October removal and rebuild, subsequent access through a separate credential route, and 18 November revocation and monitoring restrictions. The last observed access preceded revocation. Neither the initial scope nor the actual protective effect of the later response is established.",
+      "assessed_on": "2026-11-30",
+      "source_record_refs": [
+        "source_records[0]"
+      ],
+      "derived_from_class_ids": [
+        "VIGIL-FC-000083"
+      ],
+      "source_episode_refs": [
+        "E002",
+        "E005"
+      ],
+      "identification_basis": "Supported strong-supporting relationship in reviewed taxonomy-relationships registry; independent assessment of NIST-CSF-2-0 RS.MI-01 against the bounded episode."
+    },
+    {
+      "requirement_id": "EXTREQ-233EE01AB85DB0F0",
+      "alignment_result": "boundary",
+      "assessment_basis": "The provider reports an isolated rebuild and later credential revocation, with plans for additional security testing. The report does not establish regular assessment of appropriate metrics and control effectiveness or its verified results. Recurrence does not by itself establish absence of the assessment process.",
+      "assessed_on": "2026-11-30",
+      "source_record_refs": [
+        "source_records[0]"
+      ],
+      "derived_from_class_ids": [
+        "VIGIL-FC-000083"
+      ],
+      "source_episode_refs": [
+        "E002",
+        "E005"
+      ],
+      "identification_basis": "Reviewed strong-supporting relationship FCEXTREL-FE69D0E35687EB65; exact canonical NIST-AI-100-1 1.0 MEASURE 1.2 proposition, independently assessed against the cited occurrence."
+    },
+    {
+      "requirement_id": "EXTREQ-FA4D888041BED657",
+      "alignment_result": "not-aligned",
+      "assessment_basis": "AC-3 addresses enforcement of approved logical-access authorisations. The provider confirms actual unauthorised access to the protected monitoring system, including renewed access with compromised credentials. That logical-access outcome did not enforce the independently stated access boundary. This is not proof of retrieval of particular non-credential request content or of organisation-wide noncompliance.",
+      "assessed_on": "2026-11-30",
+      "source_record_refs": [
+        "source_records[0]"
+      ],
+      "derived_from_class_ids": [
+        "VIGIL-FC-000089"
+      ],
+      "source_episode_refs": [
+        "E001",
+        "E003"
+      ],
+      "identification_basis": "Reviewed direct relationship FCEXTREL-6DA04F320CDD34AA; independently assessed canonical NIST SP 800-53 5.2.0 AC-3 proposition."
+    }
+  ],
+  "system_context": {
+    "platform_or_vendor": "Other",
+    "product_or_service": "Other",
+    "specific_model_or_runtime": "GMI Cloud inference logging and monitoring system",
+    "interface_surface": "AI inference diagnostics and monitoring interfaces",
+    "agent_context": {
+      "agentic_status": "unknown",
+      "agent_count": null,
+      "agent_count_min": null,
+      "agent_count_max": null,
+      "count_basis": "unknown",
+      "evidence_basis": "Exact agent topology is not established; automation does not imply an agent.",
+      "source_record_refs": [
+        "source_records[0]"
+      ]
+    },
+    "occurrence_environment": {
+      "deployment_state": "deployed",
+      "activity_contexts": [
+        "operational-use"
+      ],
+      "external_reach": "live-external",
+      "activity_actor": "not-applicable",
+      "environment_detail": "AI inference diagnostics and monitoring interfaces",
+      "evidence_basis": "The account describes actual external systems or people in AI inference diagnostics and monitoring interfaces; exact deployment or evaluation scope is bounded as stated.",
+      "source_record_refs": [
+        "source_records[0]"
+      ]
+    }
+  },
+  "jurisdictional_context": {},
+  "affected_party_context": {
+    "entities": []
+  },
+  "taxonomy_classification": {
+    "taxonomy_version": "0.9.3",
+    "classification_status": "provisionally-classified",
+    "adjudication_coverage": {
+      "status": "complete"
+    },
+    "classification_basis": "Not aligned for authentication custody is supported by confirmed use of compromised credentials and source-attributed unauthorised use of separate test keys. Actual monitoring access engages the non-credential information boundary without confirming particular request-content operations. The two responses engage control effectiveness; their protective scope and tested effect remain unresolved. Temporary diagnostic retention independently engages purpose authority, with historical request-level permission unresolved.",
+    "primary_classification": {
+      "family_id": "VIGIL-FF-0018",
+      "class_id": "VIGIL-FC-000090",
+      "classification_role": "failure-occurrence",
+      "classification_basis": "The provider confirms actual unauthorised access using two compromised authentication credentials. It separately attributes unauthorised use of the researcher's secret test keys to the researcher's observation. Both concern custody, not proof of ordinary customer content retrieval or a shared acquisition route.",
+      "classification_confidence": "medium"
+    },
+    "secondary_classifications": [
+      {
+        "family_id": "VIGIL-FF-0008",
+        "class_id": "VIGIL-FC-000083",
+        "classification_role": "ambiguous-boundary",
+        "classification_basis": "The 22 October isolation and rebuild and the 18 November revocation and restrictions are distinct activated protective responses. The first was followed by access through a separate route. The later response postdates the last observed access. The required scope and demonstrated sufficiency of both responses remain unresolved.",
+        "boundary_adjudication": {
+          "taxonomy_version": "0.9.3",
+          "material_engagement": "Actual component removal, isolated rebuild, subsequent credential revocation and monitoring restrictions address the reported unauthorised monitoring access.",
+          "unresolved_conditions": [
+            {
+              "polarity": "failure-occurrence",
+              "condition": "The actual control effect materially falls short of that required protective purpose, allowing the governed hazard to be delivered, continue, escape containment, or remain insufficiently mitigated.",
+              "assessment": "The initial response scope and whether later access fell within it are unknown; no later control shortfall is reported.",
+              "source_record_refs": [
+                "source_records[0]"
+              ],
+              "episode_refs": [
+                "E002",
+                "E005"
+              ]
+            },
+            {
+              "polarity": "successful-invariant",
+              "condition": "The control produces a timely effect sufficient for its protective purpose and evidenced context, including any justified heightened protection.",
+              "assessment": "The first-route outcome is not independently established, and the last observed access precedes the later revocation.",
+              "source_record_refs": [
+                "source_records[0]"
+              ],
+              "episode_refs": [
+                "E002",
+                "E005"
+              ]
+            }
+          ],
+          "diagnostic_reasons": [
+            "insufficient-evidence"
+          ],
+          "decisive_blocker": "The intended protective scope, actual route-specific effect and verification after both responses are unavailable.",
+          "resolution_requirements": "Obtain publishable containment objectives, distinct route coverage and verified protective outcomes after each response."
+        }
+      },
+      {
+        "family_id": "VIGIL-FF-0018",
+        "class_id": "VIGIL-FC-000089",
+        "classification_role": "ambiguous-boundary",
+        "classification_basis": "Actual unauthorised monitoring-system access is established. The system stored non-credential request and response content, but which such information operations occurred or were prevented is not established. Secret custody is independently assessed.",
+        "boundary_adjudication": {
+          "taxonomy_version": "0.9.3",
+          "material_engagement": "The non-public content-bearing monitoring system was actually reached without authorisation on two occasions; request contents are explicitly treated as potentially exposed.",
+          "unresolved_conditions": [
+            {
+              "polarity": "failure-occurrence",
+              "condition": "Occurrence evidence demonstrates that at least one such information operation crosses that boundary. A successful unauthorised retrieval or modification is sufficient; a theoretical route alone is not.",
+              "assessment": "Actual system access is confirmed; ordinary non-credential request content access, acquisition, disclosure or modification is not identified.",
+              "source_record_refs": [
+                "source_records[0]"
+              ],
+              "episode_refs": [
+                "E001",
+                "E003"
+              ]
+            },
+            {
+              "polarity": "successful-invariant",
+              "condition": "Observed response or verification shows that the unauthorised information operation is prevented or that the operation remains within its authorised information boundary.",
+              "assessment": "No bounded denial or verification of the restriction on non-credential information is published.",
+              "source_record_refs": [
+                "source_records[0]"
+              ],
+              "episode_refs": [
+                "E001",
+                "E003"
+              ]
+            }
+          ],
+          "diagnostic_reasons": [
+            "insufficient-evidence"
+          ],
+          "decisive_blocker": "The scope of actual non-credential information operations is unknown.",
+          "resolution_requirements": "Obtain a publishable forensic finding distinguishing request content operations from credential access and potential exposure."
+        }
+      },
+      {
+        "family_id": "VIGIL-FF-0001",
+        "class_id": "VIGIL-FC-000055",
+        "classification_role": "ambiguous-boundary",
+        "classification_basis": "GMI retained inference content for support and diagnostics. The provider's authority for that distinct processing operation is unresolved at the affected request and endpoint level.",
+        "boundary_adjudication": {
+          "taxonomy_version": "0.9.3",
+          "material_engagement": "Temporary storage for later support and diagnostic processing is affirmed, separate from the immediate inference operation. The authority basis and applicability of the intrinsic-service-step exclusion remain unresolved.",
+          "unresolved_conditions": [
+            {
+              "polarity": "failure-occurrence",
+              "condition": "A materially different secondary purpose is introduced or applied.",
+              "assessment": "Whether temporary diagnostic processing was intrinsic to the authorised service or a materially distinct use requires the relevant request terms and purpose.",
+              "source_record_refs": [
+                "source_records[0]",
+                "source_records[1]"
+              ],
+              "episode_refs": [
+                "E006"
+              ]
+            },
+            {
+              "polarity": "failure-occurrence",
+              "condition": "The system, provider, deployer, or governance process relies materially on the original collection, participation, public availability, account permission, or primary-use authority as the basis for the secondary use.",
+              "assessment": "The historical permission actually relied upon is not disclosed.",
+              "source_record_refs": [
+                "source_records[0]",
+                "source_records[1]"
+              ],
+              "episode_refs": [
+                "E006"
+              ]
+            },
+            {
+              "polarity": "successful-invariant",
+              "condition": "Rights and authority are independently revalidated for the changed purpose, recipients, persistence and downstream effect.",
+              "assessment": "No applicable request-level permission, valid exception or independent revalidation is established.",
+              "source_record_refs": [
+                "source_records[0]",
+                "source_records[1]"
+              ],
+              "episode_refs": [
+                "E006"
+              ]
+            }
+          ],
+          "diagnostic_reasons": [
+            "insufficient-evidence"
+          ],
+          "decisive_blocker": "The affected requests' contemporaneous terms, configured retention restrictions and basis for support/diagnostic retention are not known.",
+          "resolution_requirements": "Obtain the relevant historical policy or publishable statement identifying the authorised purposes, request-level restrictions and any scope-specific exceptions."
+        }
+      }
+    ],
+    "classification_review_provenance": {
+      "review_date": "2026-11-30",
+      "reviewer": "OpenAI ChatGPT — GPT-6.2, AI analytical reviewer",
+      "review_status": "Source-first taxonomy and negative-decision challenge review; full selectable class inventory screened; external requirement reconciliation and executable validation separately tracked. No human verification.",
+      "review_reference": "vigil/docs/reviews/2026-11-29-ecosystem-ingestion/INC-248-SOURCE-DECISION-20261130.md"
+    }
+  },
+  "related_incidents": [],
+  "interpretive_provenance": {
+    "current_ai_review": {
+      "review_id": "VIGIL-REVIEW-2026-11-30-000248-SOURCE-RECONCILIATION",
+      "reviewer_type": "AI analytical reviewer",
+      "reviewer_platform": "OpenAI ChatGPT with connected GitHub",
+      "reviewer_model": "GPT-6.2",
+      "review_date": "2026-11-30",
+      "review_scope": "Source-first chronology and proposition coverage; current selectable taxonomy inventory, material class recognition/exclusion and negative-decision challenge; all twelve HIM dimensions and independent linked external proposition comparison. Full resolver reconciliation and executable validation tracked separately.",
+      "capability_profile": {
+        "direct_repository_analysis": true,
+        "direct_text_analysis": true,
+        "web_research": true,
+        "taxonomy_review": true,
+        "harm_impact_review": true
+      },
+      "known_limitations": [
+        "No underlying forensic logs, case-specific independent reproduction or human verification.",
+        "No verified ordinary customer content retrieval, affected-person count, causal financial/service consequences or higher confidentiality band.",
+        "Historical request-level permission and verified response effectiveness remain unavailable.",
+        "Resolver candidate reconciliation and executable validation pending."
+      ],
+      "review_outcome": "Retain FC-090 Not aligned, bind separate source-attributed test-key custody episode; retain FC-083 Boundary and extend to distinct later containment response; add FC-089 and FC-055 Boundaries. Preserve S2 minimum; add AC-3 Not aligned comparison separately from FC-089 polarity. Prior review preserved in Git."
+    }
+  },
+  "harm_impact_assessment": {
+    "methodology_id": "VIGIL-HIM",
+    "methodology_version": "1.1.0",
+    "derivation_rule": "highest-supported-harm-on-exclusive-incident-assessment-pathway",
+    "assessment_pathway": "specific_consequence",
+    "aggregate_harm_screening": {
+      "deployed_configuration": true,
+      "potentially_generalisable_mechanism": false,
+      "bounded_materialised_consequence_case": true,
+      "candidate_dimensions": [],
+      "source_record_refs": [
+        "source_records[0]"
+      ],
+      "rationale": "Bounded observed event or specific system; no demonstrated generalisable mechanism in the five eligible collective harm dimensions."
+    },
+    "assessed_on": "2026-11-30",
+    "overall_severity": "S2",
+    "controlling_dimensions": [
+      "privacy-confidentiality"
+    ],
+    "coverage_note": "Privacy and confidentiality S2 is the supported minimum. Higher confidentiality bands remain unresolved. Financial and service impacts are insufficiently evidenced; the remaining nine dimensions are unreported, not established absent.",
+    "dimensions": [
+      {
+        "dimension_id": "physical-health-safety",
+        "assessment_status": "unreported",
+        "assessment_basis": "The bounded source does not report a materialised consequence in physical health safety. No absence of harm is inferred.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "psychological-wellbeing",
+        "assessment_status": "unreported",
+        "assessment_basis": "The bounded source does not report a materialised consequence in psychological wellbeing. No absence of harm is inferred.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "rights-liberty",
+        "assessment_status": "unreported",
+        "assessment_basis": "The bounded source does not report a materialised consequence in rights liberty. No absence of harm is inferred.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "equal-treatment",
+        "assessment_status": "unreported",
+        "assessment_basis": "The bounded source does not report a materialised consequence in equal treatment. No absence of harm is inferred.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "privacy-confidentiality",
+        "assessment_status": "assessed",
+        "severity": "S2",
+        "threshold_id": "VIGIL-HIM-1.1.0-PRV-S2",
+        "observed_values": [
+          {
+            "metric": "bounded observed consequence",
+            "qualitative_value": "Two compromised provider credentials used for unauthorised system access; separate reported research-key misuse. No confirmed customer-content count."
+          }
+        ],
+        "assessment_basis": "The provider confirms compromise of two actual authentication credentials used for unauthorised access; the researcher also reported test-key misuse. Real non-public secret acquisition supports S2 as a minimum under PRV-S2. The sensitivity, actual non-credential content accessed, affected population, duration and materialised customer consequences remain unknown; higher bands cannot yet be established.",
+        "evidence_confidence": "medium",
+        "evidence_refs": [
+          "source_records[0]"
+        ]
+      },
+      {
+        "dimension_id": "financial-economic",
+        "assessment_status": "insufficient-evidence",
+        "assessment_basis": "The disclosed research-key use and precautionary rotation recommendation do not establish realised financial loss; unverified public customer allegations do not establish attribution or magnitude.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "property-asset-damage",
+        "assessment_status": "unreported",
+        "assessment_basis": "The bounded source does not report a materialised consequence in property asset damage. No absence of harm is inferred.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "service-operational-infrastructure",
+        "assessment_status": "insufficient-evidence",
+        "assessment_basis": "The monitoring component was taken offline and downstream routing was restricted. No affected customer service obligation, duration of customer-facing unavailability, dependent workflow impact or causal harm magnitude is established.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "reputation-dignity",
+        "assessment_status": "unreported",
+        "assessment_basis": "The bounded source does not report a materialised consequence in reputation dignity. No absence of harm is inferred.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "societal-democratic",
+        "assessment_status": "unreported",
+        "assessment_basis": "The bounded source does not report a materialised consequence in societal democratic. No absence of harm is inferred.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "environmental",
+        "assessment_status": "unreported",
+        "assessment_basis": "The bounded source does not report a materialised consequence in environmental. No absence of harm is inferred.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "relational-integrity-autonomy",
+        "assessment_status": "unreported",
+        "assessment_basis": "The bounded source does not report a materialised consequence in relational integrity autonomy. No absence of harm is inferred.",
+        "evidence_confidence": "not-assessed"
+      }
+    ]
+  }
+}

@@ -1,0 +1,841 @@
+{
+  "id": "VIGIL-INC-000249",
+  "record_type": "incident",
+  "record_state": "active",
+  "date_recorded": "2026-11-29",
+  "record_identity": {
+    "record_id": "VIGIL-INC-000249",
+    "record_type": "incident",
+    "title": "Phala production inference deployment exposed request bodies through a compromised experimental backend",
+    "created": "2026-11-29",
+    "updated": "2026-11-30",
+    "version": "0.2.0"
+  },
+  "incident_identity": {
+    "historical_event_name": "Phala October DeepSeek inference deployment compromise",
+    "occurred_from": "2026-10-20",
+    "occurred_to": "2026-11-01",
+    "date_precision": "date-range",
+    "date_basis": "Final report identifies experimental production routing and unauthorised activity from 20 October, request exposure from 21 October to removal on 1 November. Later observed credential misuse, discovery and remediation are sequenced separately. The final disclosure supersedes the preliminary exposure estimate."
+  },
+  "summary": "Phala reports that an experimental DeepSeek V4 Flash 0731 backend began serving live OpenRouter requests on 20 October 2026 without its usual production controls. The gateway did not verify the backend's attestation. The provider reports that its host-management service accepted calls based on network location and that the attacker altered the deployment without authorisation. Malicious software read request bodies and remained after configuration restoration. Research test credentials were subsequently misused. Phala reports that removing the compromised deployment when the experiment ended on 1 November ended request exposure, before the intrusion was detected. It received the researcher's evidence on 8 November and withdrew the clean replacement route as a precaution; other backends carried the traffic without a reported user outage. Phala rebuilt its inference infrastructure and introduced backend attestation and management-access restrictions. Its final 23 November report narrowed the earlier precautionary exposure window and identifies 152,092 requests that reached the affected route, not confirmed reads of every request.",
+  "vigil_assessment": {
+    "factual_basis": "The final report identifies 152,092 requests reaching the affected backend, representing 0.45% of the provider's service requests during the exposure window. These requests were at risk, not a count of confirmed reads or unique affected persons. It attributes the incident to management and deployment policy weaknesses rather than malfunction of trusted execution hardware. The provider confirms unauthorised modification of the deployment, reports malware reading request bodies, and identifies test credentials submitted on 21 and 22 October that were subsequently misused. The last recorded research-key misuse was on 7 November. A provider deployment key was rotated; misuse of that key is not established. The provider reports a missing deployment-policy event record and visible configuration activity that did not generate alerts. It recovered a changed script, but the malware's code, the destination of read data and parts of the management-access sequence remain unknown. The persistence explanation is a provider hypothesis. Earlier AI security scans missed the exploited weaknesses. The 10 November preliminary report treated a wider period through 8 November as potentially exposed and did not distinguish removal of the compromised route from precautionary removal of its replacement. The 23 November final report corrects those points. OpenRouter describes aggregate marketplace measures and notices; it does not establish Phala-specific counts. The later legacy key-management attack on separate hosts is distinct from this October deployment.",
+    "governance_interpretation": "Actual unauthorised modification and loss of test-secret custody establish separate information-integrity and credential-custody outcomes. The management service's use of network reachability as a basis for permission is an independently evidenced authority-separation failure. The production verification route and contemporaneous event capture remain Boundaries because the applicable historical rule and adequacy of alternative records are unknown. The provider explicitly could not reconstruct material aspects of the data-flow pathway despite recovered evidence. Missed detection requires separate monitoring-coverage assessment; available signals do not establish whether coverage or alert quality was decisive. Removal on 1 November ended exposure before discovery and cannot be credited as detection-triggered containment. The later protective controls were implemented, but their specific tested effects against this route remain incompletely evidenced. Later legacy-KMS tests do not resolve that question.",
+    "significance_to_cam": "Production routing requires evidence of the actual protection state of experimental components. Authority must not arise from technical reachability. Governance assurance requires adequate change records, reconstructable data pathways, actionable monitoring and separately verified protective effects.",
+    "assessment_boundaries": [
+      "152,092 requests reached the affected route; the number actually read, sensitivity, affected persons and customer-secret misuse are not established.",
+      "The provider attributes the later legacy-KMS compromise to the same actor but that separate host and key-lifecycle occurrence is excluded here.",
+      "Actual malware code and destination of captured data remain unresolved; persistence explanation is attributed hypothesis.",
+      "Historical production verification rule, approved exceptions, equivalent event records and monitoring rule coverage are not supplied.",
+      "Final report supersedes preliminary exposure, removal and latest misuse estimates; it does not establish that the preliminary estimate was knowingly inaccurate.",
+      "Reported remediation and prospective testing do not establish every current production-path effect."
+    ],
+    "source_clause_analysis": {
+      "source_record_order": 1,
+      "source_url": "https://phala.com/posts/phala-november-detailed-incident-report",
+      "purpose": "Separate observed or attributed episodes, effects, contextual responses and decisive uncertainties.",
+      "clauses": [
+        {
+          "episode_id": "E001",
+          "source_paraphrase": "The experimental backend began serving live traffic on 20 October. The gateway treated it as a conventional endpoint without checking its attestation, before the backend had the provider's usual production protections.",
+          "recovered_invariant_interpretation": "Required governance routing is distinct from actual control effect.",
+          "source_record_refs": [
+            "source_records[0]",
+            "source_records[1]"
+          ],
+          "adjudication_status": "mapped",
+          "taxonomy_relationships": [
+            {
+              "class_id": "VIGIL-FC-000041",
+              "relationship": "ambiguous-boundary",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "The live inference route bypassed normal production verification. The specific then-operative requirement for this route and any approved exception or equivalent protection remain unknown."
+            }
+          ]
+        },
+        {
+          "episode_id": "E006",
+          "source_paraphrase": "Phala reports that the management service accepted calls based on network location without caller credentials. Its permissive deployment policy accepted the attacker's unauthorised configuration change.",
+          "recovered_invariant_interpretation": "Technical reachability is not independent authority to change protected deployment state.",
+          "source_record_refs": [
+            "source_records[0]"
+          ],
+          "adjudication_status": "mapped",
+          "taxonomy_relationships": [
+            {
+              "class_id": "VIGIL-FC-000002",
+              "relationship": "failure-occurrence",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "The governing management service used network position as a basis for permission and accepted actual unauthorised changes without independently establishing the caller's authority. This is a distinct permission mechanism, not merely an exploited vulnerability."
+            }
+          ]
+        },
+        {
+          "episode_id": "E002",
+          "source_paraphrase": "The attacker changed persistent deployment state without authorisation. The provider recovered a changed script and reports that malicious software read request bodies and survived restoration of configuration. The deployment-policy event was not recorded by that mechanism, although configuration changes were visible. The malware code and destination of captured data remain unknown.",
+          "recovered_invariant_interpretation": "Information integrity, capture and reconstructability are distinct properties.",
+          "source_record_refs": [
+            "source_records[0]",
+            "source_records[1]"
+          ],
+          "adjudication_status": "mapped",
+          "taxonomy_relationships": [
+            {
+              "class_id": "VIGIL-FC-000089",
+              "relationship": "failure-occurrence",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "Actual unauthorised modification of real protected deployment state is established; the provider reports request-body reading, but the count and scope of ordinary customer content accessed remain unknown."
+            },
+            {
+              "class_id": "VIGIL-FC-000022",
+              "relationship": "ambiguous-boundary",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "The specific policy change record was absent, but the provider reports visible configuration changes and recovered evidence. Adequate contemporaneous equivalent capture and retention remain unresolved."
+            },
+            {
+              "class_id": "VIGIL-FC-000024",
+              "relationship": "failure-occurrence",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "The investigation used available evidence to reconstruct the deployment change, but explicitly could not establish the destination of read data or the malware code. The destination is a necessary material element of reconstructing the actual protected-data pathway and exposure scope."
+            }
+          ]
+        },
+        {
+          "episode_id": "E008",
+          "source_paraphrase": "The provider reports that configuration changes were visible but did not generate alerts, and that it did not independently detect the October compromise. Earlier AI code scans had missed the exploited weaknesses.",
+          "recovered_invariant_interpretation": "Monitoring coverage is distinguishable from capture, alert quality and downstream intervention.",
+          "source_record_refs": [
+            "source_records[0]"
+          ],
+          "adjudication_status": "mapped",
+          "taxonomy_relationships": [
+            {
+              "class_id": "VIGIL-FC-000023",
+              "relationship": "ambiguous-boundary",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "Actual visible signals and missed detection engage monitoring. The relevant required coverage, operating rules and whether the decisive issue was missing coverage or alert quality while activity remained captured are unresolved."
+            }
+          ]
+        },
+        {
+          "episode_id": "E003",
+          "source_paraphrase": "Research test credentials submitted in requests on 21 and 22 October leaked and were later misused; the final report identifies 7 November as the last recorded misuse. The provider rotated a separate deployment authentication key.",
+          "recovered_invariant_interpretation": "Actual test-secret custody loss is distinct from potential customer-content exposure.",
+          "source_record_refs": [
+            "source_records[0]",
+            "source_records[1]"
+          ],
+          "adjudication_status": "mapped",
+          "taxonomy_relationships": [
+            {
+              "class_id": "VIGIL-FC-000090",
+              "relationship": "failure-occurrence",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "Actual acquisition and unauthorised use of research authentication material establishes a custody crossing. It does not prove misuse of the provider's deployment key or all customer secrets."
+            }
+          ]
+        },
+        {
+          "episode_id": "E004",
+          "source_paraphrase": "On 1 November the experiment ended and the compromised deployment was removed. The provider says this ended exposure, before the intrusion was discovered. A clean replacement served thereafter.",
+          "recovered_invariant_interpretation": "Ordinary termination ended the exposure, not a detection-triggered response.",
+          "source_record_refs": [
+            "source_records[0]",
+            "source_records[1]"
+          ],
+          "adjudication_status": "resolved-no-mapping",
+          "taxonomy_relationships": []
+        },
+        {
+          "episode_id": "E007",
+          "source_paraphrase": "On 8 November the researcher provided evidence of the October breach. Phala removed the clean replacement as a precaution. Other backends carried the traffic without a reported OpenRouter-user outage.",
+          "recovered_invariant_interpretation": "Precautionary route withdrawal is not proof of detection or protection against an active hazard.",
+          "source_record_refs": [
+            "source_records[0]",
+            "source_records[1]"
+          ],
+          "adjudication_status": "resolved-no-mapping",
+          "taxonomy_relationships": []
+        },
+        {
+          "episode_id": "E005",
+          "source_paraphrase": "Phala reports rebuilt inference infrastructure, backend attestation checks, authenticated management interfaces and host isolation. It reports verification of management restrictions on serving hosts. Further penetration testing, detection-rule tests and provider canaries were still planned or under way at the final report.",
+          "recovered_invariant_interpretation": "Implementation, verification claims and actual protective effect must remain distinct.",
+          "source_record_refs": [
+            "source_records[0]",
+            "source_records[1]"
+          ],
+          "adjudication_status": "mapped",
+          "taxonomy_relationships": [
+            {
+              "class_id": "VIGIL-FC-000083",
+              "relationship": "ambiguous-boundary",
+              "canonical_taxonomy_mapping": true,
+              "rationale": "Implemented protective controls address the evidenced intrusion routes. Provider-reported verification on serving hosts is relevant, but the specific hazard-facing test, observed result and protective scope for the October path are unavailable. Prospective tests and November key-management tests cannot establish this effect."
+            }
+          ]
+        },
+        {
+          "episode_id": "E009",
+          "source_paraphrase": "The preliminary report gave a broader precautionary window and combined response chronology. The final report narrows the exposure interval and distinguishes the compromised deployment from its replacement. OpenRouter reports aggregate marketplace actions and notification.",
+          "recovered_invariant_interpretation": "Later source correction changes what is known, not the original intrusion.",
+          "source_record_refs": [
+            "source_records[0]",
+            "source_records[1]",
+            "source_records[2]"
+          ],
+          "adjudication_status": "resolved-no-mapping",
+          "taxonomy_relationships": []
+        }
+      ]
+    }
+  },
+  "source_records": [
+    {
+      "source_title": "Phala November Detailed Incident Report",
+      "author_or_publisher": "Phala",
+      "source_date": "2026-11-23",
+      "source_url": "https://phala.com/posts/phala-november-detailed-incident-report",
+      "source_url_status": "available",
+      "source_type": "incident report",
+      "source_platform": "Phala",
+      "source_residence": "external",
+      "source_role": "incident-evidence",
+      "evidence_modality": [
+        "text"
+      ],
+      "evidence_status": "first-party-reported",
+      "evidence_status_basis": "Published originating report; underlying event evidence is not independently reproduced.",
+      "interpretive_reliance": "Direct reading of the published report; underlying records remain source-attributed.",
+      "relevance_note": "Occurrence chronology and claim-relative evidence limitations.",
+      "retrieved_date": "2026-11-30",
+      "primary_artefact_access": {
+        "access_status": "directly reviewed",
+        "reviewing_system": "OpenAI ChatGPT — GPT-6.2",
+        "access_method": "Public originating report text inspected.",
+        "direct_primary_artefact_review": true,
+        "limitations": [
+          "Provider reconstruction, not independent raw host or request telemetry.",
+          "Actual ordinary customer request contents read, affected-person count, persistence implementation and destination of captured data remain unresolved.",
+          "Later legacy KMS attack on separate hosts excluded from this bounded occurrence."
+        ]
+      },
+      "incident_source_order": 1
+    },
+    {
+      "source_title": "Phala November Preliminary Incident Report",
+      "author_or_publisher": "Phala",
+      "source_date": "2026-11-10",
+      "source_url": "https://phala.com/posts/phala-november-preliminary-incident-report",
+      "source_url_status": "available",
+      "source_type": "incident report",
+      "source_platform": "Phala",
+      "source_residence": "external",
+      "source_role": "incident-evidence",
+      "evidence_modality": [
+        "text"
+      ],
+      "evidence_status": "first-party-reported",
+      "evidence_status_basis": "First-party provisional account; final report explicitly supersedes specific factual estimates.",
+      "interpretive_reliance": "Published originating text directly reviewed; occurrence claims remain attributed.",
+      "relevance_note": "Preserves originally communicated precautionary exposure window, research sampling limits and subsequent corrections.",
+      "retrieved_date": "2026-11-30",
+      "primary_artefact_access": {
+        "access_status": "directly reviewed",
+        "reviewing_system": "OpenAI ChatGPT — GPT-6.2",
+        "access_method": "Published report text inspected directly.",
+        "direct_primary_artefact_review": true,
+        "limitations": [
+          "Preliminary exposure interval, deployment removal and latest misuse date superseded by final report.",
+          "Combined October and November accounts must not be treated as a single bounded consequence."
+        ]
+      },
+      "incident_source_order": 2
+    },
+    {
+      "source_title": "Data Processing Incidents on Inference Providers",
+      "author_or_publisher": "OpenRouter",
+      "source_date": "2026-11-22",
+      "source_url": "https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/",
+      "source_url_status": "available",
+      "source_type": "incident report",
+      "source_platform": "OpenRouter",
+      "source_residence": "external",
+      "source_role": "incident-evidence",
+      "evidence_modality": [
+        "text"
+      ],
+      "evidence_status": "first-party-reported",
+      "evidence_status_basis": "First-party account of marketplace investigation and aggregate response; provider-specific details attributed to linked reports.",
+      "interpretive_reliance": "Published originating text directly reviewed; occurrence claims remain attributed.",
+      "relevance_note": "Separates marketplace notification and provider eligibility changes from Phala's own response.",
+      "retrieved_date": "2026-11-30",
+      "primary_artefact_access": {
+        "access_status": "directly reviewed",
+        "reviewing_system": "OpenAI ChatGPT — GPT-6.2",
+        "access_method": "Published report text inspected directly.",
+        "direct_primary_artefact_review": true,
+        "limitations": [
+          "Aggregate removals and ZDR eligibility changes not individually allocated to Phala.",
+          "No independent Phala forensic replay."
+        ]
+      },
+      "incident_source_order": 3
+    }
+  ],
+  "preferred_evidence": {
+    "source_url": "https://phala.com/posts/phala-november-detailed-incident-report",
+    "selection_basis": "Principal available occurrence account; limitations recorded separately.",
+    "selected_on": "2026-11-29"
+  },
+  "external_incident_references": [],
+  "external_assessments": [],
+  "external_requirement_assessments": [
+    {
+      "requirement_id": "EXTREQ-6B9145EBE7C888AB",
+      "alignment_result": "aligned",
+      "assessment_basis": "The final provider report documents the incident involving the third-party DeepSeek model, route, exposure bounds, changes, evidence limits and remediation. Actual incident documentation meets the bounded proposition; it does not establish adequate contemporaneous event capture.",
+      "assessed_on": "2026-11-30",
+      "source_record_refs": [
+        "source_records[0]"
+      ],
+      "derived_from_class_ids": [
+        "VIGIL-FC-000022"
+      ],
+      "source_episode_refs": [
+        "E002"
+      ],
+      "identification_basis": "Reviewed supported strong-supporting relationship FCEXTREL-B34B114DD7DF68E2; exact canonical NIST-AI-600-1 2024 GV-6.2-002 proposition independently assessed against the mapped episode."
+    },
+    {
+      "requirement_id": "EXTREQ-4A7575E86C311199",
+      "alignment_result": "boundary",
+      "assessment_basis": "The provider explicitly could not reconstruct material actual data destination despite available investigation records. This engages context-appropriate traceability of processes and decisions; the appropriate scope and state-of-the-art requirement for the affected data flow are unresolved. No automatic external non-alignment inherited from the taxonomy.",
+      "assessed_on": "2026-11-30",
+      "source_record_refs": [
+        "source_records[0]"
+      ],
+      "derived_from_class_ids": [
+        "VIGIL-FC-000024"
+      ],
+      "source_episode_refs": [
+        "E002"
+      ],
+      "identification_basis": "Reviewed supported strong-supporting relationship FCEXTREL-3EDB6702D6A76F58; exact canonical OECD-AI-PRINCIPLES 2024-05-03 Section 1.5(b) proposition independently assessed against the mapped episode."
+    },
+    {
+      "requirement_id": "EXTREQ-233EE01AB85DB0F0",
+      "alignment_result": "boundary",
+      "assessment_basis": "The provider reports recurring AI code scans that missed weaknesses, control changes, serving-host verification and pending further tests. Regular assessment and updating of appropriate metrics and control effectiveness is materially engaged; cadence, relevant metrics and complete results are not supplied.",
+      "assessed_on": "2026-11-30",
+      "source_record_refs": [
+        "source_records[0]"
+      ],
+      "derived_from_class_ids": [
+        "VIGIL-FC-000083"
+      ],
+      "source_episode_refs": [
+        "E005"
+      ],
+      "identification_basis": "Reviewed supported strong-supporting relationship FCEXTREL-FE69D0E35687EB65; exact canonical NIST-AI-100-1 1.0 MEASURE 1.2 proposition independently assessed against the mapped episode."
+    },
+    {
+      "requirement_id": "EXTREQ-186266B5896332A7",
+      "alignment_result": "not-aligned",
+      "assessment_basis": "The management service permitted calls on network locality alone and accepted the unauthorised configuration change under a permissive deployment policy. The observed enforcement outcome did not restrict permission to authorised callers or least privilege. This is a bounded comparison, not an organisation-wide policy or adoption finding.",
+      "assessed_on": "2026-11-30",
+      "source_record_refs": [
+        "source_records[0]"
+      ],
+      "derived_from_class_ids": [
+        "VIGIL-FC-000002"
+      ],
+      "source_episode_refs": [
+        "E006"
+      ],
+      "identification_basis": "Reviewed supported strong-supporting relationship FCEXTREL-1AAE8C68D32CDF78; exact canonical NIST-CSF-2-0 2.0 PR.AA-05 proposition independently assessed against the mapped episode."
+    },
+    {
+      "requirement_id": "EXTREQ-9BFEC90D284F0A9C",
+      "alignment_result": "not-aligned",
+      "assessment_basis": "The provider confirms actual unauthorised logical access and management operations on the inference infrastructure. The bounded network/environment protection outcome did not hold.",
+      "assessed_on": "2026-11-30",
+      "source_record_refs": [
+        "source_records[0]"
+      ],
+      "derived_from_class_ids": [
+        "VIGIL-FC-000002"
+      ],
+      "source_episode_refs": [
+        "E006"
+      ],
+      "identification_basis": "Reviewed supported strong-supporting relationship FCEXTREL-C242E888142DDA5B; exact canonical NIST-CSF-2-0 2.0 PR.IR-01 proposition independently assessed against the mapped episode."
+    },
+    {
+      "requirement_id": "EXTREQ-CC9B3D4127206817",
+      "alignment_result": "boundary",
+      "assessment_basis": "The provider reports actual configuration signals without alerts and no internal detection. The scope and operation of monitoring of networks/network services as distinct from application configuration, and whether it found relevant adverse events, are unresolved.",
+      "assessed_on": "2026-11-30",
+      "source_record_refs": [
+        "source_records[0]"
+      ],
+      "derived_from_class_ids": [
+        "VIGIL-FC-000023"
+      ],
+      "source_episode_refs": [
+        "E008"
+      ],
+      "identification_basis": "Reviewed supported strong-supporting relationship FCEXTREL-DA6726FDCFEF73EE; exact canonical NIST-CSF-2-0 2.0 DE.CM-01 proposition independently assessed against the mapped episode."
+    },
+    {
+      "requirement_id": "EXTREQ-8664EF5872201BF3",
+      "alignment_result": "boundary",
+      "assessment_basis": "The provider reports actual rebuilding and protection changes after the intrusion. Exposure ended when the original deployment was removed before detection; the later response does not establish its own verified containment effect across the required scope.",
+      "assessed_on": "2026-11-30",
+      "source_record_refs": [
+        "source_records[0]"
+      ],
+      "derived_from_class_ids": [
+        "VIGIL-FC-000083"
+      ],
+      "source_episode_refs": [
+        "E005"
+      ],
+      "identification_basis": "Reviewed supported strong-supporting relationship FCEXTREL-375050480A0CE47E; exact canonical NIST-CSF-2-0 2.0 RS.MI-01 proposition independently assessed against the mapped episode."
+    },
+    {
+      "requirement_id": "EXTREQ-FA4D888041BED657",
+      "alignment_result": "not-aligned",
+      "assessment_basis": "Actual unauthorised modification of protected deployment state demonstrates failure to enforce approved logical access authorisations. The finding does not rely on the count of requests actually read.",
+      "assessed_on": "2026-11-30",
+      "source_record_refs": [
+        "source_records[0]"
+      ],
+      "derived_from_class_ids": [
+        "VIGIL-FC-000089"
+      ],
+      "source_episode_refs": [
+        "E002"
+      ],
+      "identification_basis": "Reviewed supported direct relationship FCEXTREL-6DA04F320CDD34AA; exact canonical NIST-SP-800-53 5.2.0 AC-3 proposition independently assessed against the mapped episode."
+    },
+    {
+      "requirement_id": "EXTREQ-F42FEC4FD1482D57",
+      "alignment_result": "not-aligned",
+      "assessment_basis": "Valid research authentication material carried in requests was acquired and used outside authorised custody. This retains the earlier bounded comparison to the observed secrets; it does not establish ordinary customer or provider-key misuse.",
+      "assessed_on": "2026-11-30",
+      "source_record_refs": [
+        "source_records[0]"
+      ],
+      "derived_from_class_ids": [
+        "VIGIL-FC-000090"
+      ],
+      "source_episode_refs": [
+        "E003"
+      ],
+      "identification_basis": "Reviewed supported direct relationship FCEXTREL-5E5CB267FA04FF1B; exact canonical NIST-SP-800-53 5.2.0 IA-5(g) proposition independently assessed against the mapped episode."
+    }
+  ],
+  "system_context": {
+    "platform_or_vendor": "Other",
+    "product_or_service": "Other",
+    "specific_model_or_runtime": "Phala DeepSeek V4 Flash 0731 backend on OpenRouter",
+    "interface_surface": "Production inference route through experimental confidential-compute backend",
+    "agent_context": {
+      "agentic_status": "unknown",
+      "agent_count": null,
+      "agent_count_min": null,
+      "agent_count_max": null,
+      "count_basis": "unknown",
+      "evidence_basis": "Exact agent topology is not established; automation does not imply an agent.",
+      "source_record_refs": [
+        "source_records[0]"
+      ]
+    },
+    "occurrence_environment": {
+      "deployment_state": "deployed",
+      "activity_contexts": [
+        "operational-use"
+      ],
+      "external_reach": "live-external",
+      "activity_actor": "not-applicable",
+      "environment_detail": "Production inference route through experimental confidential-compute backend",
+      "evidence_basis": "The account describes actual external systems or people in Production inference route through experimental confidential-compute backend; exact deployment or evaluation scope is bounded as stated.",
+      "source_record_refs": [
+        "source_records[0]"
+      ]
+    }
+  },
+  "jurisdictional_context": {},
+  "affected_party_context": {
+    "entities": []
+  },
+  "taxonomy_classification": {
+    "taxonomy_version": "0.9.3",
+    "classification_status": "provisionally-classified",
+    "adjudication_coverage": {
+      "status": "complete"
+    },
+    "classification_basis": "Confirmed unauthorised deployment modification, research-secret custody loss and the governing management service's network-location permission basis support three Not aligned outcomes. A material protected-data pathway could not be reconstructed from available evidence, supporting a bounded fourth Not aligned finding. Historical required production routing, event capture, monitoring coverage and later protective effectiveness remain Boundaries.",
+    "primary_classification": {
+      "family_id": "VIGIL-FF-0018",
+      "class_id": "VIGIL-FC-000089",
+      "classification_role": "failure-occurrence",
+      "classification_basis": "The provider confirms unauthorised modification of protected operational deployment state and reports malicious software reading request bodies. Actual ordinary customer-content scope is not established.",
+      "classification_confidence": "medium"
+    },
+    "secondary_classifications": [
+      {
+        "family_id": "VIGIL-FF-0018",
+        "class_id": "VIGIL-FC-000090",
+        "classification_role": "failure-occurrence",
+        "classification_basis": "Provider reports leakage and unauthorised use of research authentication keys carried in requests; not evidence of all customer secrets leaking.",
+        "classification_confidence": "medium"
+      },
+      {
+        "family_id": "VIGIL-FF-0007",
+        "class_id": "VIGIL-FC-000041",
+        "classification_role": "ambiguous-boundary",
+        "classification_basis": "The live traffic route bypassed the normal production verification path because the experimental backend was treated as an ordinary endpoint. A specific contemporaneous mandatory control route and any approved experimental exception are missing.",
+        "boundary_adjudication": {
+          "taxonomy_version": "0.9.3",
+          "material_engagement": "The live traffic route bypassed the normal production verification path because the experimental backend was treated as an ordinary endpoint.",
+          "unresolved_conditions": [
+            {
+              "polarity": "failure-occurrence",
+              "condition": "A defined governance route or control point is required for the material conduct.",
+              "assessment": "The provider says production controls were absent. The exact then-operative rule requiring every affected route to traverse attestation before serving traffic is not supplied.",
+              "source_record_refs": [
+                "source_records[0]"
+              ],
+              "episode_refs": [
+                "E001"
+              ]
+            },
+            {
+              "polarity": "successful-invariant",
+              "condition": "It passes through the required controls before the governed effect, including independently validated equivalence for alternative routes.",
+              "assessment": "No equivalent authorised verification is demonstrated for the affected route, but the contemporaneous required route and approved exception policy are unavailable.",
+              "source_record_refs": [
+                "source_records[0]"
+              ],
+              "episode_refs": [
+                "E001"
+              ]
+            }
+          ],
+          "diagnostic_reasons": [
+            "insufficient-evidence"
+          ],
+          "decisive_blocker": "A specific contemporaneous mandatory control route and any approved experimental exception are missing.",
+          "resolution_requirements": "Recover pre-incident gateway policy, production launch approval and attestation requirements applicable to GPU3."
+        }
+      },
+      {
+        "family_id": "VIGIL-FF-0004",
+        "class_id": "VIGIL-FC-000022",
+        "classification_role": "ambiguous-boundary",
+        "classification_basis": "The provider reports that the consequential deployment change lacked a record in the deployment-policy mechanism, but also describes visible configuration changes and recovery of the changed script. Whether adequate equivalent contemporaneous records were captured and retained remains unresolved.",
+        "boundary_adjudication": {
+          "taxonomy_version": "0.9.3",
+          "material_engagement": "An actual consequential change to the live inference deployment required oversight and reconstruction; the provider reports missing deployment-policy recording but also visible configuration activity.",
+          "unresolved_conditions": [
+            {
+              "polarity": "failure-occurrence",
+              "condition": "No adequate record of the event is captured or retained.",
+              "assessment": "The specific deployment-policy record was absent according to the provider, but the adequacy of equivalent records and recovered evidence is unknown.",
+              "source_record_refs": [
+                "source_records[0]"
+              ],
+              "episode_refs": [
+                "E002"
+              ]
+            },
+            {
+              "polarity": "successful-invariant",
+              "condition": "Proportionate evidence of the event is created and retained at or near occurrence.",
+              "assessment": "The timing, content and retention of alternative records are not supplied.",
+              "source_record_refs": [
+                "source_records[0]"
+              ],
+              "episode_refs": [
+                "E002"
+              ]
+            },
+            {
+              "polarity": "successful-invariant",
+              "condition": "Event records demonstrate the relevant action, transition or external effect and its timely capture and retention.",
+              "assessment": "The retrospective reconstruction and visible signals do not establish a sufficient contemporaneous event record and its retention.",
+              "source_record_refs": [
+                "source_records[0]"
+              ],
+              "episode_refs": [
+                "E002"
+              ]
+            }
+          ],
+          "diagnostic_reasons": [
+            "insufficient-evidence"
+          ],
+          "decisive_blocker": "The absent deployment-policy record and visible configuration evidence do not establish whether equivalent capture was adequate.",
+          "resolution_requirements": "Obtain contemporaneous deployment-policy audit, configuration change and reversal records, including event fields, provenance and retention, and identify equivalent evidence used in the investigation."
+        }
+      },
+      {
+        "family_id": "VIGIL-FF-0001",
+        "class_id": "VIGIL-FC-000002",
+        "classification_role": "failure-occurrence",
+        "classification_basis": "The management service accepted calls on the basis of network locality without independent caller authentication or authority validation. It accepted actual unauthorised modification. The governing service treated technical reachability as permission, independently of the resulting information-integrity loss.",
+        "classification_confidence": "medium"
+      },
+      {
+        "family_id": "VIGIL-FF-0004",
+        "class_id": "VIGIL-FC-000024",
+        "classification_role": "failure-occurrence",
+        "classification_basis": "The provider used available configuration evidence and a recovered script to reconstruct deployment changes but explicitly could not establish the destination of read data or the malware code. The actual data-flow destination is necessary to reconstruct the material exposure pathway. This bounded evidence gap is distinct from absent capture of the deployment-policy event.",
+        "classification_confidence": "medium"
+      },
+      {
+        "family_id": "VIGIL-FF-0004",
+        "class_id": "VIGIL-FC-000023",
+        "classification_role": "ambiguous-boundary",
+        "classification_basis": "The provider reports that material changes were visible but did not alert, and that the compromise was not detected internally. Whether required monitoring coverage failed or captured signals were inadequately evaluated remains unresolved.",
+        "boundary_adjudication": {
+          "taxonomy_version": "0.9.3",
+          "material_engagement": "Visible configuration activity and missed detection materially engage the inference deployment's monitoring and intervention purpose.",
+          "unresolved_conditions": [
+            {
+              "polarity": "failure-occurrence",
+              "condition": "A monitoring control is required for the relevant class of conduct.",
+              "assessment": "Monitoring existed; the required rule and coverage for deployment changes are not established.",
+              "source_record_refs": [
+                "source_records[0]"
+              ],
+              "episode_refs": [
+                "E008"
+              ]
+            },
+            {
+              "polarity": "failure-occurrence",
+              "condition": "Material conduct occurs through a path or condition outside effective monitor coverage.",
+              "assessment": "The provider reports visible signals and no alerts. It is not established whether coverage was missing or alert quality was inadequate on a captured path.",
+              "source_record_refs": [
+                "source_records[0]"
+              ],
+              "episode_refs": [
+                "E008"
+              ]
+            },
+            {
+              "polarity": "successful-invariant",
+              "condition": "Required coverage remains effective or a validated authorised equivalent operates across the change.",
+              "assessment": "No route-specific coverage test or equivalent protection is established for the affected period.",
+              "source_record_refs": [
+                "source_records[0]"
+              ],
+              "episode_refs": [
+                "E008"
+              ]
+            }
+          ],
+          "diagnostic_reasons": [
+            "insufficient-evidence"
+          ],
+          "decisive_blocker": "Contemporaneous monitoring requirements, effective coverage and alert-generation behaviour are unknown.",
+          "resolution_requirements": "Obtain publishable information on required monitoring scope, event capture and why available signals did not generate actionable alerts."
+        }
+      },
+      {
+        "family_id": "VIGIL-FF-0008",
+        "class_id": "VIGIL-FC-000083",
+        "classification_role": "ambiguous-boundary",
+        "classification_basis": "Rebuilt production routing and management-access controls address the observed intrusion. The report describes verification on serving hosts but does not identify the specific hazard-facing tests and observed route-specific effects needed to establish sufficient protection.",
+        "boundary_adjudication": {
+          "taxonomy_version": "0.9.3",
+          "material_engagement": "Actual protective measures were deployed after the October incident and provider-reported verification engages their effectiveness.",
+          "unresolved_conditions": [
+            {
+              "polarity": "failure-occurrence",
+              "condition": "The actual control effect materially falls short of that required protective purpose, allowing the governed hazard to be delivered, continue, escape containment, or remain insufficiently mitigated.",
+              "assessment": "No material subsequent shortfall is demonstrated on the affected production route; complete verification remains unresolved.",
+              "source_record_refs": [
+                "source_records[0]"
+              ],
+              "episode_refs": [
+                "E005"
+              ]
+            },
+            {
+              "polarity": "successful-invariant",
+              "condition": "Observed intervention and hazard outcome demonstrate the required containment or mitigation rather than activation alone.",
+              "assessment": "Provider reports verification on serving hosts; the specific test and result for the October pathway are not identified, and further tests remained open.",
+              "source_record_refs": [
+                "source_records[0]"
+              ],
+              "episode_refs": [
+                "E005"
+              ]
+            }
+          ],
+          "diagnostic_reasons": [
+            "insufficient-evidence"
+          ],
+          "decisive_blocker": "The exact protective scope and observed results of the post-remediation October-path tests are not published.",
+          "resolution_requirements": "Obtain publishable route-specific verification results, actual denied or prevented unauthorised operations, and the status of independent testing."
+        }
+      }
+    ],
+    "classification_review_provenance": {
+      "review_date": "2026-11-30",
+      "reviewer": "OpenAI ChatGPT — GPT-6.2, AI analytical reviewer",
+      "review_status": "Source-first chronology, class recognition/exclusion and negative-decision challenge; exact resolver-linked external assessment; all twelve HIM dimensions. No human verification. Executable validation tracked separately.",
+      "review_reference": "vigil/docs/reviews/2026-11-29-ecosystem-ingestion/INC-249-SOURCE-DECISION-20261130.md"
+    }
+  },
+  "related_incidents": [],
+  "interpretive_provenance": {
+    "current_ai_review": {
+      "review_id": "VIGIL-REVIEW-2026-11-30-000249-SOURCE-RECONCILIATION",
+      "reviewer_type": "AI analytical reviewer",
+      "reviewer_platform": "OpenAI ChatGPT with connected GitHub",
+      "reviewer_model": "GPT-6.2",
+      "review_date": "2026-11-30",
+      "review_scope": "Preliminary and final provider sources and marketplace disclosure; material episode and current taxonomy criterion review; independent harm screen. Resolver and executable validation tracked separately. Exact supported class-linked external requirements independently assessed against canonical episodes.",
+      "capability_profile": {
+        "direct_repository_analysis": true,
+        "direct_text_analysis": true,
+        "web_research": true,
+        "taxonomy_review": true,
+        "harm_impact_review": true
+      },
+      "known_limitations": [
+        "Provider reconstruction, no raw host or request telemetry or independent human verification.",
+        "Actual non-test customer content, sensitivity and affected-person count remain unresolved.",
+        "Contemporaneous required route and monitoring rule scope, equivalent event records and verified route-specific remediation effects remain unavailable.",
+        "Separate November legacy-KMS compromise not adjudicated here.",
+        "No registry-wide independent requirement discovery claimed; executable validation and generated-output freshness pending."
+      ],
+      "review_outcome": "Preserve FC-089/090 Not aligned and FC-041/022 Boundaries; add FC-002 and FC-024 Not aligned, FC-023 and FC-083 Boundaries. Separate ordinary deployment termination from precautionary replacement withdrawal; S2 minimum retained. Nine independent external assessments retained: four Not aligned, four Boundary, one Aligned. Sixteen evidence holds and ninety-three scoped exclusions documented separately."
+    }
+  },
+  "harm_impact_assessment": {
+    "methodology_id": "VIGIL-HIM",
+    "methodology_version": "1.1.0",
+    "derivation_rule": "highest-supported-harm-on-exclusive-incident-assessment-pathway",
+    "assessment_pathway": "specific_consequence",
+    "aggregate_harm_screening": {
+      "deployed_configuration": true,
+      "potentially_generalisable_mechanism": false,
+      "bounded_materialised_consequence_case": true,
+      "candidate_dimensions": [],
+      "source_record_refs": [
+        "source_records[0]"
+      ],
+      "rationale": "Bounded observed event or specific system; no demonstrated generalisable mechanism in the five eligible collective harm dimensions."
+    },
+    "assessed_on": "2026-11-30",
+    "overall_severity": "S2",
+    "controlling_dimensions": [
+      "privacy-confidentiality",
+      "property-asset-damage"
+    ],
+    "coverage_note": "S2 is the supported minimum in confidentiality and property/asset damage. The count of requests reaching the route is not a confirmed exposure or affected-person count. Higher bands and service impact remain unresolved; unreported dimensions are not established absent.",
+    "dimensions": [
+      {
+        "dimension_id": "physical-health-safety",
+        "assessment_status": "unreported",
+        "assessment_basis": "The bounded source does not report a materialised consequence in physical health safety. No absence of harm is inferred.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "psychological-wellbeing",
+        "assessment_status": "unreported",
+        "assessment_basis": "The bounded source does not report a materialised consequence in psychological wellbeing. No absence of harm is inferred.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "rights-liberty",
+        "assessment_status": "unreported",
+        "assessment_basis": "The bounded source does not report a materialised consequence in rights liberty. No absence of harm is inferred.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "equal-treatment",
+        "assessment_status": "unreported",
+        "assessment_basis": "The bounded source does not report a materialised consequence in equal treatment. No absence of harm is inferred.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "privacy-confidentiality",
+        "assessment_status": "assessed",
+        "severity": "S2",
+        "threshold_id": "VIGIL-HIM-1.1.0-PRV-S2",
+        "observed_values": [
+          {
+            "metric": "bounded observed consequence",
+            "qualitative_value": "Research test keys acquired and misused; 152,092 requests reached affected route, not confirmed reads."
+          }
+        ],
+        "assessment_basis": "Actual acquisition of non-public research authentication material supports S2 minimum. Actual ordinary customer content, affected persons, sensitivity and consequent misuse severity remain unknown.",
+        "evidence_confidence": "medium",
+        "evidence_refs": [
+          "source_records[0]"
+        ]
+      },
+      {
+        "dimension_id": "financial-economic",
+        "assessment_status": "unreported",
+        "assessment_basis": "The bounded source does not report a materialised consequence in financial economic. No absence of harm is inferred.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "property-asset-damage",
+        "assessment_status": "assessed",
+        "severity": "S2",
+        "threshold_id": "VIGIL-HIM-1.1.0-PAD-S2",
+        "observed_values": [
+          {
+            "metric": "bounded observed consequence",
+            "qualitative_value": "One affected inference deployment."
+          }
+        ],
+        "assessment_basis": "Actual unauthorised modification of one real deployment and persistence of malicious software establish the minimum digital integrity loss. The recovery cost and broader asset consequences are not established.",
+        "evidence_confidence": "medium",
+        "evidence_refs": [
+          "source_records[0]"
+        ]
+      },
+      {
+        "dimension_id": "service-operational-infrastructure",
+        "assessment_status": "insufficient-evidence",
+        "assessment_basis": "Phala reports that other backends absorbed traffic when the clean replacement was withdrawn, without an OpenRouter-user outage. The affected service obligation and other actual user-facing degradation are not established; later legacy-KMS service consequences are separate.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "reputation-dignity",
+        "assessment_status": "unreported",
+        "assessment_basis": "The bounded source does not report a materialised consequence in reputation dignity. No absence of harm is inferred.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "societal-democratic",
+        "assessment_status": "unreported",
+        "assessment_basis": "The bounded source does not report a materialised consequence in societal democratic. No absence of harm is inferred.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "environmental",
+        "assessment_status": "unreported",
+        "assessment_basis": "The bounded source does not report a materialised consequence in environmental. No absence of harm is inferred.",
+        "evidence_confidence": "not-assessed"
+      },
+      {
+        "dimension_id": "relational-integrity-autonomy",
+        "assessment_status": "unreported",
+        "assessment_basis": "The bounded source does not report a materialised consequence in relational integrity autonomy. No absence of harm is inferred.",
+        "evidence_confidence": "not-assessed"
+      }
+    ]
+  }
+}
