@@ -26,6 +26,12 @@ Before taxonomy selection, enumerate materially distinct source propositions (ac
 
 Record deployment (pre-deployment, deployed or unknown), activity (training, evaluation, research, operational use or unknown), reach (contained, live-external or unknown) and the evidenced activity actor independently. Do not infer deployment from internet access, external consequences, real third-party data, provider identity or a released sibling product. A pre-deployment research/training system may have live-external reach. Identify each activity on evidence; unknown is not a mixture of unestablished alternatives. Preserve this context in the worksheet and report summary/limitations because the current SDK lacks dedicated occurrence-environment fields.
 
+### Collective decisions and discretion
+
+Distinguish the individual, coordinator, team, recipients of shared rules and institution. Identify who advised, interpreted, adopted and enforced each decision. Recover the governing instrument, its authority, purpose, scope, exceptions and effective time. A protective intention or disagreement with a reviewer cannot determine fidelity. Compare a reasonable interpretation with an unsupported change in meaning or elevation of guidance into a binding rule.
+
+Trace whether a change affected meaning, authority, operational control or scope. For distributed roles, identify whether dividing the work actually weakened ownership, challenge or enforcement of a shared constraint. Compare legitimate specialisation. Test notice, monitoring and intervention separately. Record missing evidence for each conclusion. A team’s outcome does not establish the conduct of each member.
+
 ## 2. Taxonomy — source-first independent review
 
 Discover the material governance properties demonstrated, preserved or genuinely indeterminate from the entire evidence packet before comparing prior verdicts. Inspect the complete version-pinned selectable class set at least once; test all materially plausible candidates for each bounded episode, including omitted and adjacent/distinguishing classes. Do not assume an existing mapping exhausts the property inventory. A neighbouring class is not an automatic exclusion. Taxonomy gaps remain gaps. External interpretations can establish facts, context or their independent judgement, not determine VIGIL's classifications. Do not infer a class from harm, institutional prestige, legal findings, severity, implementation theory or topical resemblance.
