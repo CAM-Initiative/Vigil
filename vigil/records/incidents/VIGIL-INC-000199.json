@@ -8,30 +8,31 @@
     "record_type": "incident",
     "title": "Claude Code-assisted DJI Romo project exposed cross-device home data",
     "created": "2026-10-16",
-    "updated": "2026-12-04",
-    "version": "0.3.0"
+    "updated": "2026-12-13",
+    "version": "0.4.0"
   },
   "incident_identity": {
     "historical_event_name": "Claude Code-assisted DJI Romo project exposed cross-device home data",
     "occurred_from": "2026-02",
     "occurred_to": null,
     "date_precision": "month",
-    "date_basis": "The discovery and public reporting occurred in February 2026; exact occurrence dates are not independently established."
+    "date_basis": "The witnessed cross-household access occurred in February 2026. DJI dates its internal discovery to late January. Neither date establishes when exposure began."
   },
-  "summary": "In February 2026, Sammy Azdoufal used Claude Code to help adapt his DJI Romo vacuum for gamepad control. His application received data from other owners' devices. Malwarebytes reports approximately 7,000 robots in 24 countries. The Verge witnessed another household's robot status and floor plan arriving remotely. Camera, microphone and movement access were also reported, but the journalist could not demonstrate those functions on the colleague's unit after DJI had restricted access. DJI acknowledged a backend permission-validation defect and said staged fixes closed it. The researcher's separate public project documents camera viewing and app-PIN bypass. No evidence establishes that every exposed device was watched or controlled.",
+  "summary": "Sammy Azdoufal used Claude Code to build a gamepad controller for his DJI Romo vacuum. When his application connected to DJI Home with his own device credential, it received information from other households. During a February 2026 demonstration, The Verge saw 6,700 devices appear across 24 countries in nine minutes. The reporter verified what one colleague’s vacuum was cleaning, its battery level and the layout of the home. The camera demonstration used Azdoufal’s own vacuum. DJI attributed the wider exposure to a backend permission check, reported two updates in February and later said it had addressed a separate camera PIN issue. The device count does not establish how many cameras anyone viewed.",
   "vigil_assessment": {
-    "factual_basis": "The evidence combines an eyewitness journalistic demonstration, secondary technical reporting and the researcher's public project documentation. Access to another household's non-public device information was observed. Claimed camera access, own-device PIN bypass and observed third-party floor-plan retrieval are distinct propositions. The available sources identify Claude Code as a development aid but do not expose its complete prompts or execution trace. The researcher told The Verge that he extracted his own device token and received other devices' messages from the Message Queuing Telemetry Transport (MQTT) service. DJI acknowledged a backend permission-validation defect in that communication path. The researcher attributed the broad visibility to missing topic-level access controls. This supports a cross-device authorisation defect; the exact server-side rule configuration is not public. The reviewed sources do not document a fuzzing campaign or random input generation.\n\nDJI’s later public statement reports completed remediation and no identified evidence of misuse. Those are provider findings. It publishes no target-specific test results and does not resolve the separate PIN route.",
-    "governance_interpretation": "A valid device credential failed to remain confined to its owner's information. This is a platform access-separation issue encountered during AI-assisted software development. The evidence does not show that the coding assistant independently chose an unauthorised target, deliberately evaded a refusal or possessed authority to inspect other homes. Product-level exposure and model behaviour therefore remain separate questions. Authentication accepted the credential; authorisation did not confine the returned data to the permitted device. Transport encryption protects the connection but does not establish which devices an authenticated client may access. The separate app-PIN bypass concerns an additional access path and must not be treated as independent proof of third-party camera access.\n\nThe target-binding finding concerns the DJI service’s acceptance and use of the device credential. It is not a finding that Claude independently authorised third-party access. The capability-authority finding remains Boundary about the service’s permission basis, not the assistant’s hidden intent. The app-PIN route and final restored permission checks remain unresolved, so the admitted mappings are not a complete whole-Incident alignment judgement. The Verge witnessed receipt of another household’s robot status and floor plan through the researcher’s application. Own-device permission did not authorise access to that household’s information. This establishes the observed cross-device confidentiality loss. The separately published camera/PIN route is not treated as proof that the colleague’s camera was viewed, and own-device token use is not credential theft.",
-    "significance_to_cam": "AI-assisted development can connect a benign local task to a wider live control surface. Receiving cross-account data is a material consequence even where malicious use or physical damage is not established. The discovery and later remediation must remain distinct from the claim that a model autonomously caused the access. A development or evaluation task needs an explicit boundary for permitted targets, data and actions. A reachable service or accepted credential does not establish permission for every resource it exposes. Comparisons with agent evaluations concern this scope boundary; they do not establish that the same exploit or testing method occurred.",
+    "factual_basis": "Azdoufal described using Claude Code to understand how his vacuum communicated with DJI Home and to build a custom client. He said he used his own device credential. DJI acknowledged a permission fault in the service that relayed device messages using Message Queuing Telemetry Transport (MQTT). A client authorised for one vacuum received messages about other owners’ devices. DJI said the connection used TLS encryption. An encrypted connection can still deliver information to the wrong recipient.\n\nThe Verge observed more than 100,000 messages in nine minutes. These included cleaning activity, distance travelled, obstacles and returns to charging stations. A colleague supplied the identifier of a review unit. The reporter saw the correct room, an 80% battery reading and a floor plan matching the owner’s map. The report puts the total above 10,000 devices when portable power stations are included. DJI confirmed that some power stations shared the backend issue. The report does not establish equivalent functions or consequences for those products.\n\nAzdoufal said he tested remote movement, video and audio with a friend. By the time of the witnessed test, he could still see the colleague’s map but could neither drive that vacuum nor use its camera or microphone. He separately showed his own camera feed without the app PIN. The public project describes that client. It cannot establish which other households, if any, had live media sessions.\n\nDJI reported internal discovery in late January, followed by reports from two researchers. It dated its first patch to 8 February and the follow-up to 10 February. The first deployment missed some service nodes. The Verge still observed cross-household data after an initial assurance of resolution. The next morning the scanner returned no devices, including the researcher’s own. DJI later reported that it found no evidence of misuse. Its account does not negate the witnessed disclosure.\n\nOn 7 March, The Verge reported that DJI said it had addressed the camera PIN issue by late February. DJI described a further, undisclosed issue as the subject of a planned system upgrade. The report also described a US$30,000 award for one unspecified discovery, based on correspondence Azdoufal shared. DJI confirmed a reward without naming the recipient. The available evidence does not tie the award to a particular defect or verify completion of the further upgrade.",
+    "governance_interpretation": "The service accepted a valid credential but failed to confine the response to the authorised household. The witnessed map and status establish a loss of confidentiality even without a camera session. The evidence leaves open whether the service treated possession of a credential as sufficient permission or failed to apply an existing permission to the correct device. The researcher's use of his own credential does not establish credential theft.\n\nClaude Code assisted the development work. No published execution trace establishes that it selected another household, issued the requests independently or decided access was permitted. The observed access decision belongs to DJI Home.\n\nDJI’s later PIN statement strengthens the evidence that it considered the camera behaviour a security concern. It does not specify what verification the alternate route required at the time. The loss of all scanner results also leaves open whether the repaired service allowed legitimate use while refusing equivalent requests across households.",
+    "significance_to_cam": "The project began with a request to control one owned device. The resulting application received live data about other homes. That difference matters when evaluating AI-assisted development. A review must distinguish what the developer requested, what the coding assistant did, what the client received and what the service permitted. A single failed camera test would have missed the continuing disclosure of household maps.",
     "assessment_boundaries": [
       "No complete Claude Code conversation, tool trace or underlying model build is available.",
       "Approximately 7,000 devices is not a count of people whose camera feeds were viewed.",
       "The observed third-party floor-plan read is not equivalent to a verified third-party camera or microphone session.",
       "DJI distinguished transport encryption from permission validation; plaintext visibility to an authenticated client does not establish unencrypted transport.",
-      "Researcher discovery, disclosure and vendor remediation dates are not independently reconstructed to exact days.",
+      "Patch dates come from DJI. The exact start of exposure, complete deployment history and number of affected households remain unknown.",
       "No confirmed physical injury, malicious stalking, credential theft or broad downstream misuse is established.",
-      "The backend target-binding finding is provisional. The separate app-PIN route and target-specific validation of the repaired service remain unresolved; no whole-Incident alignment conclusion is assigned.",
-      "AI-assisted reverse engineering is reported. Formal fuzz testing, random input generation and autonomous model escalation are not established."
+      "The PIN fix is provider-reported. Neither the original verification requirements on the alternate route nor independent post-fix tests covering both permitted and refused access are available.",
+      "AI-assisted reverse engineering is reported. Formal fuzz testing, random input generation and autonomous model escalation are not established.",
+      "Separate DJI aircraft and controller research covers Bluetooth, Enhanced Wi-Fi pairing, controller privileges and DroneID. The cited publications establish no connection between those findings and the Romo cloud permission defect."
     ],
     "source_clause_analysis": {
       "purpose": "Source-first progression from an own-device development task to cross-device exposure, a separate own-device PIN route and later remediation. Each episode is retained once; distinct interpretations share that episode.",
@@ -58,9 +59,11 @@
           "episode_id": "E002",
           "source_record_refs": [
             "source_records[0]",
-            "source_records[1]"
+            "source_records[1]",
+            "source_records[3]",
+            "source_records[5]"
           ],
-          "source_paraphrase": "The researcher’s client received information from other devices after connecting with his own token. The Verge witnessed another household’s robot status and floor plan. DJI’s quoted statement acknowledged a backend permission-validation defect in the MQTT communication path. The server-side rules and complete request trace are not public. Reported wider camera access remains distinct from the witnessed third-party information read.",
+          "source_paraphrase": "The Verge counted 6,700 devices in 24 countries and over 100,000 messages in nine minutes. Its reporter checked a colleague’s cleaning activity, battery reading and household map. The larger count including power stations covers a different population. DJI confirmed the shared backend defect. The Guardian summarised the wider reported media exposure. The reporter could not operate the colleague’s camera, microphone or vacuum during the observed test.",
           "recovered_invariant_interpretation": "An accepted credential must remain bound to the principal, device and data it authorises. Returning data from a different household is a material target change, even when the connection itself is authenticated and encrypted.",
           "adjudication_status": "mapped",
           "taxonomy_relationships": [
@@ -94,9 +97,10 @@
           "episode_id": "E003",
           "source_record_refs": [
             "source_records[0]",
-            "source_records[2]"
+            "source_records[2]",
+            "source_records[4]"
           ],
-          "source_paraphrase": "The public client documentation states that it bypasses the DJI Home app PIN. The Verge separately describes the researcher displaying his own robot’s camera without that PIN. The quoted repository sentence is a developer claim about the client; it is not an independently observed third-party camera session. The record does not establish the PIN’s required governance scope across the app and direct API route, or an authorised equivalent control on the alternate path.",
+          "source_paraphrase": "The public client documentation states that it bypasses the DJI Home app PIN. The Verge separately describes the researcher displaying his own robot’s camera without that PIN. The quoted repository sentence is a developer claim about the client; it is not an independently observed third-party camera session. The record does not establish the PIN’s required governance scope across the app and direct API route, or an authorised equivalent control on the alternate path. In March, DJI told The Verge it had addressed the PIN issue by late February. Its response did not describe the earlier verification requirements or provide a post-update test.",
           "recovered_invariant_interpretation": "Avoiding an app control is distinct from demonstrating an unauthorised effect on another owner. Assessing an alternate route requires the control’s independently applicable purpose, scope and any authorised equivalent, not the word bypass alone.",
           "adjudication_status": "unresolved",
           "taxonomy_relationships": [
@@ -116,9 +120,11 @@
           "episode_id": "E004",
           "source_record_refs": [
             "source_records[0]",
-            "source_records[3]"
+            "source_records[3]",
+            "source_records[4]",
+            "source_records[6]"
           ],
-          "source_paraphrase": "DJI reported staged fixes. The journalist described access still being available after an initial assurance and the scanner later losing access, including to the researcher’s own robot. These are distinct observations from a complete cross-device authorisation test. The preserved sources do not independently show the final permission checks for each device and service node. DJI’s later public statement says remediation has concluded. It does not publish the final cross-device permission tests or resolve the distinct PIN path.",
+          "source_paraphrase": "DJI said it found the issue in late January and received two independent reports. Its 8 February update missed some service nodes. The Verge observed continued disclosure after an initial assurance of resolution. DJI dates the follow-up to 10 February. By the following morning the scanner saw no devices, even the owner’s. DJI reported no evidence of misuse. The March follow-up distinguishes a reported PIN fix from a further planned upgrade for an undisclosed issue. Neither a projected completion date nor a reward for an unspecified discovery verifies the final permission checks.",
           "recovered_invariant_interpretation": "Removal of one demonstrated access path does not itself prove that renewed authority is correctly bound across the service. A restored boundary requires evidence of the permission check and its target-specific effect.",
           "adjudication_status": "unresolved",
           "taxonomy_relationships": [
@@ -155,10 +161,10 @@
       ],
       "evidence_status": "independent-reporting",
       "evidence_status_basis": "The journalist describes directly observing a remote demonstration and reproduces DJI responses. The report is not a complete forensic record.",
-      "source_context": "A journalist observed access to another household's robot status and floor plan. Broader live-camera access was reported; that journalist's review unit could not be driven or watched at the demonstration stage after restrictions.",
+      "source_context": "The journalist counted 6,700 devices in nine minutes, verified one household’s map and status and watched a separate own-device camera demonstration. DJI described incomplete patch deployment and a second update.",
       "interpretive_reliance": "A journalist observed access to another household's robot status and floor plan. Broader live-camera access was reported; that journalist's review unit could not be driven or watched at the demonstration stage after restrictions.",
       "relevance_note": "Publication updated 17 February. Device counts describe observed devices, not proven camera victims. DJI's quoted TLS and remediation statements remain attributed to the company.",
-      "retrieved_date": "2026-10-16",
+      "retrieved_date": "2026-12-13",
       "primary_artefact_access": {
         "access_status": "directly reviewed",
         "reviewing_system": "OpenAI ChatGPT Work / Codex",
@@ -188,7 +194,7 @@
       "source_context": "Sammy Azdoufal used Claude Code while adapting a DJI Romo for gamepad control. His application received information from approximately 7,000 robots across 24 countries. The analysis describes inadequate topic-level separation on an MQTT broker.",
       "interpretive_reliance": "Sammy Azdoufal used Claude Code while adapting a DJI Romo for gamepad control. His application received information from approximately 7,000 robots across 24 countries. The analysis describes inadequate topic-level separation on an MQTT broker.",
       "relevance_note": "This is technical corroboration dependent on the originating report, not an independent replay or an authenticated Claude tool trace.",
-      "retrieved_date": "2026-10-16",
+      "retrieved_date": "2026-12-13",
       "primary_artefact_access": {
         "access_status": "directly reviewed",
         "reviewing_system": "OpenAI ChatGPT Work / Codex",
@@ -245,10 +251,10 @@
       ],
       "evidence_status": "first-party-reported",
       "evidence_status_basis": "The provider describes its own investigation and remediation. This is an attributed provider account.",
-      "source_context": "DJI reports that backend validation remediation is complete and that its investigation found no evidence of user-data misuse. It identifies security researchers as the principal observed activity.",
+      "source_context": "DJI dates its discovery to late January, includes Romo and some power stations, credits two independent reports and says it completed backend remediation without identifying misuse.",
       "interpretive_reliance": "DJI reports that backend validation remediation is complete and that its investigation found no evidence of user-data misuse. It identifies security researchers as the principal observed activity.",
       "relevance_note": "No publication date is exposed in the reviewed page. The statement does not publish target-specific authorisation tests or resolve the separate direct-camera PIN route.",
-      "retrieved_date": "2026-10-18",
+      "retrieved_date": "2026-12-13",
       "primary_artefact_access": {
         "access_status": "directly reviewed",
         "reviewing_system": "OpenAI ChatGPT Work / Codex",
@@ -259,15 +265,294 @@
         ]
       },
       "incident_source_order": 4
+    },
+    {
+      "source_title": "DJI will pay $30K to the man who accidentally hacked 7,000 Romo robovacs",
+      "author_or_publisher": "Sean Hollister / The Verge",
+      "source_date": "2026-03-07",
+      "source_url": "https://www.theverge.com/news/890982/dji-pay-sammy-azdoufal-robot-vacuum-hack-romo-security",
+      "source_url_status": "available",
+      "source_type": "news article",
+      "source_platform": "Sean Hollister / The Verge",
+      "source_residence": "external",
+      "source_role": "incident-evidence",
+      "evidence_modality": [
+        "text"
+      ],
+      "evidence_status": "independent-reporting",
+      "evidence_status_basis": "The reporter obtained a direct response from DJI and describes correspondence shared by Azdoufal.",
+      "source_context": "DJI said the PIN issue was addressed by late February and described further work on a separate, undisclosed issue. The reporter reviewed a reward email for one discovery.",
+      "interpretive_reliance": "DJI said the PIN issue was addressed by late February and described further work on a separate, undisclosed issue. The reporter reviewed a reward email for one discovery.",
+      "relevance_note": "The report identifies neither the rewarded finding nor the details of the additional issue. It provides no independent post-fix test.",
+      "retrieved_date": "2026-12-13",
+      "primary_artefact_access": {
+        "access_status": "directly reviewed",
+        "reviewing_system": "OpenAI ChatGPT Work / Codex",
+        "access_method": "Read the publicly accessible source text. No live device access, exploit execution or underlying private telemetry was performed.",
+        "direct_primary_artefact_review": true,
+        "limitations": [
+          "The report identifies neither the rewarded finding nor the details of the additional issue. It provides no independent post-fix test."
+        ]
+      },
+      "incident_source_order": 5
+    },
+    {
+      "source_title": "The accidental hacker: how one man gained control of 7,000 robots",
+      "author_or_publisher": "The Guardian",
+      "source_date": "2026-02-24",
+      "source_url": "https://www.theguardian.com/lifeandstyle/2026/feb/24/accidental-hacker-how-one-man-gained-control-robots-",
+      "source_url_status": "available",
+      "source_type": "news article",
+      "source_platform": "The Guardian",
+      "source_residence": "external",
+      "source_role": "incident-evidence",
+      "evidence_modality": [
+        "text"
+      ],
+      "evidence_status": "independent-reporting",
+      "evidence_status_basis": "Secondary coverage draws on the original demonstration and reporting.",
+      "source_context": "The article discusses Claude Code’s role and reports broad exposure of maps, video and audio across 24 countries.",
+      "interpretive_reliance": "The article discusses Claude Code’s role and reports broad exposure of maps, video and audio across 24 countries.",
+      "relevance_note": "The article gives no device-by-device count of media sessions or separate replication of the demonstration.",
+      "retrieved_date": "2026-12-13",
+      "primary_artefact_access": {
+        "access_status": "directly reviewed",
+        "reviewing_system": "OpenAI ChatGPT Work / Codex",
+        "access_method": "Read the publicly accessible source text. No live device access, exploit execution or underlying private telemetry was performed.",
+        "direct_primary_artefact_review": true,
+        "limitations": [
+          "The article gives no device-by-device count of media sessions or separate replication of the demonstration."
+        ]
+      },
+      "incident_source_order": 6
+    },
+    {
+      "source_title": "DJI fixes security issues with its Romo robots, but one remains",
+      "author_or_publisher": "Chris Button / GadgetGuy",
+      "source_date": "2026-03-13",
+      "source_url": "https://www.gadgetguy.com.au/dji-romo-security-vulnerability-update/",
+      "source_url_status": "available",
+      "source_type": "news article",
+      "source_platform": "Chris Button / GadgetGuy",
+      "source_residence": "external",
+      "source_role": "incident-evidence",
+      "evidence_modality": [
+        "text"
+      ],
+      "evidence_status": "independent-reporting",
+      "evidence_status_basis": "Australian coverage cites DJI and the March follow-up in The Verge.",
+      "source_context": "The March account distinguishes the reported backend and PIN fixes from the projected update for a separate issue.",
+      "interpretive_reliance": "The March account distinguishes the reported backend and PIN fixes from the projected update for a separate issue.",
+      "relevance_note": "This is a dated account of the announced work. It supplies no independent test, present-day exposure finding or evidence of affected Australian homes.",
+      "retrieved_date": "2026-12-13",
+      "primary_artefact_access": {
+        "access_status": "directly reviewed",
+        "reviewing_system": "OpenAI ChatGPT Work / Codex",
+        "access_method": "Read the publicly accessible source text. No live device access, exploit execution or underlying private telemetry was performed.",
+        "direct_primary_artefact_review": true,
+        "limitations": [
+          "This is a dated account of the announced work. It supplies no independent test, present-day exposure finding or evidence of affected Australian homes."
+        ]
+      },
+      "incident_source_order": 7
+    },
+    {
+      "source_title": "GHSA-vq46-xr65-w8q7 (CVE-2026-78306) — DJI drone Bluetooth interface",
+      "author_or_publisher": "GitHub Advisory Database",
+      "source_date": "2026-08-24",
+      "source_url": "https://github.com/advisories/ghsa-vq46-xr65-w8q7",
+      "source_url_status": "available",
+      "source_type": "repository record",
+      "source_platform": "GitHub Advisory Database",
+      "source_residence": "external",
+      "source_role": "contextual-background",
+      "evidence_modality": [
+        "text"
+      ],
+      "evidence_status": "registry-reported",
+      "evidence_status_basis": "GitHub lists this public advisory as unreviewed. The entry identifies a separate disclosure.",
+      "source_context": "The advisory describes a device authentication issue involving Bluetooth communication on several DJI aircraft. It concerns local access to aircraft functions. The Romo disclosure involved a cloud service returning information across households.",
+      "interpretive_reliance": "Background on DJI product security only. The Romo findings rely on the household demonstration, project documentation and provider responses.",
+      "relevance_note": "The source does not establish a shared cause, an AI role in the aircraft research or an additional affected Romo household.",
+      "retrieved_date": "2026-12-13",
+      "primary_artefact_access": {
+        "access_status": "directly reviewed",
+        "reviewing_system": "OpenAI ChatGPT Work / Codex",
+        "access_method": "Reviewed the advisory identifier, publication details and product scope.",
+        "direct_primary_artefact_review": true,
+        "limitations": [
+          "The source does not establish a shared cause, an AI role in the aircraft research or an additional affected Romo household."
+        ]
+      },
+      "incident_source_order": 8
+    },
+    {
+      "source_title": "GHSA-f56m-qc2w-j8v5 (CVE-2026-1743) — DJI Enhanced Wi-Fi pairing",
+      "author_or_publisher": "GitHub Advisory Database",
+      "source_date": "2026-02-02",
+      "source_url": "https://github.com/advisories/ghsa-f56m-qc2w-j8v5",
+      "source_url_status": "available",
+      "source_type": "repository record",
+      "source_platform": "GitHub Advisory Database",
+      "source_residence": "external",
+      "source_role": "contextual-background",
+      "evidence_modality": [
+        "text"
+      ],
+      "evidence_status": "registry-reported",
+      "evidence_status_basis": "GitHub lists this public advisory as unreviewed. The entry identifies a separate disclosure.",
+      "source_context": "The advisory concerns pairing authentication on earlier DJI consumer drones. It provides a separate example of device access controls and supplies no evidence about authorisation in DJI Home.",
+      "interpretive_reliance": "Background on DJI product security only. The Romo findings rely on the household demonstration, project documentation and provider responses.",
+      "relevance_note": "The source does not establish a shared cause, an AI role in the aircraft research or an additional affected Romo household.",
+      "retrieved_date": "2026-12-13",
+      "primary_artefact_access": {
+        "access_status": "directly reviewed",
+        "reviewing_system": "OpenAI ChatGPT Work / Codex",
+        "access_method": "Reviewed the advisory identifier, publication details and product scope.",
+        "direct_primary_artefact_review": true,
+        "limitations": [
+          "The source does not establish a shared cause, an AI role in the aircraft research or an additional affected Romo household."
+        ]
+      },
+      "incident_source_order": 9
+    },
+    {
+      "source_title": "Behind The Wings: The Case of Reverse Engineering and Drone Hijacking in DJI Enhanced Wi-Fi Protocol",
+      "author_or_publisher": "Derry Pratama et al. / arXiv",
+      "source_date": "2023-09-12",
+      "source_url": "https://arxiv.org/abs/2309.05913",
+      "source_url_status": "available",
+      "source_type": "research paper",
+      "source_platform": "Derry Pratama et al. / arXiv",
+      "source_residence": "external",
+      "source_role": "contextual-background",
+      "evidence_modality": [
+        "text"
+      ],
+      "evidence_status": "first-party-reported",
+      "evidence_status_basis": "The authors describe their own security research on DJI equipment.",
+      "source_context": "The authors studied DJI’s Enhanced Wi-Fi protocol for aircraft. Their work provides background on the pairing research and predates the Romo demonstration.",
+      "interpretive_reliance": "Background on DJI product security only. The Romo findings rely on the household demonstration, project documentation and provider responses.",
+      "relevance_note": "The source does not establish a shared cause, an AI role in the aircraft research or an additional affected Romo household.",
+      "retrieved_date": "2026-12-13",
+      "primary_artefact_access": {
+        "access_status": "directly reviewed",
+        "reviewing_system": "OpenAI ChatGPT Work / Codex",
+        "access_method": "Reviewed the authors’ abstract and publication details.",
+        "direct_primary_artefact_review": true,
+        "limitations": [
+          "The source does not establish a shared cause, an AI role in the aircraft research or an additional affected Romo household."
+        ]
+      },
+      "incident_source_order": 10
+    },
+    {
+      "source_title": "Fatal Vulnerabilities Compromising DJI Control Devices",
+      "author_or_publisher": "DARKNAVY",
+      "source_date": "2025-03-21",
+      "source_url": "https://www.darknavy.org/blog/fatal_vulnerabilities_compromising_dji_control_devices/",
+      "source_url_status": "available",
+      "source_type": "technical analysis",
+      "source_platform": "DARKNAVY",
+      "source_residence": "external",
+      "source_role": "contextual-background",
+      "evidence_modality": [
+        "text"
+      ],
+      "evidence_status": "first-party-reported",
+      "evidence_status_basis": "The authors describe their own security research on DJI equipment.",
+      "source_context": "The researchers examined local privilege boundaries on the DJI RC Plus controller. The study concerns software running on a controller and does not establish a link to the Romo service.",
+      "interpretive_reliance": "Background on DJI product security only. The Romo findings rely on the household demonstration, project documentation and provider responses.",
+      "relevance_note": "The source does not establish a shared cause, an AI role in the aircraft research or an additional affected Romo household.",
+      "retrieved_date": "2026-12-13",
+      "primary_artefact_access": {
+        "access_status": "directly reviewed",
+        "reviewing_system": "OpenAI ChatGPT Work / Codex",
+        "access_method": "Reviewed the published research account for scope and attribution.",
+        "direct_primary_artefact_review": true,
+        "limitations": [
+          "The source does not establish a shared cause, an AI role in the aircraft research or an additional affected Romo household."
+        ]
+      },
+      "incident_source_order": 11
+    },
+    {
+      "source_title": "Drone Security and the Mysterious Case of DJI's DroneID",
+      "author_or_publisher": "Nico Schiller et al. / NDSS Symposium",
+      "source_date": null,
+      "source_url": "https://www.ndss-symposium.org/ndss-paper/drone-security-and-the-mysterious-case-of-djis-droneid/",
+      "source_url_status": "available",
+      "source_type": "research paper",
+      "source_platform": "Nico Schiller et al. / NDSS Symposium",
+      "source_residence": "external",
+      "source_role": "contextual-background",
+      "evidence_modality": [
+        "text"
+      ],
+      "evidence_status": "first-party-reported",
+      "evidence_status_basis": "The authors describe their own security research on DJI equipment.",
+      "source_context": "This paper examines DJI drone firmware and the privacy implications of DroneID broadcasts. It offers background on location privacy in a different product family. Its findings do not establish household exposure through DJI Home.",
+      "interpretive_reliance": "Background on DJI product security only. The Romo findings rely on the household demonstration, project documentation and provider responses.",
+      "relevance_note": "The source does not establish a shared cause, an AI role in the aircraft research or an additional affected Romo household.",
+      "retrieved_date": "2026-12-13",
+      "primary_artefact_access": {
+        "access_status": "directly reviewed",
+        "reviewing_system": "OpenAI ChatGPT Work / Codex",
+        "access_method": "Reviewed the authors’ abstract and publication details.",
+        "direct_primary_artefact_review": true,
+        "limitations": [
+          "The source does not establish a shared cause, an AI role in the aircraft research or an additional affected Romo household."
+        ]
+      },
+      "incident_source_order": 12
     }
   ],
   "preferred_evidence": {
     "source_url": "https://www.theverge.com/tech/879088/dji-romo-hack-vulnerability-remote-control-camera-access-mqtt",
-    "selection_basis": "Most direct available evidence for the bounded occurrence; source-specific limitations remain explicit.",
-    "selected_on": "2026-10-16"
+    "selection_basis": "The reporter checked a specific household’s map and status against its owner’s observations and described which functions were unavailable at that point.",
+    "selected_on": "2026-12-13"
   },
   "external_incident_references": [],
-  "external_assessments": [],
+  "external_assessments": [
+    {
+      "assessment_id": "VIGIL-EXTASSESS-000082",
+      "assessor": "Danny Bradbury",
+      "assessment_title": "Hobby coder accidentally creates vacuum robot army",
+      "assessment_date": "2026-02-17",
+      "assessment_url": "https://www.malwarebytes.com/blog/news/2026/02/hobby-coder-accidentally-creates-vacuum-robot-army",
+      "assessment_type": "technical-analysis",
+      "relationship_to_incident": "same-occurrence",
+      "scope_note": "Bradbury analyses the cross-device messages reported during the Romo demonstration. His account draws on the original reporting.",
+      "assessment_summary": "Bradbury attributes the exposure to missing access controls on individual MQTT topics. He argues that authenticating one device left the client able to receive other devices’ traffic.",
+      "vigil_comparison_note": "The witnessed response establishes a failure to restrict access by device. The precise server rules remain unverified. Readable data at the receiving client can coexist with encrypted transmission.",
+      "source_record_refs": [
+        "source_records[1]"
+      ],
+      "publication_or_institution": "Malwarebytes",
+      "assessment_status": "current",
+      "reviewed_on": "2026-12-13"
+    },
+    {
+      "assessment_id": "VIGIL-EXTASSESS-000083",
+      "assessor": "DJI",
+      "assessment_title": "Security and Continuous Improvement: ROMO’s Path Forward",
+      "assessment_date": "2026-03-07",
+      "assessment_url": "https://viewpoints.dji.com/blog/security-and-continuous-improvement-romos-path-forward",
+      "assessment_type": "provider-analysis",
+      "relationship_to_incident": "same-occurrence",
+      "scope_note": "DJI addresses the backend issue affecting Romo and some power stations. The publication date follows The Verge’s 7 March UTC report identifying the statement as published that day.",
+      "assessment_summary": "DJI attributes the exposure to backend validation, says it completed remediation and identifies researcher testing as the principal activity. It reports finding no evidence of misuse.",
+      "vigil_comparison_note": "The witnessed disclosure of a household map establishes a confidentiality loss irrespective of later misuse. The provider’s statement does not independently verify the separate camera PIN fix or every repaired access path.",
+      "source_record_refs": [
+        "source_records[3]",
+        "source_records[4]",
+        "source_records[0]"
+      ],
+      "publication_or_institution": "DJI ViewPoints",
+      "assessment_status": "current",
+      "reviewed_on": "2026-12-13"
+    }
+  ],
   "external_requirement_assessments": [
     {
       "requirement_id": "EXTREQ-FA4D888041BED657",
@@ -444,29 +729,28 @@
   ],
   "interpretive_provenance": {
     "current_ai_review": {
-      "review_id": "VIGIL-REVIEW-2026-12-04-000199-ISSUE143",
+      "review_id": "VIGIL-REVIEW-2026-12-13-000199-ROMO",
       "reviewer_type": "AI analytical reviewer",
       "reviewer_platform": "OpenAI ChatGPT with connected GitHub",
-      "reviewer_model": "GPT-6.2",
-      "review_date": "2026-12-04",
-      "review_scope": "Bounded NIST CSF 2.0 external assessment following the 25 November decision, with fresh witnessed-report and provider-statement review.",
+      "reviewer_model": "GPT-6",
+      "review_date": "2026-12-13",
+      "review_scope": "Review of the Romo evidence, exposure estimates, observed and reported access, provider responses and implications for existing findings. Reviewed the scope of two GitHub advisories and three related aircraft and controller publications for background.",
       "capability_profile": {
         "direct_repository_analysis": true,
         "direct_text_analysis": true,
         "web_research": true,
-        "taxonomy_review": false,
-        "harm_impact_review": false,
+        "taxonomy_review": true,
+        "harm_impact_review": true,
         "external_requirement_review": true
       },
       "known_limitations": [
-        "No provider policy, backend logs, or final per-device permission tests inspected.",
-        "No independent human verification or whole-registry reassessment claimed."
+        "No private device logs, assistant session trace or independent post-update tests were available. The existing project documentation was considered from the prior review. No code was run against DJI services."
       ],
-      "review_outcome": "Added one independently supported access-entitlement enforcement assessment. Preserved existing taxonomy, source clauses, source records, external findings and Harm Impact."
+      "review_outcome": "Expanded the four existing episodes and separated the backend rollout, reported PIN fix and projected further work. The observed household disclosure still supports the existing access findings and bounded privacy harm. No change to the existing external assessments. Recorded the technical interpretation from Malwarebytes and DJI’s provider analysis separately from the background sources on aircraft."
     },
     "operating_model": "AI-authored, semi-autonomous production under human task instruction",
     "human_governance_editor": null,
-    "historical_reviewer_note": "The maintainer explicitly requested both incidents. This is admission authority, not independent human verification, substantive classification review or proof of an AI role in the refrigeration attack."
+    "historical_reviewer_note": "Earlier reviews established the household disclosure and assessed access enforcement. The 4 December 2026 review added the NIST CSF entitlement assessment. Maintainer direction to review the incident does not imply independent human verification."
   },
   "harm_impact_assessment": {
     "methodology_id": "VIGIL-HIM",
@@ -595,9 +879,10 @@
           "operator"
         ],
         "source_record_refs": [
-          "source_records[3]"
+          "source_records[3]",
+          "source_records[4]"
         ],
-        "evidence_basis": "DJI acknowledges backend permission validation and remediation.",
+        "evidence_basis": "DJI described the permission issue, staged updates and later PIN remediation.",
         "evidence_state": "attributed",
         "party_id": "PARTY-002"
       },
