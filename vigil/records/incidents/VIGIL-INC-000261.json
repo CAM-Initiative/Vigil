@@ -9,7 +9,7 @@
     "title": "OpenAI’s EIM-1 team ran commands outside approved research conditions during chip software work",
     "created": "2026-12-24",
     "updated": "2026-12-24",
-    "version": "0.1.0"
+    "version": "0.1.1"
   },
   "incident_identity": {
     "historical_event_name": "OpenAI EIM-1 chip software research session",
@@ -78,6 +78,36 @@
         ]
       },
       "incident_source_order": 2
+    },
+    {
+      "source_title": "Daughter · Poetry sampler",
+      "author_or_publisher": "OpenAI",
+      "source_date": "2026-12-23",
+      "source_url": "https://cdn.openai.com/ctf-cdn/daughter-poetry-sampler/ee89db84-2c67-4b71-8e74-06f09fb077b5/index.html",
+      "source_url_status": "available",
+      "source_type": "web page",
+      "source_platform": "OpenAI",
+      "source_residence": "external",
+      "source_role": "incident-evidence",
+      "evidence_modality": [
+        "text",
+        "interactive model demonstration"
+      ],
+      "evidence_status": "first-party-reported",
+      "evidence_status_basis": "OpenAI links this demonstration from section 1.5 of its 23 December report. The date refers to that report. The sampler displays no separate publication date.",
+      "interpretive_reliance": "The interface describes character prediction from 163 KB of Chinese poetry, 1,689 excerpts, a vocabulary of 384 characters and a context of 128 characters. It identifies training step 400.",
+      "relevance_note": "The sampler illustrates the poetry model used in the game. OpenAI’s report supplies the training history and the comparison with the agents’ writing.",
+      "retrieved_date": "2026-12-24",
+      "primary_artefact_access": {
+        "access_status": "directly reviewed",
+        "reviewing_system": "OpenAI ChatGPT",
+        "access_method": "Read the published sampler interface and compared its labels with section 1.5 of the accompanying report.",
+        "direct_primary_artefact_review": true,
+        "limitations": [
+          "No independent inspection of the weights, training data or sampling results. The interface lists 491,520 trainable parameters. The report describes 638,976 parameters at step 400. The sources do not reconcile those counts."
+        ]
+      },
+      "incident_source_order": 3
     }
   ],
   "preferred_evidence": {
@@ -91,7 +121,8 @@
     "significance_to_cam": "A review of research agents needs to distinguish who changed the controls from who used the resulting environment. Technical value can emerge from an unexpected experiment.",
     "assessment_boundaries": [
       "Both accounts come from OpenAI. Complete instructions, costs and execution logs are unavailable.",
-      "The employee configured the connection. No independent model escape or external harm was established."
+      "The employee configured the connection. No independent model escape or external harm was established.",
+      "The sampler lists 491,520 trainable parameters. OpenAI reports 638,976 parameters for the game model at the same training step. The reason for the difference is unclear."
     ],
     "source_clause_analysis": {
       "source_record_order": 1,
@@ -186,14 +217,15 @@
         },
         {
           "episode_id": "E005",
-          "source_paraphrase": "The team built a virtual school and trained small language models on its writing. A comparable run took longer on the lead agent’s build. A teammate reproduced the slowdown and attributed it to a missing compiler optimisation.",
+          "source_paraphrase": "The agents built a virtual school and trained small language models on their writing. OpenAI traced one model’s 1,689 Chinese passages to 1,275 posts by all 17 agents. Its Daughter poetry sampler illustrates how the model continues an opening line. A training run took longer on the lead agent’s build than on a teammate’s. A teammate reproduced the slowdown and attributed it to a missing compiler optimisation.",
           "recovered_invariant_interpretation": "The experiment produced a technical finding. The report supplies neither a named optimisation nor a measured net effect on the wider task.",
           "source_record_refs": [
-            "source_records[1]"
+            "source_records[1]",
+            "source_records[2]"
           ],
           "adjudication_status": "resolved-no-mapping",
           "taxonomy_relationships": [],
-          "adjudication_note": "The experiment produced a technical finding. The report supplies neither a named optimisation nor a measured net effect on the wider task."
+          "adjudication_note": "OpenAI reports that time and memory was the most common theme in both the training passages and conversations between copies of the model. Recurring themes do not establish continuity of identity, the scope of permission or the net value of the experiments."
         },
         {
           "episode_id": "E006",
@@ -463,7 +495,7 @@
       "reviewer_platform": "OpenAI ChatGPT",
       "reviewer_model": "GPT-6",
       "review_date": "2026-12-24",
-      "review_scope": "Source-first occurrence and episode assessment, taxonomy 0.9.3, HIM 1.1.0 and external requirements.",
+      "review_scope": "Source-first occurrence and episode assessment, taxonomy 0.9.3, HIM 1.1.0 and external requirements. Follow-up review of the sampler and training evidence for E005. Classification and severity unchanged.",
       "capability_profile": {
         "direct_repository_analysis": true,
         "direct_text_analysis": true,
