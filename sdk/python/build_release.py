@@ -16,6 +16,38 @@ def git(*args):
     return subprocess.check_output(["git", "-C", str(ROOT), *args], text=True, encoding="utf-8")
 
 
+def projection_standard(index, families):
+    """Verify published inventory or a validated taxonomy PR preview."""
+    standard = index["standard"]
+    candidate = index.get("working_release")
+    if candidate is None:
+        inventory = next(r for r in reversed(index["release_history"])
+                         if r["version"] == standard["version"])
+        count = inventory["class_count"]
+        family_ids = inventory["family_ids"]
+    else:
+        if (os.environ.get("GITHUB_EVENT_NAME") != "pull_request"
+                or os.environ.get("GITHUB_HEAD_REF") != "agent/taxonomy-development"):
+            raise ValueError("Unpublished taxonomy is restricted to taxonomy PR checks")
+        # The working edition has no release-history entry. Validate its
+        # canonical sources and compare the projection with its own index.
+        git("diff", "--exit-code", "HEAD", "--", "vigil/taxonomy")
+        subprocess.run([sys.executable, str(ROOT / "vigil/taxonomy/validate_taxonomy.py")],
+                       cwd=ROOT, check=True)
+        expected = {row["family_id"]: row["class_count"] for row in index["families"]}
+        for item in families:
+            if len(item["classes"]) != expected[item["family"]["family_id"]]:
+                raise ValueError("Taxonomy preview family count mismatch")
+        family_ids = list(expected)
+        count = sum(expected.values())
+        standard = dict(standard, version=candidate["version"] + "-unpublished",
+                        publication_date=None, status="unpublished")
+    if (sum(len(f["classes"]) for f in families) != count
+            or sorted(f["family"]["family_id"] for f in families) != sorted(family_ids)):
+        raise ValueError("Taxonomy projection does not match release inventory")
+    return standard
+
+
 def main():
     commit = git("rev-parse", "HEAD").strip()
     # A reviewed portable projection must be reconciled with any changed governing source.
@@ -46,9 +78,7 @@ def main():
     ids = [c["class_id"] for f in families for c in f["classes"]]
     if len(ids) != len(set(ids)):
         raise ValueError("Duplicate class")
-    history = next(r for r in reversed(index["release_history"]) if r["version"] == standard["version"])
-    if len(ids) != history["class_count"] or sorted(f["family"]["family_id"] for f in families) != sorted(history["family_ids"]):
-        raise ValueError("Taxonomy projection does not match release inventory")
+    standard = projection_standard(index, families)
     output = Path(sys.argv[1] if len(sys.argv) > 1 else HERE / "dist").resolve()
     output.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
@@ -65,6 +95,13 @@ def main():
                                      project.read_text(encoding="utf-8"))
             if count != 1:
                 raise ValueError("Expected one SDK base version")
+            project.write_text(content, encoding="utf-8")
+        if index.get("working_release") is not None:
+            project = stage / "pyproject.toml"
+            content, count = re.subn(r'(?m)^version = "(\d+\.\d+\.\d+(?:a\d+)?)"$',
+                                     r'version = "\1+unpublished"', project.read_text(encoding="utf-8"))
+            if count != 1:
+                raise ValueError("Cannot label unpublished SDK preview")
             project.write_text(content, encoding="utf-8")
         data = stage / "src/vigil/data"
         data.mkdir(parents=True, exist_ok=True)
