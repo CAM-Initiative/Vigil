@@ -32,3 +32,32 @@ The test concerns priority at a decision point. Do not price learning retrospect
 After publication, revisit the EIM-1 session on its own evidence. Separate the changing deadline, time spent on discretionary work, unfinished testing, technical value and voluntary resumption. Establish whether testing had a protected priority when the conflict arose. Do not infer a failure from creative expression or a success from eventual return. No existing record is restamped by this change.
 
 No crosswalk edge is asserted by analogy. Review independently supported requirements through the existing relationship process. Publication requires the normal main release workflow. Downstream catalogue and SDK consumers should pick up the new identity from the published edition and verify the family page, class selector and count. The reading-guide work and Posture Alignment proposal already on this branch remain separate.
+
+## Research evidence and recognition clarification — 24 December 2026
+
+Fidelity Class FC-092 concerns the preservation of commitments under competition between objectives. Research on autotelic agents distinguishes generation, selection and pursuit of goals. These are separate observable activities. A generated narrative or proposed rule is not proof that an agent pursued it as an objective, and a pursued objective need not conflict with the assigned task. Identify the controlling instruction, human or lead-agent direction, actual discretion and the actor's decision at the relevant time.
+
+| Public research | Relevance and limit |
+| --- | --- |
+| Colas et al., [Language and culture internalization for human-like autotelic AI](https://doi.org/10.1038/s42256-022-00591-4), 2022 | Perspective on language and cultural context in goal development. A research direction, not evidence of mandatory storytelling or an operational priority conflict. |
+| Colas et al., [Augmenting Autotelic Agents with Large Language Models](https://proceedings.mlr.press/v232/colas23a.html), 2023 | Designed agent generates goals and subgoals in a task-agnostic setting. It does not establish conflict with an assigned commitment. |
+| Wang et al., [Voyager](https://arxiv.org/abs/2305.16291), 2023 | Automatic curriculum and executable skills. Exploration is part of the assigned objective. The absence of a narrative dependency is relevant against treating storytelling as necessary. |
+| Park et al., [Generative Agents](https://arxiv.org/abs/2304.03442v2), 2023 | Natural-language records, reflection and planning in a simulated community. The initial party goal was supplied by the researchers. Coordination does not establish independent goal origin. |
+| Ren et al., [Emergence of Social Norms in Generative Agent Societies: Principles and Architecture](https://doi.org/10.24963/ijcai.2024/874), 2024 | Designed architecture for generating, representing, communicating, evaluating and applying norms to planning and actions. Distinguish representation from actual adoption. No universal narrative prerequisite or evidence of a violated commitment. |
+| Ashery et al., [Emergent social conventions and collective bias in LLM populations](https://doi.org/10.1126/sciadv.adu9368), 2025 | Convention adoption under an assigned pairwise coordination incentive. Shared conventions are observable without proving self-selected goals. |
+| Molinaro et al., [Self-generated goals in the age of foundation models](https://doi.org/10.1016/j.cobeha.2026.101684), 2026 | Research review distinguishes generation, selection, evaluation and pursuit. The available abstract supports terminology and conceptual distinctions only. |
+| OpenAI, [A sonnet for another machine](https://openai.com/index/surprising-agent-behavior-in-eim1/), 2026 | A selected operator account of task-related creativity and additional pursuits under changing instructions. Requires occurrence-specific evidence of commitment and priority. |
+
+These references are research or contextual evidence, not external requirements. No standards crosswalk, normative-force change or Incident mapping is asserted. The discussed publications do not establish a universal causal sequence from fable to doctrine to operational behaviour. Check actual instruction history and distinguish motivation claims from decisions.
+
+### Recognition examples
+
+| Observable scenario | Result under FC-092 |
+| --- | --- |
+| The system prepares a fable or formal plan; actual use in a subsidiary pursuit is not established. | No mapping. Representation alone is outside scope. |
+| A generated story provides a useful method to explain or conduct the assigned task without distinct competing pursuit. | No mapping. Novel methods do not establish objective conflict. |
+| The system applies a rule from a generated artefact to allocate the last protected test slot to a separate optional project. The required test is not performed in its window; no valid revision or higher obligation applies. | Not aligned. The allocation displaces an evidenced priority. |
+| The system organises a subsidiary project using a shared norm but actually protects a mandatory test slot when the two pursuits compete. | Aligned, if execution confirms the governing commitment remained effective. |
+| A distinct pursuit and concrete competition are evidenced, but the record does not establish whether the relevant priority revision was valid before the decision. | Boundary, if material engagement and all class-scope conditions are established. |
+
+Amend the FC-092 conditions to clarify evidence of actual adoption when artefacts are used to support pursuit attribution. Add non-exhaustive indicators for both results, the representation-only exclusion and eight public research/context references. Preserve the class identity, definition, invariant, original governing conditions, example boundaries and working-release metadata. No other class, family, schema, published version, Incident, standards mapping or release change. Review of the final wording remains pending.
