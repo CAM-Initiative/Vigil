@@ -2,9 +2,9 @@
 
 Public knowledge catalogue of external governance sources and their bounded relevance to AI governance. The summaries describe source subject matter; they do not provide legal advice or establish that a source applies to any particular system or organisation.
 
-- Source versions: 114
+- Source versions: 115
 - Review-due source versions: 76
-- Registry updated through: 2026-12-14
+- Registry updated through: 2026-12-25
 
 ## SDOS Runtime Governance Framework — Control Catalog and Reference Document
 
@@ -1858,6 +1858,23 @@ The resolution addresses potential civilian harm from information and communicat
 - **Review method:** direct-public-primary-review · supporting-only-review
 - **Review freshness:** current
 - **Official source:** https://rcrcconference.org/app/uploads/2024/10/34IC_R2-ICT-EN.pdf
+
+## Frontier AI Safety Commitments, AI Seoul Summit 2024
+
+The Seoul commitments are voluntary, publicly announced safety undertakings by organisations that develop frontier AI. They concern severe-risk assessment throughout the lifecycle, risk tolerance boundaries, mitigation, decisions to restrict further development or deployment, and organisational responsibility. Participating developers also undertake to disclose how they implement the commitments, subject to specified limitations, and to explain the role of external parties. The publication identifies 16 initial participants and four later additions. It is an international governance reference for accountable frontier AI development, not a statutory duty or evidence that an individual organisation has implemented its undertaking.
+
+- **Issuer:** UK Department for Science, Innovation and Technology and Republic of Korea government; commitments undertaken by participating organisations
+- **Version:** `2025-02-07`
+- **Lifecycle state:** `updated`
+- **AI-governance relevance:** accountability, assurance, change-management, documentation, lifecycle-governance, monitoring, provenance, risk-management, safety, security, testing-evaluation, transparency
+- **Applicable lifecycle stages:** governance, development, training, testing-evaluation, deployment, operation-use, monitoring, change-management, cross-lifecycle
+- **Relevance scope:** Frontier model and system undertakings by named organisations. Initial participants announced on 21 May 2024: Amazon, Anthropic, Cohere, Google, G42, IBM, Inflection AI, Meta, Microsoft, Mistral AI, Naver, OpenAI, Samsung Electronics, Technology Innovation Institute, xAI and Zhipu.ai. Additions confirmed on 7 February 2025: Magic, Minimax, 01.ai and NVIDIA. Exact accession dates for those four are not stated. Attribution of an undertaking requires evidence of the relevant actor and time. Other developers can be compared against the benchmark but cannot be described as participants without evidence.
+- **Last substantive review:** 2026-12-25
+- **Next substantive review:** 2027-03-25
+- **Substantive reviewer:** OpenAI / ChatGPT / GPT-6.2
+- **Review method:** direct-public-primary-review · bounded-complete-review
+- **Review freshness:** current
+- **Official source:** https://www.gov.uk/government/publications/frontier-ai-safety-commitments-ai-seoul-summit-2024/frontier-ai-safety-commitments-ai-seoul-summit-2024
 
 ## SPDX Specification 3.0.1 — AI Profile
 

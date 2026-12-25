@@ -1,9 +1,9 @@
 # External Requirement Metadata Review Report
 
-- Records assessed: 1225
-- Canonical records: 1225
+- Records assessed: 1253
+- Canonical records: 1253
 - Staged records: 0
-- Metadata-complete: 1154
+- Metadata-complete: 1182
 - Records requiring review: 71
 - Unresolved field decisions: 568
 - Records flagged for re-extraction: 0
@@ -14,14 +14,14 @@
 
 | Field | Populated, reviewed | Populated, unreviewed | Empty, unreviewed | Not specified by source | Not applicable |
 |---|---:|---:|---:|---:|---:|
-| `applicable_actor` | 1154 | 71 | 0 | 0 | 0 |
-| `governed_object` | 1154 | 71 | 0 | 0 | 0 |
-| `timing_or_frequency` | 326 | 4 | 67 | 828 | 0 |
-| `required_artefacts` | 491 | 23 | 48 | 663 | 0 |
-| `evidence_expectation` | 452 | 23 | 48 | 702 | 0 |
-| `verification_method` | 348 | 1 | 70 | 806 | 0 |
-| `applicability_conditions` | 1043 | 16 | 55 | 111 | 0 |
-| `exceptions_or_qualifications` | 794 | 16 | 55 | 360 | 0 |
+| `applicable_actor` | 1182 | 71 | 0 | 0 | 0 |
+| `governed_object` | 1182 | 71 | 0 | 0 | 0 |
+| `timing_or_frequency` | 331 | 4 | 67 | 851 | 0 |
+| `required_artefacts` | 501 | 23 | 48 | 681 | 0 |
+| `evidence_expectation` | 453 | 23 | 48 | 729 | 0 |
+| `verification_method` | 353 | 1 | 70 | 829 | 0 |
+| `applicability_conditions` | 1071 | 16 | 55 | 111 | 0 |
+| `exceptions_or_qualifications` | 822 | 16 | 55 | 360 | 0 |
 
 ## Source-level review backlog
 
@@ -54,6 +54,7 @@
 | `EXT-96F325C2A871|3` | `fully-metadata-reviewed` | 5 | 5 | 0 | 0 | 0 |
 | `EXT-9F0E4D3126B0|5.2.0` | `fully-metadata-reviewed` | 30 | 30 | 0 | 0 | 0 |
 | `EXT-A35C209A334B|2024-05-03` | `fully-metadata-reviewed` | 37 | 37 | 0 | 0 | 0 |
+| `EXT-ACAF6758F013|2025-02-07` | `fully-metadata-reviewed` | 28 | 28 | 0 | 0 | 0 |
 | `EXT-C4E5D1E95363|C2026C00213` | `fully-metadata-reviewed` | 4 | 4 | 0 | 0 | 0 |
 | `EXT-DE4FDB52698E|2024` | `fully-metadata-reviewed` | 224 | 224 | 0 | 0 | 0 |
 
