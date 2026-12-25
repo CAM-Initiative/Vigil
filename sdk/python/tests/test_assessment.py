@@ -75,6 +75,36 @@ class CompanyAssessmentTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             assess(self.inc, self.t)
 
+    def test_references_survive_export(self):
+        self.inc["evidence"][0].update(author="Example author", publisher="Example publisher", title="Source report", published="2026-12-10", version="1.0", url="https://example.org/report", accessed="2026-12-11")
+        self.inc["evidence"].append(dict(id="S2", description="Internal ticket", locator="Case 14"))
+        result = assess(self.inc, self.t)
+        self.assertEqual(result["references"], self.inc["evidence"])
+        refs = render_markdown(result).split("## References")[-1]
+        self.assertIn("https://example.org/report", refs)
+        self.assertIn("Case 14", refs)
+        try:
+            from docx import Document
+        except ImportError:
+            return
+        from vigil.word import render_word
+        from io import BytesIO
+        output = BytesIO()
+        render_word(result, output)
+        doc = Document(output)
+        text = "\n".join(p.text for p in doc.paragraphs)
+        self.assertIn("References\n[S1]", text)
+        self.assertIn("Accessed 2026-12-11", text)
+        self.assertIn("Example author", text)
+        self.assertIn("Example publisher", text)
+        self.assertIn("Source report", text)
+        self.assertIn("2026-12-10", text)
+        self.assertIn("Methodology", text)
+        self.assertEqual(text.count("\nReferences\n"), 1)
+        self.assertIn("[S2] Internal ticket · Case 14", text)
+        self.assertIn("https://example.org/report",
+                      [r.target_ref for r in doc.part.rels.values() if r.is_external])
+
 
 class InstalledTaxonomyTests(unittest.TestCase):
     def test_wheel_contains_all_classes(self):
