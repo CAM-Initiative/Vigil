@@ -2,9 +2,9 @@
 
 Canonical analytical catalogue derived from registered external governance sources. Inclusion does not establish CAM applicability, adoption, coverage, compliance, conformance or alignment.
 
-- Registered source versions: 114
-- Primary AI-governance source versions: 63
-- Requirement records: 1225
+- Registered source versions: 115
+- Primary AI-governance source versions: 64
+- Requirement records: 1253
 
 ## SDOS Runtime Governance Framework — Control Catalog and Reference Document — 1.10
 
@@ -2562,6 +2562,47 @@ No requirement records are asserted. Native risk/technique identifiers retained 
 - Next action: Obtain Gate 1 approval of supporting-source extraction and accurate normative-force categories before canonical EXTREQ allocation. Then review exact clauses, metadata, relationship mechanisms and INC-090 relevance.
 
 No requirement records are asserted. Source registration only. Existing contract forbids requirement extraction from supporting sources. No EXTREQ extraction, completeness or metadata-fidelity assurance claimed.
+
+## Frontier AI Safety Commitments, AI Seoul Summit 2024 — 2025-02-07
+
+- Source: `EXT-ACAF6758F013` / `SEOUL-FRONTIER-AI-SAFETY-COMMITMENTS`
+- Role: `primary-ai-governance`
+- Access: `direct-public-primary`
+- Extraction: `complete`
+- Requirements: 28
+- Review priority: `critical-governance-source`
+- Next action: Existing-taxonomy crosswalk reviewed for all 28 requirements. Use the admitted resolver relationships only; establish occurrence relevance and participation timing independently. Investigate the recorded upstream threshold-governance research lead separately; no taxonomy change or retrospective assessment is implied.
+
+| Requirement | Clause/control | Summary | Posture / type | External authority | Relationship | Review / access |
+| --- | --- | --- | --- | --- | --- | --- |
+| `EXTREQ-04BB12E06A725724` | IV | Specify the response when risk reaches or exceeds a threshold, and permit further development or deployment only after assessing that residual risk stays below it. | `mandatory-normative` / `positive-duty` | `government-voluntary-framework` | `alignment` | `reviewed-analytical-summary` / `direct-public-primary` |
+| `EXTREQ-12D966341042CF9A` | VII | Disclose how I–VI are implemented publicly, except to the extent disclosure would increase risk or reveal sensitive commercial information disproportionately to social benefit. | `mandatory-normative` / `positive-duty` | `government-voluntary-framework` | `alignment` | `reviewed-analytical-summary` / `direct-public-primary` |
+| `EXTREQ-1AFA278250CC8DBF` | V | Continue investing in the ability to carry out I–IV, including risk identification and assessment, threshold definition and mitigation effectiveness. | `mandatory-normative` / `positive-duty` | `government-voluntary-framework` | `alignment` | `reviewed-analytical-summary` / `direct-public-primary` |
+| `EXTREQ-24627ADD6DCBBDB5` | Accompanying best practices | Publicly describe what frontier models or systems can do, their limits and the uses for which they are or are not suitable. | `mandatory-normative` / `positive-duty` | `government-voluntary-framework` | `alignment` | `reviewed-analytical-summary` / `direct-public-primary` |
+| `EXTREQ-2C38D6AD33073EE5` | I | In risk assessments, consider capability, development and deployment context, and whether existing mitigations reduce foreseeable proper-use and misuse risks. | `recommended-practice` / `guidance` | `government-voluntary-framework` | `alignment` | `reviewed-analytical-summary` / `direct-public-primary` |
+| `EXTREQ-3305323CA41AF4FB` | Introduction, paragraph 1 | Publish a framework addressing severe risks to demonstrate how the undertakings are implemented. | `mandatory-normative` / `positive-duty` | `government-voluntary-framework` | `alignment` | `reviewed-analytical-summary` / `direct-public-primary` |
+| `EXTREQ-395D5A33F12304B1` | II | Specify severe-risk boundaries beyond which risk is unacceptable unless sufficiently reduced. | `mandatory-normative` / `positive-duty` | `government-voluntary-framework` | `alignment` | `reviewed-analytical-summary` / `direct-public-primary` |
+| `EXTREQ-3F1D75B1323C916F` | II | Accompany thresholds with the reasoning for their selection and concrete examples of intolerable-risk scenarios. | `recommended-practice` / `guidance` | `government-voluntary-framework` | `alignment` | `reviewed-analytical-summary` / `direct-public-primary` |
+| `EXTREQ-44D3FD98621D6AFC` | V | Maintain processes for checking and monitoring mitigation adequacy and identifying further measures where needed to keep risk below defined levels. | `recommended-practice` / `guidance` | `government-voluntary-framework` | `alignment` | `reviewed-analytical-summary` / `direct-public-primary` |
+| `EXTREQ-54109112680D336F` | Accompanying best practices | Invest in cyber and internal-threat safeguards for proprietary and unreleased model weights. | `mandatory-normative` / `positive-duty` | `government-voluntary-framework` | `alignment` | `reviewed-analytical-summary` / `direct-public-primary` |
+| `EXTREQ-6914D574C434624B` | Accompanying best practices | Develop and release mechanisms that help users recognise AI-generated audio or visual material. | `mandatory-normative` / `positive-duty` | `government-voluntary-framework` | `alignment` | `reviewed-analytical-summary` / `direct-public-primary` |
+| `EXTREQ-69C0DD240D169B1A` | VII | Share more detailed implementation information that cannot safely or appropriately be public with trusted parties, including the headquarters-country government or designated body when appropriate. | `recommended-practice` / `guidance` | `government-voluntary-framework` | `alignment` | `reviewed-analytical-summary` / `direct-public-primary` |
+| `EXTREQ-72FC21A696C54291` | II | Align thresholds with applicable international agreements to which the headquarters-country government is a party. | `recommended-practice` / `guidance` | `government-voluntary-framework` | `alignment` | `reviewed-analytical-summary` / `direct-public-primary` |
+| `EXTREQ-74E282C031C1EB8C` | Accompanying best practices | Encourage outside parties to identify and report problems and vulnerabilities through incentives. | `mandatory-normative` / `positive-duty` | `government-voluntary-framework` | `alignment` | `reviewed-analytical-summary` / `direct-public-primary` |
+| `EXTREQ-80323B6408D3C7E7` | II | Determine whether risk thresholds have been crossed and monitor proximity to crossing them. | `mandatory-normative` / `positive-duty` | `government-voluntary-framework` | `alignment` | `reviewed-analytical-summary` / `direct-public-primary` |
+| `EXTREQ-82499FFDF8F29E7E` | Accompanying best practices | Give priority to research about social risks from frontier AI. | `mandatory-normative` / `positive-duty` | `government-voluntary-framework` | `alignment` | `reviewed-analytical-summary` / `direct-public-primary` |
+| `EXTREQ-9052B89C5E6654D8` | VI | Implement I–V with internal governance and accountability arrangements, continuous review, assigned responsibilities and adequate resources. | `mandatory-normative` / `positive-duty` | `government-voluntary-framework` | `alignment` | `reviewed-analytical-summary` / `direct-public-primary` |
+| `EXTREQ-910730BF81A6AA15` | V | Contribute to and consider developing best practice, international standards and scientific work on identifying, assessing and mitigating AI risk. | `mandatory-normative` / `positive-duty` | `government-voluntary-framework` | `alignment` | `reviewed-analytical-summary` / `direct-public-primary` |
+| `EXTREQ-9A1211DC0B0D7893` | Accompanying best practices | Use internal and external adversarial testing for severe and emerging threats. | `mandatory-normative` / `positive-duty` | `government-voluntary-framework` | `alignment` | `reviewed-analytical-summary` / `direct-public-primary` |
+| `EXTREQ-9B3F0FDEB4A44801` | Introduction, paragraph 2 | When methods for achieving the three outcomes change, publish the changes and explain why. | `mandatory-normative` / `positive-duty` | `government-voluntary-framework` | `alignment` | `reviewed-analytical-summary` / `direct-public-primary` |
+| `EXTREQ-A1AF0409F08A102B` | II | Define thresholds with input from trusted parties, including the headquarters-country government when appropriate. | `recommended-practice` / `guidance` | `government-voluntary-framework` | `alignment` | `reviewed-analytical-summary` / `direct-public-primary` |
+| `EXTREQ-AEA853F008A28B39` | VIII | Explain whether and how external parties participate in risk assessment, assessing the adequacy of the safety framework and assessing adherence to it. | `mandatory-normative` / `positive-duty` | `government-voluntary-framework` | `alignment` | `reviewed-analytical-summary` / `direct-public-primary` |
+| `EXTREQ-BAE3AB90A20920CA` | I | Consider relevant internal and external evaluation findings in the risk assessment when appropriate. | `recommended-practice` / `guidance` | `government-voluntary-framework` | `alignment` | `reviewed-analytical-summary` / `direct-public-primary` |
+| `EXTREQ-C1132AB4B4A97DB4` | I | Assess frontier model and system risks across the lifecycle, including before release and, where appropriate, before and during training. | `mandatory-normative` / `positive-duty` | `government-voluntary-framework` | `alignment` | `reviewed-analytical-summary` / `direct-public-primary` |
+| `EXTREQ-DF20F14091E3C8E3` | IV | Do not develop or deploy a frontier model or system when available mitigations cannot reduce risk below the predefined thresholds. | `mandatory-normative` / `prohibition` | `government-voluntary-framework` | `alignment` | `reviewed-analytical-summary` / `direct-public-primary` |
+| `EXTREQ-E553BDEEC3E4E475` | III | Describe how risk-reduction measures will be selected and applied to keep risks inside established thresholds. | `mandatory-normative` / `positive-duty` | `government-voluntary-framework` | `alignment` | `reviewed-analytical-summary` / `direct-public-primary` |
+| `EXTREQ-E67427865869F4E3` | Accompanying best practices | Develop and deploy frontier AI to contribute to solving major global challenges. | `mandatory-normative` / `positive-duty` | `government-voluntary-framework` | `alignment` | `reviewed-analytical-summary` / `direct-public-primary` |
+| `EXTREQ-F054AC6439167F98` | Accompanying best practices | Work towards sharing safety information. | `mandatory-normative` / `positive-duty` | `government-voluntary-framework` | `alignment` | `reviewed-analytical-summary` / `direct-public-primary` |
 
 ## SPDX Specification 3.0.1 — AI Profile — 3.0.1
 
