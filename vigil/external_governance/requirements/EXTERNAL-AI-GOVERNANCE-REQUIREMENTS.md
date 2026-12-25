@@ -2571,7 +2571,7 @@ No requirement records are asserted. Source registration only. Existing contract
 - Extraction: `complete`
 - Requirements: 28
 - Review priority: `critical-governance-source`
-- Next action: Review Fidelity Class relationships against the canonical definitions before resolver admission; separately assess relevant occurrences and establish participant dates where required.
+- Next action: Existing-taxonomy crosswalk reviewed for all 28 requirements. Use the admitted resolver relationships only; establish occurrence relevance and participation timing independently. Investigate the recorded upstream threshold-governance research lead separately; no taxonomy change or retrospective assessment is implied.
 
 | Requirement | Clause/control | Summary | Posture / type | External authority | Relationship | Review / access |
 | --- | --- | --- | --- | --- | --- | --- |
